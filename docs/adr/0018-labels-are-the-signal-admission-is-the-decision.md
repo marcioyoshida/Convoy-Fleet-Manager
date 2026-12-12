@@ -1,6 +1,6 @@
 # ADR 0018: Labels are the signal to the platform; admission is the decision
 
-**Status:** Draft · 2026-11-10 · revised 2026-11-10 with user-story findings L19.5 and L19.7 (marked inline)
+**Status:** Draft · 2026-11-10 · revised 2026-11-10 with user-story findings L19.5 and L19.7 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §6.3 and §9 (the `convoy.io/pid`, `session`, `plan`, `stage` labels on compiled objects); ADR 0010 amendment 1 (management detected from the GitOps tracking label); ADR 0011 decision 2 (`by-label` views) and amendment 3 (`nsmap`, the reverse recorded on the namespace; `residency`); ADR 0012 rule L12.6 (members not labelled by Convoy); ADR 0013 decision 3 (`explain` writes); ADR 0016 decisions 3 and 8 (group-owned objects, owner labels compared by CEL admission); ADR 0017 (the `Approval` resource); rule L6.6 (`?` owner for unlabelled namespaces)
 
 ## Context
@@ -18,7 +18,7 @@ Facts that constrain the design:
 
 ## Decision
 
-1. **One prefix, one fixed set, and this record owns it** (revised 2026-11-10, L19.5 and L19.7). Every object the session or its controller writes carries labels under `convoy.io/` from the set below and nothing else under that prefix. A new key is an amendment here. Packages and people do not write `convoy.io/` keys; admission refuses the write unless the requester is a session identity (ADR 0016) or the controller.
+1. **One prefix, one fixed set, and this record owns it** (revised 2026-11-10, L19.5 and L19.7). Every object the session or its controller writes carries labels under `convoy.io/` from the set below and nothing else under that prefix. A new key is an amendment here. The node health controller (ADR 0021) writes two keys on nodes: the label `convoy.io/fs-excluded.<device>` and the taint `convoy.io/untested` (revised 2026-12-12, consistency pass B9). Packages and people do not write `convoy.io/` keys; admission refuses the write unless the requester is a session identity (ADR 0016) or the controller.
 
    | Key | Value | On |
    |---|---|---|
@@ -51,7 +51,7 @@ Facts that constrain the design:
 
 8. **Residency is labelled and checked twice.** Beyond the plan-time check of ADR 0011 amendment 3, every cluster carries a policy that refuses a pod or a PVC whose `convoy.io/residency` does not match the cluster's own topology, so a plan that slipped past the session, or an object written as intent and reconciled later, is still refused where it would land.
 
-9. **Views read the platform's labels, not Convoy's.** The `by-label` view of the device tree (ADR 0011 decision 2) and the fleet inventory select on the cluster labels the platform already has; Convoy's keys are written on objects inside clusters, never on the devices. The two directions do not mix: the platform labels devices, the shell labels workloads.
+9. **Views read the platform's labels, not Convoy's.** The `by-label` view of the device tree (ADR 0011 decision 2) and the fleet inventory select on the cluster labels the platform already has; Convoy's keys are written on objects inside clusters, never on the devices; the node label and taint of decision 1 are written on nodes, which are objects inside a cluster (revised 2026-12-12, consistency pass B9). The two directions do not mix: the platform labels devices, the shell labels workloads.
 
 ## Declined
 

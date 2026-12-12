@@ -268,7 +268,7 @@ Rules the sixteen stories in `docs/user-stories/` decided for specific commands.
 | `wait` | `caps: metrics` is required for any metric condition; absence is a plan-time refusal, never a fallback | L3.5 |
 | `cp`, `ln` | object-store mounts record the source artifact id as object metadata on `cp`; `ls -l` shows it; `run --model=` resolves and pins the id in the unit receipt; when the registry is the artifact store itself, `ln -s` is the recommended spelling | L4.1 |
 | `xargs` | `explain` warns when fail-fast can cancel independent siblings; `--keep-going` runs every index and exits 1 with the failed list; platforms may set it as the `xargs -P` default | L4.4 |
-| `rmdir`, `rm` | `rmdir` refuses a non-empty namespace; `rm -r` lists everything that would be lost and requires `--with-data` and, for namespaces with volumes, a second approval (US-03 L3.1); reclaim policy Retain is the platform default | L6.2 |
+| `rmdir`, `rm` | `rmdir` refuses a non-empty namespace; `rm -r` on a namespace is refused and points to `rmvol --with-data`, which lists everything that would be lost (revised 2026-12-12, consistency pass C14), and, for namespaces with volumes, a second approval (US-03 L3.1); reclaim policy Retain is the platform default | L6.2 |
 | `ls`, `chown` | `ls -l` under a cluster mount shows `?` as owner for unlabelled namespaces; `chown` adopts them; the inventory counts them as unmanaged | L6.6 |
 | several | prompts in non-interactive sessions are exit 3 with the required flag (`--yes`), consistent with `rm -i` | L6.7 |
 | `crontab`, `at` | wall-clock deadlines are read in the session's `TZ`; receipts store UTC and the zone; `crontab` sets `timeZone` | L8.4 |

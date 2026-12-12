@@ -1,6 +1,6 @@
 # ADR 0012: Logs and queues are devices; a topic has three faces
 
-**Status:** Draft · 2026-11-09 · revised 2026-11-09 with user-story findings L11.2, L11.5, L12.1 and L13.3 (marked inline) · decision 10 added 2026-11-10 for the open finding L12.5
+**Status:** Draft · 2026-11-09 · revised 2026-11-09 with user-story findings L11.2, L11.5, L12.1 and L13.3 (marked inline) · decision 10 added 2026-11-10 for the open finding L12.5 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** ADR 0001 (pipe is a staged artifact, streams opt-in); ADR 0003 (backends); ADR 0006 (detach is not destroy); ADR 0010 (packages); ADR 0011 decision 9 (`/dev/queue` reserved); docs/pipeline-compiler.md §8.5 (stream relay); docs/posix-command-map.md (`mkfifo`, `tail -f`); docs/stories.md (named pipes and queues, disconnected operation); docs/user-stories/README.md misroutes S4, S6, S9; a contributed review of Kafka as a Convoy primitive (Grok, 2026-11-09, kept under `research/sources/`, not in git)
 
 ## Context
@@ -39,7 +39,7 @@ Facts that constrain the design:
 
 5. **Cross-device pipes are two stages and an egress line.** `cat /queues/us/orders | transform | tee /queues/eu/mirror` is one bounded read in one region and one write in another, with the egress priced from the two devices' topology (ADR 0011) and residency rules applied. A continuous mirror is a unit from the MirrorMaker2 or Cluster Linking package, chosen and named by the user. The planner never inserts one.
 
-6. **`mkfifo` creates a topic.** The platform default `fifo_device` names the queue device that backs named pipes; `mkfifo /queue/human-review` creates a topic there with the platform's retention class and prints both. When the platform sets `stream_relay=queue`, the compiler's `|=` relay for stages that span nodes or sites is a topic on that device instead of a sidecar, so a stream survives a node loss and resumes from an offset.
+6. **`mkfifo` creates a topic.** The platform default `fifo_device` names the queue device that backs named pipes; `mkfifo /queues/human-review` (path corrected 2026-12-12, consistency pass C15) creates a topic there with the platform's retention class and prints both. When the platform sets `stream_relay=queue`, the compiler's `|=` relay for stages that span nodes or sites is a topic on that device instead of a sidecar, so a stream survives a node loss and resumes from an offset.
 
 7. **Verbs on the device.**
 

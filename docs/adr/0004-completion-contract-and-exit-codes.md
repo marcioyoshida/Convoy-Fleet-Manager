@@ -1,6 +1,6 @@
 # ADR 0004: A process converges or it does not; exit codes come from a completion contract
 
-**Status:** Proposed · 2026-11-08 · amendment 1 revised 2026-11-14 and 2026-12-12 with user-story findings L32.4 and L39.17, marked inline · amendment 3 revised 2026-12-12 with user-story finding L40.17, marked inline
+**Status:** Proposed · 2026-11-08 · amendment 1 revised 2026-11-14 and 2026-12-12 with user-story findings L32.4 and L39.17, marked inline · amendment 3 revised 2026-12-12 with user-story finding L40.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §7; docs/debate-review.md §6
 
 ## Context
@@ -15,7 +15,7 @@ Every plan carries a contract: best case, floor (`--min-success`), retries per p
 
 Maps to Job `successPolicy`, `backoffLimitPerIndex`, `activeDeadlineSeconds` (Kubernetes 1.31+). Fail-fast is done by the session; Kubernetes does not do it. Every emitted Job ignores `DisruptionTarget` in its `podFailurePolicy` so preemption never burns the floor.
 
-Amendment note 2026-11-09: the complete table of contract flags, shared by `run`, `batch`, `explain` and `cron`, and the three subjects of `wait`, are drafted in ADR 0013 decisions 4 and 5. The degraded channel (L9.5) and contract inheritance to child processes (L7.3) are decided in amendments 2 and 3 below.
+Amendment note 2026-11-09: the complete table of contract flags, shared by `run`, `batch`, `explain` and `cron`, and the subjects of `wait` (five since 2026-12-12, consistency pass A1), are drafted in ADR 0013 decisions 4 and 5. The degraded channel (L9.5) and contract inheritance to child processes (L7.3) are decided in amendments 2 and 3 below.
 
 ## Amendment 1 · 2026-11-08 · gang contract (walkthrough 5)
 

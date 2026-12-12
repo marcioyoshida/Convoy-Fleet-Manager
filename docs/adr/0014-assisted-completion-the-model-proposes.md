@@ -1,6 +1,6 @@
 # ADR 0014: Completion is type-directed; a model may rank and translate, and the model is a device
 
-**Status:** Draft · 2026-11-09 · revised 2026-11-09 with user-story findings L14.2 and L14.4 (marked inline)
+**Status:** Draft · 2026-11-09 · revised 2026-11-09 with user-story findings L14.2 and L14.4 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** ADR 0002 (annotation classes give the grammar its types); ADR 0004 (contract flags); ADR 0005 (the session owns the context completion reads); ADR 0007 (secrets never reach the client or a model); ADR 0011 (device classes, mount options, `/sys`, `disconnected`); ADR 0013 (the verb set, `explain --json`, uniform refusals); docs/user-stories/README.md probes P4 (identity leak), P5 (invisible cost), P8 (partial fleet), P11 (data at rest)
 
 Note · 2026-11-10: the draft [ADR 0021](0021-a-node-is-tested-before-it-is-trusted.md) decision 6 is the one place a model's judgment leads to an action with no cursor: the node health agent, a session under a platform service identity, returns typed verdicts that cite probe receipts, from a fixed action set, within a disruption budget. Decision 9 below is unchanged for every session a person or a team owns.
@@ -89,7 +89,7 @@ Note · 2026-12-12: the draft [ADR 0036](0036-a-request-carries-its-contract-and
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.
 
-- **L14.1** (US-14) every list states its source, `ranked by <device>` or `grammar order`, and the reason for the latter (timeout, cap, residency, stale listing); the notice is the same line that appears in `/sys/cost/session/completion` counters.
+- **L14.1** (US-14) every list states its source, `ranked by <device>` or `grammar order`, and the reason for the latter (timeout, cap, residency, stale listing); the notice is the same line that appears in the counters under `/sys/session/<id>/completion/` (decision 8; path corrected 2026-12-12, consistency pass D10).
 - **L14.5** (US-14) candidates are filtered by the effective identity at the keystroke and re-filtered when it changes; the residency of outbound context is the intersection of the model mount's `residency` and the topology of every device the line names, and an empty intersection means the model is not consulted, with the notice of L14.1.
 - **L23.5** (US-23) the outbound scrub of decision 5 is not enough for kernel logs: the node health agent (ADR 0021) sends the model only the kernel facilities its policy names and never an audit record (ADR 0021 rule L23.5).
 - **L26.7** (US-26) an assisted proposal that repeats a priced telemetry read shows the total before it is accepted (full rule in ADR 0023).

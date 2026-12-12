@@ -1,6 +1,6 @@
 # ADR 0002: Commands carry annotation classes; text tools are never translated
 
-**Status:** Proposed · 2026-11-08
+**Status:** Proposed · 2026-11-08 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §3, §8.3, §8.4; toolbox/annotations.yaml
 
 ## Context
@@ -23,6 +23,8 @@ Results are identical to Linux by construction. Coverage grows by adding entries
 
 **Consequences.** `curl`, `agent-run` and any loader without a declared key run with `--retries=0` in effect and say so. A loader that uses the key (an upsert keyed by it, a transactional producer with it as transactional id, ADR 0012 decision 2) is declared idempotent and retries like any stage. Queue writes get their key from this field and ADR 0012 refines it for follows.
 
+
+Note · 2026-12-12 (consistency pass D11): the annotation database gains `serve:` on executables ([ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md) decision 1: weights, load phase, readiness, accelerators per replica, preemption priority and load metric) and `slo:` on units and images ([ADR 0023](0023-telemetry-is-a-device-the-shell-reads.md) decision 5: named conditions).
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

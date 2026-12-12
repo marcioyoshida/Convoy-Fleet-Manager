@@ -491,11 +491,11 @@ Four hundred and eighty-seven findings. Disposition counts: **78 amend** (29 app
 | L37.2 | resident artifacts are registered in the artifact store's index, never in a managed namespace | P1 | rule, applied | ADR 0010 a1; ADR 0001 a2 |
 | L37.3 | a read from outside the domain is a priced copy or refused; `ls -l` shows the domain | P2 | rule, applied | ADR 0001; command map `cat`, `ls` |
 | L37.4 | a holder with live importers moves to `holding` and is written to the store before release | P3 | rule, applied | ADR 0028 d6; ADR 0006; ADR 0004 |
-| L37.5 | importers are in the holder's tree or group with a grant; other groups read the staged form | P4 | rule, applied | ADR 0028 d5; ADR 0016 d2 |
+| L37.5 | importers are in the holder's tree or group with a grant; other groups read the stored form | P4 | rule, applied | ADR 0028 d5; ADR 0016 d2 |
 | L37.6 | holding is charged and compared with staging; above `hold_vs_stage` staging is recommended | P5 | rule, applied | ADR 0028 d8; ADR 0010; ADR 0025 d9 |
 | L37.7 | a resident artifact is immutable and mapped read-only; changes are a new artifact | P6 | rule, applied | ADR 0001; ADR 0026 |
 | L37.8 | a lost part is `EIO` to importers, counted against the floor, rematerialized where possible | P7 | rule, applied | ADR 0021 d4; ADR 0004 a2 |
-| L37.9 | an importer is placed in the artifact's domain, or the staged form is used | P8 | rule, applied | ADR 0028 d4; ADR 0003 a1 |
+| L37.9 | an importer is placed in the artifact's domain, or the stored form is used | P8 | rule, applied | ADR 0028 d4; ADR 0003 a1 |
 | L37.10 | framework GPU objects inside one tree are the process's, not artifacts | P9 | rule, applied | ADR 0028 d9 (L32.11); ADR 0024 d8 |
 | L37.11 | imports declare a holding period; past `resident_hold_max` the holder's group approves | P10 | rule, applied | ADR 0017 d2; ADR 0016 d7 |
 | L37.12 | resident artifacts carry class and residency; a restricted one blocks the domain's handover until scrubbed | P11 | rule, applied | ADR 0028 d6; ADR 0011 a3; ADR 0007 a2 |
@@ -521,9 +521,9 @@ Four hundred and eighty-seven findings. Disposition counts: **78 amend** (29 app
 | L38.13 | calls to an internal serving unit count in the caller's token budget; 429 above it | P12 | rule, applied | ADR 0004 a3; ADR 0019 d3 |
 | L38.14 | cold starts are estimated and warned above `cold_start_max`; requests queue to `serve_queue_max` | none | rule, applied | ADR 0029 d2; ADR 0010 |
 | L38.15 | a multi-accelerator replica is a gang; one that loses a member leaves the route | none | rule, applied | ADR 0028 d3; ADR 0021 d4; ADR 0004 a1 |
-| L38.16 | replicas preempt batch only at their `slo:` class's priority; minimum replicas are reserved and priced | none | rule, applied | ADR 0008; ADR 0028 d8; ADR 0010 |
+| L38.16 | replicas preempt batch only at their `serve:` priority; minimum replicas are reserved and priced | none | rule, applied | ADR 0008; ADR 0028 d8; ADR 0010 |
 | L38.17 | `scale` takes a range and a metric for a unit that scales on load | none | amend, applied | ADR 0013 d7 |
-| L38.18 | Convoy does not schedule or tune inside an inference server | none | accepted | ADR 0024 d8; L37.19 |
+| L38.18 | Convoy does not schedule or tune inside an inference server | none | accepted | ADR 0028 d9 (L32.11); L37.19 |
 | L38.19 | a latency target is measured and gates releases, not guaranteed through a spike | none | accepted | ADR 0023 d5 |
 | L39.1 | a checkpoint has no design: shards, commit, tiers, verified restore, retention, readers, layout, price, residency | none | **open** (drafted: ADR 0035) | ADR 0004 a1; ADR 0001 a2; ADR 0029 d1, d7; ADR 0008 |
 | L39.2 | checkpoint retention is in the contract and executed by the controller, never a device lifecycle rule | P1 | rule, applied | ADR 0010 a1; ADR 0013 d4 |
@@ -579,7 +579,7 @@ Four hundred and eighty-seven findings. Disposition counts: **78 amend** (29 app
 | L41.14 | a request resumes under the release it began under; a state schema change declares a migration or is refused | none | rule, applied | ADR 0013 d7; ADR 0036 d6 |
 | L41.15 | each wait has an id; the first matching event resumes, later ones are recorded and ignored; idempotency keys persist | none | rule, applied | ADR 0036 d5 (L40.16) |
 | L41.16 | a wait on a platform user raises an event to their group, reminders bounded by `wait_reminders_max`; outside users are the app's to notify | none | rule, applied | ADR 0027 d3, d4; ADR 0019 d4 |
-| L41.17 | `wait` gains a request as a fourth subject | none | amend, applied | ADR 0013 d5 |
+| L41.17 | `wait` gains a request as a fifth subject (count corrected by consistency pass A1) | none | amend, applied | ADR 0013 d5 |
 | L41.18 | compensation and sagas are the agent's | none | accepted | ADR 0036 d10 |
 | L41.19 | users outside the platform are the calling app's to authenticate | none | accepted | ADR 0016 d2 |
 
@@ -655,7 +655,7 @@ The first table lists every finding that touches an ADR, whatever its dispositio
 | GPU-memory handoff (US-37) | L37.1 (resident artifacts, open, drafted in ADR 0033); ADR 0001: L37.17 (amend), L37.2, L37.3, L37.7, L37.13; ADR 0028: L37.4, L37.5, L37.6, L37.9, L37.10, L37.12, L37.14; ADR 0004: L37.8; ADR 0017: L37.11; ADR 0002: L37.15; ADR 0008: L37.16; L37.18 and L37.19 accepted |
 | 0033 a resident artifact is held in a domain's memory, and written out before it goes (draft) | drafts L37.1; gives ADR 0001 amendment 2's store a volatile tier in a domain's memory, ADR 0028 decision 5's `--domain=@parent` imports within a tree and decision 6's scrub the artifacts it cleared; gives L37.2 to L37.16 their decisions; assumes L37.17; the fifteen rules written in its Rules section on 2026-11-14 |
 | model serving (US-38) | L38.1 (serving units, open, drafted in ADR 0034); ADR 0013: L38.17 (amend), L38.2, L38.3, L38.7; ADR 0019: L38.5, L38.6, L38.8, L38.9, L38.11, L38.13; ADR 0029: L38.4, L38.14; ADR 0028: L38.12, L38.15, L38.16; ADR 0026: L38.10; L38.18 and L38.19 accepted |
-| 0034 a serving unit loads pinned weights, answers before it is routed, and is metered per caller (draft) | drafts L38.1; gives ADR 0002's annotations `serve:`, ADR 0013 decision 7's `scale` a range and capacity-keeping reloads, ADR 0019's gateway metering per caller and cache salts, and ADR 0023 decision 5's `slo:` class a preemption priority; gives L38.2 to L38.16 their decisions; assumes L38.17; the fifteen rules written in its Rules section on 2026-12-11 |
+| 0034 a serving unit loads pinned weights, answers before it is routed, and is metered per caller (draft) | drafts L38.1; gives ADR 0002's annotations `serve:`, ADR 0013 decision 7's `scale` a range and capacity-keeping reloads, ADR 0019's gateway metering per caller and cache salts, and a `serve: priority=` field for preemption (consistency pass D5); gives L38.2 to L38.16 their decisions; assumes L38.17; the fifteen rules written in its Rules section on 2026-12-11 |
 | checkpoints (US-39) | L39.1 (checkpoints, open, drafted in ADR 0035); ADR 0004: L39.17 (amend), L39.7, L39.8, L39.13, L39.14, L39.15; ADR 0001: L39.3, L39.16; ADR 0029: L39.4, L39.9; ADR 0010: L39.2, L39.6; ADR 0016: L39.5; ADR 0002: L39.10; ADR 0026: L39.11; ADR 0011: L39.12; L39.18 and L39.19 accepted |
 | 0035 a checkpoint is committed by its manifest, written fast and drained, and restored only when it verifies (draft) | drafts L39.1; defines ADR 0004 amendment 1's last good checkpoint, gives ADR 0013 decision 4 `--checkpoint-keep` and `--checkpoint-read`, ADR 0002 `checkpoint:`, and ADR 0029's tiers checkpoints with their own commit; gives L39.2 to L39.16 their decisions; assumes L39.17; the fifteen rules written in its Rules section on 2026-12-12 |
 | agent requests (US-40) | L40.1 (requests across units, open, drafted in ADR 0036); ADR 0004: L40.17 (amend), L40.8, L40.13; ADR 0034: L40.3, L40.6, L40.7, L40.11; ADR 0014: L40.9, L40.19; ADR 0016: L40.5; ADR 0019: L40.10, L40.14, L40.15; ADR 0023: L40.12; ADR 0028: L40.4; ADR 0010: L40.2; ADR 0002: L40.16; L40.18 and L40.19 accepted |

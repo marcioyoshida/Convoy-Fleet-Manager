@@ -1,6 +1,6 @@
 # ADR 0003: Three backends, local first, chosen from known input size
 
-**Status:** Proposed · 2026-11-08 · revised 2026-11-13 with user-story findings L29.3 (the decision), L29.7 and L30.6 (amendment 1), marked inline
+**Status:** Proposed · 2026-11-08 · revised 2026-11-13 with user-story findings L29.3 (the decision), L29.7 and L30.6 (amendment 1), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §5, §6; docs/debate-review.md §5
 
 ## Context
@@ -40,4 +40,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L32.16** (US-32) `explain` of a Spark or dataframe stage prints its size on disk and in memory, its aggregate memory, the predicted spill and the spill device; spill to a root disk is refused (full rule in [ADR 0028](0028-memory-has-a-distance-and-a-domain-is-claimed-whole.md)).
 - **L33.14, L33.15** (US-33) placement drops computers whose file systems cannot hold a stage's data; each input is read in place unless staging is cheaper or faster, and `explain` says why (full rules in [ADR 0029](0029-a-computers-file-systems-are-in-its-contract-staging-is-a-planned-copy.md)).
 - **L36.13** (US-36) a stream is partitioned across the members of the process tree that reads it (full rule in [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md)).
-- **L37.9** (US-37) an importer of a resident artifact is placed in its domain, or reads the staged form (full rule in [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md)).
+- **L37.9** (US-37) an importer of a resident artifact is placed in its domain, or reads the stored form (full rule in [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md)).

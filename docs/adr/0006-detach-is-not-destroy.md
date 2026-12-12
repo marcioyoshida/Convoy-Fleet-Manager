@@ -1,6 +1,6 @@
 # ADR 0006: Detach is not destroy: umount, kill and rm never delete data
 
-**Status:** Proposed · 2026-11-08
+**Status:** Proposed · 2026-11-08 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** docs/debate-review.md (disk verbs); docs/stories.md story 9
 
 ## Context
@@ -41,8 +41,8 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 
 - **L1.5** (US-01) retention class `partial`, default seven days, marked in `ls -l /artifacts` and priced in the receipt.
 - **L5.6** (US-05) the session pre-creates PVCs named `<pid>-<index>` and mounts them by index through the downward API; they are retained on restart and on `kill` (ADR 0006); M3 exit criterion gains this case.
-- **L6.2** (US-06) `rmdir` refuses a non-empty namespace; `rm -r` lists everything that would be lost and requires `--with-data` and, for namespaces with volumes, a second approval (US-03 L3.1); reclaim policy Retain is the platform default.
-- **L8.6** (US-08) holds copy the image by digest into a platform-held registry device (`/dev/registry/by-id/held`), or refuse when none exists.
+- **L6.2** (US-06) `rmdir` refuses a non-empty namespace; `rm -r` on a namespace is refused and points to `rmvol --with-data`, which lists everything that would be lost (revised 2026-12-12, consistency pass C14), and, for namespaces with volumes, a second approval (US-03 L3.1); reclaim policy Retain is the platform default.
+- **L8.6** (US-08) holds pin the image by digest in place, by a protected tag or the provider's immutability, and copy it into a platform-held registry device (`/dev/registry/by-id/held`) only where neither exists, refusing when no held registry exists either (ADR 0026; revised 2026-12-12, consistency pass C9).
   Note · 2026-11-13: the draft [ADR 0026](0026-a-registry-is-a-device-a-tag-is-a-name-for-a-digest.md) makes `held` one kind of registry device and pins every digest a hold covers, a receipt within retention names or a unit runs (decision 6).
 - **L11.4** (US-11) `explain --retain` prices the copy per month in the band.
 - **L26.3** (US-26) `--hold` on a telemetry read stores the result as an artifact, so a later `replay` reads it rather than a store that has since downsampled (full rule in ADR 0023).

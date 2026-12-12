@@ -1,6 +1,6 @@
 # ADR 0010: The platform team owns defaults; packages come in two tiers and two verbs
 
-**Status:** Proposed · 2026-11-08 · amendment 1 revised 2026-11-12 with user-story finding L27.4 (marked inline)
+**Status:** Proposed · 2026-11-08 · amendment 1 revised 2026-11-12 with user-story finding L27.4 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** docs/debate-review.md §9; docs/stories.md story 7
 
 ## Context
@@ -25,12 +25,42 @@ Note · 2026-11-12: the draft [ADR 0024](0024-a-device-is-installed-by-terraform
 
 **Consequences.** The repository must be a device the session can write (ADR 0011 amendment 2). Reconciliation time is part of every unit verb's latency and is printed. Residency and other defaults that the platform sets per namespace (ADR 0011 amendment 3) travel the same way: they are profile values the platform commits, not flags users remember.
 
+
+## Index of platform defaults · 2026-12-12 · consistency pass M2
+
+Every platform default the ADRs name, listed by the ADR that defines its value and what it bounds; `explain` prints each one it applies. A new default is added here in the same change that defines it.
+
+| Defined in | Defaults |
+|---|---|
+| [ADR 0003](0003-three-backends-local-first.md) | `transfer_min` |
+| [ADR 0004](0004-completion-contract-and-exit-codes.md) | `infra_retries` |
+| [ADR 0008](0008-signal-routing.md) | `spot_loss_max` |
+| [ADR 0010](0010-platform-defaults-and-two-package-tiers.md) | `idle_timeout`, `release_path` |
+| [ADR 0012](0012-logs-and-queues-are-devices.md) | `fifo_device` |
+| [ADR 0013](0013-native-verbs-have-one-shape.md) | `gloss_top_k` |
+| [ADR 0014](0014-assisted-completion-the-model-proposes.md) | `completion_device`, `completion_timeout_ms` |
+| [ADR 0020](0020-a-session-is-a-journal-not-a-pod.md) | `session_idle`, `session_expire`, `local_max`, `prompt_stale`, `detach_grace` |
+| [ADR 0021](0021-a-node-is-tested-before-it-is-trusted.md) | `node_health_policy`, `node_health_budget`, `probe_interval`, `fault_spread`, `collector_stale_max`, `exclusion_max`, `health_suppress`, `verdict_min_confidence` |
+| [ADR 0022](0022-the-laptop-lends-a-tree-the-cluster-builds-it.md) | `lend_max`, `lend_file_max`, `lend_exclude`, `lend_data`, `debug_pause_max`, `follow_rebuild_max`, `build_egress`, `dev_mounts`, `worktree_retention` |
+| [ADR 0023](0023-telemetry-is-a-device-the-shell-reads.md) | `telemetry_query_max`, `unknown_max` |
+| [ADR 0027](0027-convoy-tells-a-group-about-its-own-objects.md) | `notify_max`, `page_before`, `expiry_warn` |
+| [ADR 0028](0028-memory-has-a-distance-and-a-domain-is-claimed-whole.md) | `domain_reserve`, `domain_hold_max`, `drain_max` |
+| [ADR 0029](0029-a-computers-file-systems-are-in-its-contract-staging-is-a-planned-copy.md) | `stage_keep`, `stage_share_max` |
+| [ADR 0030](0030-an-interactive-process-holds-a-computer-while-someone-is-attached.md) | `interactive_idle`, `interactive_max`, `interactive_warn`, `interactive_quota` |
+| [ADR 0031](0031-an-edge-computer-is-reached-by-contact-and-known-by-what-it-delivers.md) | `contact_max` |
+| [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md) | `stage_max`, `list_max`, `stream_margin`, `stream_share`, `small_object_max` |
+| [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md) | `resident_max`, `resident_hold_max`, `hold_vs_stage` |
+| [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md) | `serve_margin`, `cold_start_max`, `serve_queue_max`, `idle_replicas_max` |
+| [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md) | `checkpoint_keep`, `checkpoint_age_max` |
+| [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md) | `request_budget_max`, `request_depth_max`, `conversation_pin_max` |
+| [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md) | `request_hold_max`, `request_wait_max`, `delegation_max`, `wait_reminders_max` |
+
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.
 
 - **L2.2** (US-02) bands for executables are tagged `declared` in `explain`; the receipt records declared versus observed; a package may provide an estimator hook that reads the job config.
-- **L4.3** (US-04) platform default `idle_timeout` per unit class with a GPU; idle is scale-to-zero with volumes retained (ADR 0006); `ps` shows IDLE and the receipt the idle cost.
+- **L4.3** (US-04) platform default `idle_timeout` per unit class with a GPU; idle is scale-to-zero with volumes retained (ADR 0006); `ps` shows IDLE and the receipt the idle cost. A unit that scales on load is excluded: its autoscaler alone writes its count, and its idle minimum replicas are priced, not removed (ADR 0034 decisions 4 and 6; revised 2026-12-12, consistency pass D2).
 - **L7.2** (US-07) metered entries are labelled `declared`; a later `settled` source (provider billing export) reconciles; FinOps sees both; a package whose declared spend is under settled by a platform threshold is flagged in `pkg list`.
 - **L7.6** (US-07) `egress:` with hostnames requires `caps: fqdn-policy`; without it the planner refuses or routes through the platform's egress proxy package; `explain` names the mechanism.
 - **L12.3** (US-12) consumer units default to `maxSurge: 0`, the cooperative-sticky assignor and a drain on TERM that commits before leaving; printed by `explain`.
