@@ -65,6 +65,8 @@ Facts that constrain the design:
 - ROADMAP: `write` and `wall` to the session journal are M2 with the session; raise and delivery times in receipts are M4; the channel drivers and `/sys/notify/` are M5 with mounts; routes per group and answers from mapped accounts are M7; the notifier in the controller per residency, fallback, daily test events and spooled site events are M8; channel driver packages and modules are M9.
 - Open, to be settled against this record: conversations beyond answers (asking a chat channel for a process's status, or to run a command); notifying people outside the organisation (a customer status page); per-person quiet hours and language; how a digest is laid out; a story that probes this record.
 
+
+Note · 2026-12-12: the draft [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md) adds `request.waiting`, `request.resumed` and `request.expired` to the events raised for a request that waits on a platform group, with reminders bounded by `wait_reminders_max` (decision 9).
 ## Rules · 2026-11-13 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

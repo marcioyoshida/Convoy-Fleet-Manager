@@ -88,6 +88,8 @@ Note · 2026-11-11: the draft [ADR 0022](0022-the-laptop-lends-a-tree-the-cluste
 
 
 Note · 2026-11-14: the draft [ADR 0030](0030-an-interactive-process-holds-a-computer-while-someone-is-attached.md) carries interactive terminals on decision 5's attach channel, adds grants to attach (`attach <pid> --grant=`), and, assuming L34.3 revises decision 7, binds an interactive process's lifetime to attach (decisions 3, 4).
+
+Note · 2026-12-12: the draft [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md) adds suspended requests, their waits and their delegations to what the controller holds and journals in each residency, so a waiting request survives the replica, the node and the computer that began it (decisions 1, 4, 6).
 ## Rules · 2026-11-10 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

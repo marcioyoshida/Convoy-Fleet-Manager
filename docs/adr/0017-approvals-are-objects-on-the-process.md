@@ -77,6 +77,8 @@ Facts that constrain the design:
 
 
 Note · 2026-11-13: the draft [ADR 0027](0027-convoy-tells-a-group-about-its-own-objects.md) gives this record's routes their channel: `page:<route>` is the `page` urgency of a group's route in `/etc/notify.d/<group>`, `caps: alerting` is an `incident` channel, and an `approval.requested` event goes to the approving group's route when the object is created (decisions 2 to 4); answers from channels are decision 8.
+
+Note · 2026-12-12: the draft [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md) makes a suspended request a thing that waits at a gate, beside a process; an app's own screen answers the approval object under the approver's identity, and the approver is neither the request's user nor anyone who changed the gated step's inputs (decision 8).
 ## Rules · 2026-11-10 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

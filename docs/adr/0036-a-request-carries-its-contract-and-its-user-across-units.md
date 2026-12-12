@@ -59,6 +59,8 @@ Facts that constrain the design:
 - ROADMAP: request objects, the request-context header and toolbox propagation are M3; idempotency keys and cached answers by user scope are M4; request budgets, depth, cycles and cancellation are M6; delegated credentials, residency of model endpoints and of traces, and conversation memory are M7; request trees, fallbacks counted and request-cost distributions are M8; routing in the release and pinned versions per conversation are M11.
 - Open, to be settled against this record: requests that wait on a person for minutes or days (approvals inside a conversation, ADR 0017); requests that start batch work and answer later; agents that run on a user's own computer and call platform units; a story that probes this record.
 
+
+Note · 2026-12-12: the draft [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md) lets a request suspend past `request_hold_max`: it is held in the controller's journal, outlives its caller and its replica within a declared wait deadline, and resumes under the release it began under with a delegation re-exchanged under its user's current rights (decisions 1, 3, 5, 6). Decision 4's end at disconnect applies to requests that have not suspended.
 ## Rules · 2026-12-12 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.
