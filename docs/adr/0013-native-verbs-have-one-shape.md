@@ -1,6 +1,6 @@
 # ADR 0013: The native verbs are a closed set with one shape, and `explain` is the gate they all pass through
 
-**Status:** Draft · 2026-11-09 · revised 2026-11-10 with user-story findings L24.3 and L24.4 (marked inline) · decision 7 revised 2026-12-11 with user-story finding L38.17, marked inline
+**Status:** Draft · 2026-11-09 · revised 2026-11-10 with user-story findings L24.3 and L24.4 (marked inline) · decision 7 revised 2026-12-11 with user-story finding L38.17, marked inline · decision 5 revised 2026-12-12 with user-story finding L41.17, marked inline
 **Supersedes / relates to:** ADR 0003 (backends, `--engine`); ADR 0004 (contract flags and exit codes); ADR 0005 (session verbs); ADR 0006 (`rmvol`, `--retain`, `replay`); ADR 0007 (`secret`); ADR 0010 (`pkg`, `tool`, `caps`, `release_path`); ADR 0011 (`mount` options, `df`, `caps` per device); ADR 0012 (`seek`, `wait --lag-below`); docs/pipeline-compiler.md §5.2 (`explain`) and §7 (contract); docs/posix-command-map.md (the verbs POSIX already defines); docs/user-stories/README.md (every story's "platform defaults `explain` must print")
 
 ## Context
@@ -111,13 +111,13 @@ The remark that prompted this record: the non-Linux commands could be more compr
 
    Contract fields inherit: a process started by a process gets the parent's remaining budget and deadline as its ceiling unless the parent tightens them (ADR 0004 amendment 3).
 
-5. **`wait` has three subjects, and the contract code is what it returns.**
+5. **`wait` has four subjects, and the contract code is what it returns.** (revised 2026-12-12, L41.17)
 
-   - **synopsis** `wait [<pid>…]`, `wait <unit> --healthy [--error-rate-below=<pct>] [--lag-below=<n>] [--timeout=<duration>]`, `wait --lag-below=<n> <unit>`.
-   - **reads** receipts for pids; the rollout status and, for the metric conditions, the metrics source named by `caps: metrics` (L3.5; the draft [ADR 0023](0023-telemetry-is-a-device-the-shell-reads.md) decision 5 replaces it with a named condition read from a metrics device reachable from the target, and adds `--slo`, with absence read as `unknown`, decision 4); lag from the queue device, not from the unit (L12.4).
+   - **synopsis** `wait [<pid>…]`, `wait <unit> --healthy [--error-rate-below=<pct>] [--lag-below=<n>] [--timeout=<duration>]`, `wait --lag-below=<n> <unit>`, `wait <unit>/requests/<id> [--timeout=<duration>]` for a request (revised 2026-12-12, L41.17).
+   - **reads** receipts for pids; the rollout status and, for the metric conditions, the metrics source named by `caps: metrics` (L3.5; the draft [ADR 0023](0023-telemetry-is-a-device-the-shell-reads.md) decision 5 replaces it with a named condition read from a metrics device reachable from the target, and adds `--slo`, with absence read as `unknown`, decision 4); lag from the queue device, not from the unit (L12.4); for a request, its state in the controller's journal ([ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md) decision 1, L41.17).
    - **writes** nothing.
    - **flags** `--healthy` is rollout complete and probes passing; `--error-rate-below` and `--lag-below` are conditions that need `caps: metrics` or a queue device, and their absence is a plan-time refusal, never a silent fallback to rollout status; `--timeout` makes `wait` itself exit 2.
-   - **exit** the contract code of the waited process: 0, 0 with the degraded flag, 1, 2, 3. With several pids, the worst code. The degraded flag is readable after `wait` as `CONVOY_DEGRADED` and at `/sys/proc/<pid>/degraded`; `set -o nodegraded` turns it into exit 1 (ADR 0004 amendment 2). `wait` with no argument joins every process of the session, which is the barrier spelling (walkthrough gap G1).
+   - **exit** the contract code of the waited process: 0, 0 with the degraded flag, 1, 2, 3. With several pids, the worst code. The degraded flag is readable after `wait` as `CONVOY_DEGRADED` and at `/sys/proc/<pid>/degraded`; `set -o nodegraded` turns it into exit 1 (ADR 0004 amendment 2). `wait` with no argument joins every process of the session, which is the barrier spelling (walkthrough gap G1). For a request, `wait` returns when the request ends, suspended waits included, with its outcome as the code: 0 when it answered, 0 with the degraded flag when a fallback degraded it, 1 when it failed, 2 at its deadline or its wait deadline, 3 when a step was refused or denied (revised 2026-12-12, L41.17).
    - **explain** `explain 'wait …'` prints which source each condition reads from and refuses conditions with no source.
    - **devices** processes on any device; metric conditions per target device's `caps`.
 
@@ -222,3 +222,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L38.2, L38.3, L38.7** (US-38) the autoscaler alone writes a load-scaled unit's count; `kill -HUP` and `release` keep capacity; a release invalidates the old version's cached answers (full rules in [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md)).
 - **L39.2, L39.13** (US-39) `--checkpoint-keep=<n>[,every=<k>]` and `--checkpoint-read=<step>|latest` are contract flags; `--checkpoint` is not inherited, unlike the budget and the deadline (full rules in [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)).
 - **L40.2, L40.11** (US-40) `release` of an agent unit carries its routing, prompts and tools; a release of a serving unit keeps old versions routable for pinned conversations (full rules in [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md)).
+- **L41.8, L41.14** (US-41) `ps` lists waiting requests and what they wait on; `release` of an agent keeps the releases requests wait under, and one that changes the state schema declares a migration or is refused (full rules in [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md)).

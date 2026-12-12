@@ -365,3 +365,6 @@ Rules the sixteen stories in `docs/user-stories/` decided for specific commands.
 | `ps` (agent requests) | a unit's requests in flight with their age, depth, cost so far and user | L40.6, L40.14 |
 | `ls`, `cat` (agent requests) | `/sys/unit/<agent>/requests/<id>/` holds a request's tree of calls, the versions that answered, times and prices | L40.14 |
 | `explain` (agent units) | the units and model devices a request may call, their fallbacks and pinned versions, `request_budget` and the distribution of request cost, the routing a release changes | L40.2, L40.6, L40.11 |
+| `wait` (requests) | `wait <unit>/requests/<id>` returns when the request ends, through any suspensions, with its outcome as the exit code | L41.17 |
+| `ps` (waiting requests) | a unit's suspended requests with what each waits on, since when, its wait deadline, the release it began under and the cost of its state | L41.6, L41.8, L41.14 |
+| `explain` (waiting requests) | an agent's `waits:` deadlines and `request_hold_max`, where waiting state is kept and at what class, how rights are checked on resume; `explain release` shows the requests waiting under each release | L41.4, L41.5, L41.12, L41.14 |

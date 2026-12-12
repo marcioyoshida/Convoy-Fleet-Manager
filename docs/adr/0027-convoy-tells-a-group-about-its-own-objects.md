@@ -88,3 +88,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L36.5** (US-36) a stream credential that cannot be refreshed raises an event to the owning group before it expires (full rule in [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md)).
 - **L38.11** (US-38) a change of a serving unit's weights raises an event to every calling group (full rule in [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md)).
 - **L39.8** (US-39) a checkpoint that fails to commit raises an event to the run's group (full rule in [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)).
+- **L41.16** (US-41) a wait on a platform group raises `request.waiting` to it, with reminders bounded by `wait_reminders_max` (full rule in [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md)).

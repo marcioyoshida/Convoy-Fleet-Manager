@@ -93,6 +93,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L39.14** restarts at another size need a format that reshards.
 - **L40.13** calls made for a request carry its remaining contract.
 - **L40.14** requests have ids on every call and a tree of calls.
+- **L41.3** a request that waits is suspended and answers 202 with a status path.
+- **L41.9** suspended requests are journaled by the controller and resume on any replica.
 
 **M4**
 
@@ -133,6 +135,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L39.16** unchanged shards are referenced, not rewritten.
 - **L40.7** agents' cached answers are scoped by user.
 - **L40.16** writing tools get idempotency keys per request step.
+- **L41.2** a request's timers are held by the controller, never as managed objects.
+- **L41.7** inputs are read again before a resumed request writes.
+- **L41.15** a wait resumes once; idempotency keys survive resumes.
 
 **M5**
 
@@ -184,6 +189,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L40.3** cancelling a request cancels its calls.
 - **L40.6** requests have a budget summed across models.
 - **L40.15** request depth is bounded and cycles refused.
+- **L41.4** suspended requests end at a declared wait deadline.
+- **L41.8** any outcome of a wait resumes the request.
+- **L41.13** children of a suspended request inherit its wait deadline.
 
 **M7**
 
@@ -238,6 +246,10 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L40.9** model endpoints carry residency; no failover outside it.
 - **L40.10** model calls go only through devices or the gateway.
 - **L40.12** request traces stay in their data's residency.
+- **L41.5** a waiting request holds a delegation re-exchanged under current rights.
+- **L41.10** approvals inside requests are ADR 0017 objects.
+- **L41.11** an approver is independent of the request's user and inputs.
+- **L41.12** waiting state keeps its class and retention.
 
 **M8**
 
@@ -289,6 +301,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L39.6** checkpoint stalls and storage are priced.
 - **L39.8** failed commits are events; the last commit's age degrades a run.
 - **L40.8** fallback answers are declared, recorded and degraded.
+- **L41.6** waiting holds no replica and is priced as storage.
+- **L41.16** a wait on a platform group raises bounded events.
 
 **M9**
 
@@ -346,3 +360,4 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L38.6** tokens are metered per caller at the gateway.
 - **L40.2** an agent's routing, prompts and tools are released.
 - **L40.11** conversations pin their model versions.
+- **L41.14** a request resumes under the release it began under.

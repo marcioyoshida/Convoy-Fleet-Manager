@@ -135,3 +135,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L36.9, L36.14** (US-36) relays in a computer's `reach` carry streams with failover; placement drops computers that cannot feed a stream at the needed rate (full rules in [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md)).
 - **L37.6** (US-37) holding a resident artifact is priced in the computer's own unit (full rule in [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md)).
 - **L38.9** (US-38) serving replicas are placed across computers in the unit's residency and reach (full rule in [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md)).
+- **L41.9** (US-41) a resumed request is placed on any ready replica of its unit on any computer of its residency (full rule in [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md)).
