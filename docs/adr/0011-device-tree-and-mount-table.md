@@ -165,3 +165,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L37.12** (US-37) a resident artifact's domain is within the residency of its inputs (full rule in [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md)).
 - **L38.12** (US-38) an offloaded key-value cache stays within its callers' residency (full rule in [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md)).
 - **L39.9, L39.12** (US-39) a node's local disks are a checkpoint tier lost with the node; checkpoint copies stay within their class's residency (full rules in [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)).
+- **L40.9** (US-40) a model device's endpoints carry a residency, and no call fails over outside it (full rule in [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md)).

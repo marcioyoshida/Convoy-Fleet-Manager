@@ -362,3 +362,6 @@ Rules the sixteen stories in `docs/user-stories/` decided for specific commands.
 | `ls` (checkpoints) | committed checkpoints by step; any other shown `partial` with its shard count; tiers `local`, `staged`, `durable` | L39.3 |
 | `ps` (checkpoints) | the age of the last committed checkpoint per tier, the share of time stalled on checkpoints, degraded above `checkpoint_age_max` | L39.6, L39.8 |
 | `explain` (checkpoints) | size and shards, write time per tier, the stall's price, checkpoints kept and their cost, a suggested interval, the restore time and tier | L39.6, L39.15 |
+| `ps` (agent requests) | a unit's requests in flight with their age, depth, cost so far and user | L40.6, L40.14 |
+| `ls`, `cat` (agent requests) | `/sys/unit/<agent>/requests/<id>/` holds a request's tree of calls, the versions that answered, times and prices | L40.14 |
+| `explain` (agent units) | the units and model devices a request may call, their fallbacks and pinned versions, `request_budget` and the distribution of request cost, the routing a release changes | L40.2, L40.6, L40.11 |

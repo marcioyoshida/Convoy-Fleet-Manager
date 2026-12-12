@@ -1,6 +1,6 @@
 # ADR 0004: A process converges or it does not; exit codes come from a completion contract
 
-**Status:** Proposed · 2026-11-08 · amendment 1 revised 2026-11-14 and 2026-12-12 with user-story findings L32.4 and L39.17, marked inline
+**Status:** Proposed · 2026-11-08 · amendment 1 revised 2026-11-14 and 2026-12-12 with user-story findings L32.4 and L39.17, marked inline · amendment 3 revised 2026-12-12 with user-story finding L40.17, marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §7; docs/debate-review.md §6
 
 ## Context
@@ -37,7 +37,7 @@ Amendment note 2026-11-09: the complete table of contract flags, shared by `run`
 
 **Context.** Budget and deadline bind the process that declared them and no other. An agent running under `--budget=50` that calls `batch` spawns a child with no budget and spends past its parent's. The process tree does not inherit the contract.
 
-**Decision.** Budget and deadline are inherited like cgroup limits. A child process's budget and deadline are capped by the parent's remaining budget and remaining time at the moment the child is created; a child that asks for more is refused with exit 3 and the parent's remaining figures. `ps --tree` and the parent's receipt sum the tree, so the parent's budget binds on its own spend plus its descendants'. Retries and group restarts are children for this purpose. Identity and residency inherit the same way (ADR 0011 amendment 3).
+**Decision.** Budget and deadline are inherited like cgroup limits. A child process's budget and deadline are capped by the parent's remaining budget and remaining time at the moment the child is created; a child that asks for more is refused with exit 3 and the parent's remaining figures. `ps --tree` and the parent's receipt sum the tree, so the parent's budget binds on its own spend plus its descendants'. Retries and group restarts are children for this purpose. Identity and residency inherit the same way (ADR 0011 amendment 3). The same inheritance covers requests across units: a call made for a request ([ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md) decision 2) carries the request's remaining budget and deadline, its user, class and residency, and the called unit's work for it is a child of the request, capped by what is left and ended at its deadline (revised 2026-12-12, L40.17).
 
 **Consequences.** Metered spend declared by a child (ADR 0004 budget over compute plus declared metered spend) counts against the parent at the moment it is declared. A parent that is cancelled on budget cancels its tree with the same fail-fast rule as partitions. `explain` prints the inherited ceiling for any line run from inside a process.
 
@@ -75,3 +75,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L37.4, L37.8, L37.16** (US-37) a holder that exits with importers is `holding` until release; a lost part of a resident artifact is `EIO` under the floor; a preemption notice writes out what fits (full rules in [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md)).
 - **L38.13, L38.15** (US-38) a caller's calls to a serving unit count in its inherited token budget; a multi-accelerator replica is a gang that leaves the route when a member fails (full rules in [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md)).
 - **L39.7, L39.8, L39.10, L39.13, L39.14, L39.15** (US-39) a gang restores the newest committed checkpoint that verifies, from the nearest verified copy, within a deadline that counts the restore; an old last commit is degraded; a restart from step 0 when a checkpoint was expected is refused; `--checkpoint` is not inherited; resharding needs the format's say (full rules in [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)).
+- **L40.8, L40.13, L40.16** (US-40) a request answered by a fallback model is degraded; calls made for a request carry its remaining deadline and budget; retried writes reuse an idempotency key (full rules in [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md)).

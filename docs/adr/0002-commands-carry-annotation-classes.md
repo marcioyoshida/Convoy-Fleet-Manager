@@ -32,3 +32,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L36.8** (US-36) reader libraries report shards they skip through the toolbox, annotated `skips:` (full rule in [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md)).
 - **L37.15** (US-37) an executable that imports a resident artifact declares the layout it expects (full rule in [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md)).
 - **L39.10, L39.14** (US-39) an executable that checkpoints declares its format with `checkpoint:`, including whether it can reshard to another world size (full rules in [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)).
+- **L40.16** (US-40) a tool that changes state declares `effects: write`, and agent units declare `request_budget` (full rule in [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md)).

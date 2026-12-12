@@ -91,6 +91,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L38.15** a multi-accelerator replica is a gang that leaves the route when a member fails.
 - **L39.10** the toolbox passes the checkpoint location; formats are annotated.
 - **L39.14** restarts at another size need a format that reshards.
+- **L40.13** calls made for a request carry its remaining contract.
+- **L40.14** requests have ids on every call and a tree of calls.
 
 **M4**
 
@@ -129,6 +131,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L39.3** a checkpoint commits by its manifest written last.
 - **L39.7** a restore verifies every shard against the manifest.
 - **L39.16** unchanged shards are referenced, not rewritten.
+- **L40.7** agents' cached answers are scoped by user.
+- **L40.16** writing tools get idempotency keys per request step.
 
 **M5**
 
@@ -177,6 +181,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L39.2** retention is `--checkpoint-keep` in the contract.
 - **L39.11** readers pin checkpoints; promotion keeps them.
 - **L39.13** `--checkpoint` is not inherited.
+- **L40.3** cancelling a request cancels its calls.
+- **L40.6** requests have a budget summed across models.
+- **L40.15** request depth is bounded and cycles refused.
 
 **M7**
 
@@ -226,6 +233,11 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L38.13** calls to serving units count in the caller's budget.
 - **L39.5** checkpoints belong to the run's group and carry its class.
 - **L39.12** checkpoint copies stay in their residency.
+- **L40.4** conversation memory carries its data's class and retention.
+- **L40.5** tool calls act as the request's user within the agent's rights.
+- **L40.9** model endpoints carry residency; no failover outside it.
+- **L40.10** model calls go only through devices or the gateway.
+- **L40.12** request traces stay in their data's residency.
 
 **M8**
 
@@ -276,6 +288,7 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L38.8** a replica is routed only after it answers.
 - **L39.6** checkpoint stalls and storage are priced.
 - **L39.8** failed commits are events; the last commit's age degrades a run.
+- **L40.8** fallback answers are declared, recorded and degraded.
 
 **M9**
 
@@ -331,3 +344,5 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L38.2** the autoscaler alone owns a load-scaled unit's count.
 - **L38.3** reloads keep ready capacity above load.
 - **L38.6** tokens are metered per caller at the gateway.
+- **L40.2** an agent's routing, prompts and tools are released.
+- **L40.11** conversations pin their model versions.
