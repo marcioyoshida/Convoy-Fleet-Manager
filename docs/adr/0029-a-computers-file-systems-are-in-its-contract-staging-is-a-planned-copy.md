@@ -76,6 +76,8 @@ Note · 2026-11-14: the draft [ADR 0030](0030-an-interactive-process-holds-a-com
 Note · 2026-11-14: the draft [ADR 0031](0031-an-edge-computer-is-reached-by-contact-and-known-by-what-it-delivers.md) settles the open item on edge computers holding the only copy: decision 7's rule gains the `done-local` state before `delivered`, the device keeps its outputs until delivery, and `ls` says `only copy on <device>`.
 
 Note · 2026-11-14: the draft [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md) settles the open item on inputs too large to stage: decision 2's choice gains `streamed`, assuming L36.15, with the capacity check on the stream's window and a rate check in placement.
+
+Note · 2026-12-11: the draft [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md) writes checkpoints to the fastest file system in a computer's `fs` first and drains them to the durable store, each tier with its own committed manifest; checkpoint copies on the computer are removed with the process except the newest while a restart is pending (decision 4).
 ## Rules · 2026-11-14 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

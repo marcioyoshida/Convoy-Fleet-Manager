@@ -47,6 +47,8 @@ Note · 2026-11-14: the draft [ADR 0028](0028-memory-has-a-distance-and-a-domain
 Note · 2026-11-14: the draft [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md) writes every stream's position with each checkpoint, so amendment 1's gang restart resumes its streams exactly, and counts shards read and skipped against the floor under amendment 2 (decisions 6, 7).
 
 Note · 2026-11-14: the draft [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md) applies amendment 2's floors to resident artifacts that lose a part (`EIO`, never zeros) and has a gang restarted under amendment 1 re-import a resident artifact rather than recompute it (decisions 4, 8).
+
+Note · 2026-12-11: the draft [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md), assuming L39.17 amends amendment 1, defines the last good checkpoint as the newest committed checkpoint that verifies against its manifest, read from the nearest verified copy; `--shrink-to` restarts reshard only where the format declares it can, and an old last commit is the degraded channel of amendment 2 (decisions 5, 6).
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

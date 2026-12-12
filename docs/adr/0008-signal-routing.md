@@ -49,6 +49,8 @@ STOP without the node agent is refused with the reason. Preempted training jobs 
 
 Note · 2026-11-10: the draft [ADR 0021](0021-a-node-is-tested-before-it-is-trusted.md) automates the steps before this amendment's: it excludes components and cordons on its own, but a drain is automatic only for the classes a pool lists in `auto_drain`, and fencing is never automatic.
 
+
+Note · 2026-12-11: the draft [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md) sends a preempted member's final checkpoint to the fastest tier that survives the node, and suggests the interval that `spot_loss_max` bounds from the gang's failure rate and measured write time (decision 10).
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.
