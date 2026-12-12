@@ -355,3 +355,7 @@ Rules the sixteen stories in `docs/user-stories/` decided for specific commands.
 | `cat`, `ls -l` (resident artifacts) | `ls -l` shows `resident in <domain>`; a read from outside the domain is a priced copy through the holder, or exit 3, never a hang | L37.3 |
 | `ps` (holding) | a holder that exited with importers shows `holding`, its importers, its period and its cost to date | L37.4, L37.6 |
 | `explain` (resident artifacts) | resident or staged, with both prices; holding against `hold_vs_stage`; the domain importers must be placed in; how much a preemption notice can write out | L37.6, L37.9, L37.16 |
+| `scale` (serving units) | `scale <unit> <min>..<max> --on=<metric>:<target>` writes the autoscaler's range as intent; the autoscaler alone owns the count; `ps` names the owner | L38.2 |
+| `kill -HUP` (serving units) | replicas are replaced in batches that keep ready capacity above load; a reload that cannot is refused with exit 3 and the `release --canary` spelling | L38.3 |
+| `ps` (serving units) | replicas `loading`, `ready`, `draining`, with load time; unplaced replicas and the reason | L38.8, L38.9 |
+| `explain` (serving units) | the pinned weights, the cold start against `cold_start_max`, the minimum replicas and their idle share, the price per thousand tokens and the split by caller | L38.6, L38.14 |

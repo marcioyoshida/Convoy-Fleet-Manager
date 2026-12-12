@@ -94,3 +94,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L35.12, L35.13** (US-35) a person on board who stops work wins over a remote plan; deadlines for edge children count from contact (full rules in [ADR 0031](0031-an-edge-computer-is-reached-by-contact-and-known-by-what-it-delivers.md)).
 - **L36.11** (US-36) a stream above `stream_share` of another group's device is a gate answered by that group (full rule in [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md)).
 - **L37.11** (US-37) a holding period beyond `resident_hold_max` is a gate answered by the holder's group (full rule in [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md)).
+- **L38.11** (US-38) a calling group's evaluation gate on a serving unit is a gate on its releases (full rule in [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md)).

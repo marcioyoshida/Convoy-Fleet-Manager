@@ -87,6 +87,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L36.14** placement checks a stream's needed rate.
 - **L37.9** an importer is placed in its resident artifact's domain, or reads the staged form.
 - **L37.14** importers in other domains read RDMA copies.
+- **L38.9** serving replicas spill to other computers in the residency.
+- **L38.15** a multi-accelerator replica is a gang that leaves the route when a member fails.
 
 **M4**
 
@@ -119,6 +121,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L37.6** holding is priced and compared with staging.
 - **L37.7** resident artifacts are immutable.
 - **L37.13** import records, not framework references, keep resident artifacts alive.
+- **L38.4** cached weights are per-node cache entries by content id.
+- **L38.7** response-cache keys include weights, server and sampling.
+- **L38.10** weights are pinned by content id or digest.
 
 **M5**
 
@@ -159,6 +164,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L37.4** a holder with importers is `holding` until release, then writes out.
 - **L37.11** holding beyond `resident_hold_max` needs approval.
 - **L37.16** a preemption notice writes out what fits.
+- **L38.14** cold starts are estimated; requests queue to `serve_queue_max`.
+- **L38.16** serving preempts batch only at its `slo:` class's priority.
 
 **M7**
 
@@ -202,6 +209,10 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L36.11** streams above `stream_share` of another group's device need approval.
 - **L37.5** imports need the holder's tree or a grant in its group.
 - **L37.12** resident artifacts carry class and residency; the scrub is tied to them.
+- **L38.5** prefix caches are partitioned by calling group.
+- **L38.11** weight changes notify callers and wait for their gates.
+- **L38.12** offloaded key-value caches carry their callers' class.
+- **L38.13** calls to serving units count in the caller's budget.
 
 **M8**
 
@@ -249,6 +260,7 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L36.8** shards read and skipped are counted against the floor.
 - **L36.9** streams use every declared relay and fail over.
 - **L37.8** a lost part of a resident artifact is `EIO` under the floor.
+- **L38.8** a replica is routed only after it answers.
 
 **M9**
 
@@ -301,3 +313,6 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L27.8** rollback after moving writes needs reverse replication.
 - **L27.17** a canary across providers writes DNS weights as intent.
 - **L29.16** `expose` on a VM pool compiles to its firewall as module intent.
+- **L38.2** the autoscaler alone owns a load-scaled unit's count.
+- **L38.3** reloads keep ready capacity above load.
+- **L38.6** tokens are metered per caller at the gateway.
