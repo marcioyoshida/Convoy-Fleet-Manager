@@ -1,6 +1,6 @@
 # Consistency pass · 2026-12-12
 
-All 37 ADRs are Proposed or Draft. Before any is accepted, they should agree with each other. This pass reads them together, after US-41 was applied and with every finding in the register settled, and lists where they do not agree. Each entry names the text that should change. The 37 entries marked **fix, applied** were applied on 2026-12-12, each marked inline `(revised 2026-12-12, consistency pass <id>)` or by a dated Note; the 23 marked **decide** need the owner's choice first.
+All 37 ADRs are Proposed or Draft. Before any is accepted, they should agree with each other. This pass reads them together, after US-41 was applied and with every finding in the register settled, and lists where they do not agree. Each entry names the text that should change. The 37 entries marked **fix, applied** were applied on 2026-12-12, each marked inline `(revised 2026-12-12, consistency pass <id>)` or by a dated Note; the 3 marked **decided** were settled by the owner on 2026-12-12 and applied; the 20 still marked **decide** need the owner's choice first.
 
 ## Method
 
@@ -21,7 +21,7 @@ A finding is one of: **contradiction** (two texts cannot both hold), **unmarked 
 
 Six themes account for most of them, and each is one decision rather than many edits:
 
-1. **Exit codes for running out.** A deadline or a bounded wait that runs out is exit 2 in ADR 0004, but exit 3 in four places, and a refusal is exit 2 in one (A2, A3, A4, A12, A13, D7). Proposed rule: running out of time or budget is 2; a refusal, a denial or an approval not given before its own timeout is 3; anything else maps to one of the five codes, never a raw status.
+1. **Exit codes for running out.** A deadline or a bounded wait that runs out is exit 2 in ADR 0004, but exit 3 in four places, and a refusal is exit 2 in one (A2, A3, A4, A12, A13, D7). Decided 2026-12-12: running out of time or budget is 2; a refusal, a denial or an approval not given before its own timeout is 3; anything else maps to one of the five codes, never a raw status (A2, A3 and A4 decided this way and applied; A12, A13 and D7 were fixes).
 2. **Two ids called "content id".** ADR 0001's id hashes the recipe; ADRs 0029, 0033 and 0035 verify and deduplicate by a hash of the bytes; large objects have two definitions (C1, C11).
 3. **Data class.** `class=restricted` is used by seven ADRs and defined by none; ADR 0007 amendment 2 defines retention classes only (C6, C13).
 4. **Who launched work runs as.** ADR 0016 says launched work never carries a user's credential and resumes as the group's service identity; ADRs 0036 and 0037 give requests a delegated user credential, and ADR 0017 still resumes every gate as the service identity (B1, B2, B3, B10, B11).
@@ -46,9 +46,9 @@ ADRs 0005, 0009, 0015 and 0022 have no finding of their own; they depend only on
 | Id | Type | Finding | Resolution | Kind |
 |---|---|---|---|---|
 | A1 | contradiction | `wait` subjects: ADR 0013 decision 5 now says "four subjects" counting a request (L41.17), but ADR 0017 decision 8 already added `wait --approval <pid>` as the fourth, which decision 5's synopsis never listed; ADR 0004's note still says "the three subjects of `wait`". There are five. | List all five in decision 5 with `--approval` and its codes; correct ADR 0013's Consequences, ADR 0004's note, and L41.17's wording | fix, applied |
-| A2 | contradiction | ADR 0004 amendment 1 (L32.4) and ADR 0028 decision 4: a gang that cannot restart in its domain "ends with exit 3" at its deadline; ADR 0004's codes make a deadline 2. | Exit 2, under theme 1 | decide |
-| A3 | contradiction | ADR 0017 decision 7: an approval timeout exits 3, and decision 2 defaults the timeout to the remaining deadline, so the same moment is 3 by one rule and 2 by ADR 0004. | Say which wins: 2 when the deadline bound it, 3 when the policy's own timeout did | decide |
-| A4 | contradiction | ADR 0036 decision 3: a request over budget ends with the fallback answer, degraded (0); ADR 0004: budget exceeded is 2. | Choose under theme 1, and mark ADR 0004 or ADR 0036 | decide |
+| A2 | contradiction | ADR 0004 amendment 1 (L32.4) and ADR 0028 decision 4: a gang that cannot restart in its domain "ends with exit 3" at its deadline; ADR 0004's codes make a deadline 2. | Exit 2, under theme 1 | decided 2026-12-12: exit 2; a gang no domain could ever hold is refused at plan time with 3, applied |
+| A3 | contradiction | ADR 0017 decision 7: an approval timeout exits 3, and decision 2 defaults the timeout to the remaining deadline, so the same moment is 3 by one rule and 2 by ADR 0004. | Say which wins: 2 when the deadline bound it, 3 when the policy's own timeout did | decided 2026-12-12: split by cause; 2 when the deadline ended the wait, 3 when the policy's own timeout or a deny did, applied |
+| A4 | contradiction | ADR 0036 decision 3: a request over budget ends with the fallback answer, degraded (0); ADR 0004: budget exceeded is 2. | Choose under theme 1, and mark ADR 0004 or ADR 0036 | decided 2026-12-12: exit 2; the fallback answer is the declared action at budget, and a routing fallback still only degrades, applied |
 | A5 | unmarked supersession | ADR 0037 decision 3 replaces a suspended request's deadline with its wait deadline, which may exceed the parent's remaining time that ADR 0004 amendment 3 caps it by; amendment 3 carries no mark for L41.13. | Revise amendment 3 inline for L41.13, saying whether a process caller's cap still binds after suspension | decide |
 | A6 | unmarked supersession | ADR 0008 amendment 4 and rule L16.3: a group stop-with-checkpoint counts one retry; ADR 0004 rule L23.11: a restart caused by a node health action is an infrastructure retry, separate from `--retries`. | Revise ADR 0008 amendment 4 and L16.3: only an operator's drain counts against `--retries` | fix, applied |
 | A7 | naming drift | `nohup`: ADR 0013 decision 4 and the command map make it a no-op for remote processes and a promotion for local ones; ADR 0036 decision 4 uses it to detach a remote child from a request. | Extend `nohup` in ADR 0013 and the map, or give ADR 0036 another spelling | decide |
@@ -119,4 +119,6 @@ ADRs 0005, 0009, 0015 and 0022 have no finding of their own; they depend only on
 
 Applied on 2026-12-12: 37 entries, in 29 ADRs (0001 to 0004, 0006, 0008, 0010, 0012 to 0014, 0016 to 0021, 0023, 0025 to 0036), the command map, the findings register, the roadmap and stories US-37, US-38 and US-41; each ADR's status line says it was revised by this pass. ADR 0010 gained an index of all 67 platform defaults by the ADR that defines them (M2).
 
-Open: the 23 entries marked **decide**. The six themes above are where to start, since one decision each settles most of them. After them, the ADRs with no remaining entry are candidates for `Accepted`, starting with 0005, 0009, 0015 and 0022, which depend only on M1.
+Decided and applied on 2026-12-12: theme 1, exit codes (A2, A3, A4).
+
+Open: the 20 entries marked **decide**. The six themes above are where to start, since one decision each settles most of them. After them, the ADRs with no remaining entry are candidates for `Accepted`, starting with 0005, 0009, 0015 and 0022, which depend only on M1.
