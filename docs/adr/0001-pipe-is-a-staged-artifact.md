@@ -9,7 +9,7 @@ A Unix pipe is a kernel buffer with backpressure between co-located processes. B
 
 ## Decision
 
-Every stage output is an artifact whose id is `sha256(command, toolbox version, env subset, ordered input ids, partition index)`. Stages read artifacts and write artifacts. Live streams are opt-in (`|=`), lose caching and replay, and `explain` prints that.
+Every stage output is an artifact with two ids (revised 2026-12-12, decided by consistency pass C1). Its **artifact id** is `sha256(command, toolbox version, env subset, ordered input ids, partition index)`, where the input ids are the artifact ids of upstream stages and the content ids of sources: it is the recipe, the cache key, and the name of the output in plans and receipts. Its **content id** is the sha256 of its bytes, recorded when it is written: it is what verification, deduplication, staged copies, caches keyed on data and `replay --verify` compare. An object Convoy reads from a store and did not write has a content id resolved at plan time: the sha256 of its bytes for a small object, the store's version id and ETag for a large one, and the receipt marks which (rule L4.5); everything Convoy writes has a sha256. A deterministic stage rerun on the same inputs has the same artifact id and, when it is reproducible, the same content id; a non-deterministic one (amendment 1) has the same artifact id and a new content id each run. Stages read artifacts and write artifacts. Live streams are opt-in (`|=`), lose caching and replay, and `explain` prints that.
 
 ## Consequences
 

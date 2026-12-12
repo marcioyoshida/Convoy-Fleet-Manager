@@ -139,7 +139,7 @@ The remark that prompted this record: the non-Linux commands could be more compr
 
    - **synopsis** `replay <pid> [--verify] [--engine=<backend>]`.
    - **reads** the receipt of `<pid>`: input content ids, env subset hash, toolbox digest, partition plan; the held closure when a hold exists.
-   - **writes** a new process with a new pid and receipt that links to `<pid>` as its prior; with `--verify`, a report of whether output ids match, in the new receipt.
+   - **writes** a new process with a new pid and receipt that links to `<pid>` as its prior; with `--verify`, a report of whether output content ids match (the hashes of the bytes, ADR 0001; revised 2026-12-12, consistency pass C1), in the new receipt.
    - **flags** `--verify` compares ids; without it the replay is a rerun with lineage.
    - **exit** the contract code of the new process; with `--verify`, 0 when every id matches, 1 when any differs, with the differing stage named. 1 with `missing input id` or `missing digest` when the closure was not held (US-08).
    - **explain** names every input by id and where it is, every stage marked `never cached` or `side effect`, and refuses with the identity rule when the caller lacks read on the held closure (L8.5).
