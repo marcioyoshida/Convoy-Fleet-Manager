@@ -359,3 +359,6 @@ Rules the sixteen stories in `docs/user-stories/` decided for specific commands.
 | `kill -HUP` (serving units) | replicas are replaced in batches that keep ready capacity above load; a reload that cannot is refused with exit 3 and the `release --canary` spelling | L38.3 |
 | `ps` (serving units) | replicas `loading`, `ready`, `draining`, with load time; unplaced replicas and the reason | L38.8, L38.9 |
 | `explain` (serving units) | the pinned weights, the cold start against `cold_start_max`, the minimum replicas and their idle share, the price per thousand tokens and the split by caller | L38.6, L38.14 |
+| `ls` (checkpoints) | committed checkpoints by step; any other shown `partial` with its shard count; tiers `local`, `staged`, `durable` | L39.3 |
+| `ps` (checkpoints) | the age of the last committed checkpoint per tier, the share of time stalled on checkpoints, degraded above `checkpoint_age_max` | L39.6, L39.8 |
+| `explain` (checkpoints) | size and shards, write time per tier, the stall's price, checkpoints kept and their cost, a suggested interval, the restore time and tier | L39.6, L39.15 |

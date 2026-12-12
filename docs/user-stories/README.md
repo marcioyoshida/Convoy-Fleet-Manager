@@ -89,7 +89,7 @@ The first five were set by the owner; the other five were added because the walk
 
 ## Findings register
 
-Four hundred and forty-nine findings. Disposition counts: **76 amend** (29 applied to the ADRs on 2026-11-09; 17 on 2026-11-10: 11 inline to the drafts ADR 0016 to 0020, then L22.1 to ADR 0007 amendment 5, L23.1 to L23.3 inline to ADR 0021, and L24.3 and L24.4 inline to ADR 0013; 4 on 2026-11-11: L25.1, L25.4, L25.7 and L25.11 inline to ADR 0022; 11 on 2026-11-12: L26.1, L26.2, L26.5, L26.9 and L26.12 inline to ADR 0023, then L27.4, L27.12 and L27.13 inline to ADRs 0010, 0016 and 0008; then L28.1, L28.12 and L28.14 inline to ADR 0024; 6 on 2026-11-13: L29.3 and L29.7 inline to ADR 0003, then L30.6 inline to ADR 0003 amendment 1 and L30.7 inline to ADR 0022, then L31.5 and L31.9 inline to ADR 0017; 7 on 2026-11-14: L32.4 inline to ADR 0004 amendment 1 and L32.6 inline to ADR 0021, then L33.13 inline to ADR 0001 amendment 2, then L34.3 inline to ADR 0020 decision 7, then L35.9 inline to ADR 0011 amendment 4, then L36.15 inline to ADR 0029 decision 2, then L37.17 inline to ADR 0001 amendment 2; 1 on 2026-12-11: L38.17 inline to ADR 0013 decision 7; L39.17 proposed against ADR 0004 amendment 1, not yet applied), **315 rule** (60 written into their documents on 2026-11-09, 51 on 2026-11-10, 11 on 2026-11-11, 33 on 2026-11-12, 40 on 2026-11-13, 90 on 2026-11-14, 15 on 2026-12-11; 15 proposed by US-39, not yet written), **18 open** (design that did not exist yet, all drafted: on 2026-11-10 L6.5 in ADR 0016, L3.1 in ADR 0017, L4.6 in ADR 0019, L12.5 in ADR 0012 decision 10, L9.7 in ADR 0007 amendment 5; on 2026-11-11 L24.1 in ADR 0022; on 2026-11-12 L27.1 in ADR 0024 and L29.1 in ADR 0025; on 2026-11-13 L30.1 in ADR 0026 and L31.1 in ADR 0027; on 2026-11-14 L32.1 in ADR 0028, L33.1 in ADR 0029, L34.1 in ADR 0030, L35.1 in ADR 0031, L36.1 in ADR 0032, L37.1 in ADR 0033, and on 2026-12-11 L38.1 in ADR 0034 and L39.1 in ADR 0035), **39 accepted** (a surfaced limitation), 1 cross-reference. Full text is in each story's section 10.
+Four hundred and forty-nine findings. Disposition counts: **76 amend** (29 applied to the ADRs on 2026-11-09; 17 on 2026-11-10: 11 inline to the drafts ADR 0016 to 0020, then L22.1 to ADR 0007 amendment 5, L23.1 to L23.3 inline to ADR 0021, and L24.3 and L24.4 inline to ADR 0013; 4 on 2026-11-11: L25.1, L25.4, L25.7 and L25.11 inline to ADR 0022; 11 on 2026-11-12: L26.1, L26.2, L26.5, L26.9 and L26.12 inline to ADR 0023, then L27.4, L27.12 and L27.13 inline to ADRs 0010, 0016 and 0008; then L28.1, L28.12 and L28.14 inline to ADR 0024; 6 on 2026-11-13: L29.3 and L29.7 inline to ADR 0003, then L30.6 inline to ADR 0003 amendment 1 and L30.7 inline to ADR 0022, then L31.5 and L31.9 inline to ADR 0017; 7 on 2026-11-14: L32.4 inline to ADR 0004 amendment 1 and L32.6 inline to ADR 0021, then L33.13 inline to ADR 0001 amendment 2, then L34.3 inline to ADR 0020 decision 7, then L35.9 inline to ADR 0011 amendment 4, then L36.15 inline to ADR 0029 decision 2, then L37.17 inline to ADR 0001 amendment 2; 1 on 2026-12-11: L38.17 inline to ADR 0013 decision 7; 1 on 2026-12-12: L39.17 inline to ADR 0004 amendment 1), **315 rule** (60 written into their documents on 2026-11-09, 51 on 2026-11-10, 11 on 2026-11-11, 33 on 2026-11-12, 40 on 2026-11-13, 90 on 2026-11-14, 15 on 2026-12-11, 15 on 2026-12-12), **18 open** (design that did not exist yet, all drafted: on 2026-11-10 L6.5 in ADR 0016, L3.1 in ADR 0017, L4.6 in ADR 0019, L12.5 in ADR 0012 decision 10, L9.7 in ADR 0007 amendment 5; on 2026-11-11 L24.1 in ADR 0022; on 2026-11-12 L27.1 in ADR 0024 and L29.1 in ADR 0025; on 2026-11-13 L30.1 in ADR 0026 and L31.1 in ADR 0027; on 2026-11-14 L32.1 in ADR 0028, L33.1 in ADR 0029, L34.1 in ADR 0030, L35.1 in ADR 0031, L36.1 in ADR 0032, L37.1 in ADR 0033, and on 2026-12-11 L38.1 in ADR 0034 and L39.1 in ADR 0035), **39 accepted** (a surfaced limitation), 1 cross-reference. Full text is in each story's section 10.
 
 | Id | Short name | Probe | Disposition | Touches |
 |---|---|---|---|---|
@@ -524,22 +524,22 @@ Four hundred and forty-nine findings. Disposition counts: **76 amend** (29 appli
 | L38.18 | Convoy does not schedule or tune inside an inference server | none | accepted | ADR 0024 d8; L37.19 |
 | L38.19 | a latency target is measured and gates releases, not guaranteed through a spike | none | accepted | ADR 0023 d5 |
 | L39.1 | a checkpoint has no design: shards, commit, tiers, verified restore, retention, readers, layout, price, residency | none | **open** (drafted: ADR 0035) | ADR 0004 a1; ADR 0001 a2; ADR 0029 d1, d7; ADR 0008 |
-| L39.2 | checkpoint retention is in the contract and executed by the controller, never a device lifecycle rule | P1 | rule | ADR 0010 a1; ADR 0013 d4 |
-| L39.3 | a checkpoint is committed by its manifest written last, never a rename; `ls` shows `partial` | P2 | rule | ADR 0001; command map `ls` |
-| L39.4 | uncommitted shards belong to their attempt and are removed when it ends or the next commit lands | P3 | rule | ADR 0029 d8; ADR 0006 |
-| L39.5 | a checkpoint is owned by the run's group, carries its inputs' class, and is read by others only with a grant | P4 | rule | ADR 0016 d2, d7; ADR 0007 a2 |
-| L39.6 | checkpoint stalls, requests and kept bytes are priced; an interval is suggested; `ps` shows the stall share | P5 | rule | ADR 0010; ADR 0023 |
-| L39.7 | a restore verifies every shard against the manifest; never a pointer the program writes | P6 | rule | ADR 0001; ADR 0004 a1 |
-| L39.8 | a checkpoint commits only when every shard is verified; the age of the last commit is shown and bounded | P7 | rule | ADR 0004 a2; ADR 0027 d3 |
-| L39.9 | checkpoints write to the fastest tier first and drain to the durable store; states `local`, `staged`, `durable` | P8 | rule | ADR 0029 d1, d7; ADR 0011 a5 |
-| L39.10 | the toolbox passes the checkpoint location; the format is annotated; writes elsewhere are counted | P9 | rule | ADR 0002; ADR 0004 a1; L5.1 |
-| L39.11 | checkpoints being read are pinned; promoted ones become artifacts with lineage; retention spares both | P10 | rule | ADR 0026 d6; ADR 0034 d2; ADR 0006 a2 |
-| L39.12 | every copy of a checkpoint follows its class's residency and retention | P11 | rule | ADR 0011 a3; ADR 0007 a2; ADR 0018 d8 |
-| L39.13 | `--checkpoint` is not inherited; children read committed checkpoints read-only | P12 | rule | ADR 0004 a3 |
-| L39.14 | the manifest records the parallel layout; a restart at another size needs a format that can reshard | none | rule | ADR 0004 a1 (L32.4); ADR 0002 |
-| L39.15 | restore time is estimated from tier rates and included in the deadline; the nearest verified copy is read | none | rule | ADR 0029 d2; ADR 0004 |
-| L39.16 | unchanged shards are referenced, not rewritten | none | rule | ADR 0001 |
-| L39.17 | the last good checkpoint is the newest committed one that verifies | none | amend | ADR 0004 a1 |
+| L39.2 | checkpoint retention is in the contract and executed by the controller, never a device lifecycle rule | P1 | rule, applied | ADR 0010 a1; ADR 0013 d4 |
+| L39.3 | a checkpoint is committed by its manifest written last, never a rename; `ls` shows `partial` | P2 | rule, applied | ADR 0001; command map `ls` |
+| L39.4 | uncommitted shards belong to their attempt and are removed when it ends or the next commit lands | P3 | rule, applied | ADR 0029 d8; ADR 0006 |
+| L39.5 | a checkpoint is owned by the run's group, carries its inputs' class, and is read by others only with a grant | P4 | rule, applied | ADR 0016 d2, d7; ADR 0007 a2 |
+| L39.6 | checkpoint stalls, requests and kept bytes are priced; an interval is suggested; `ps` shows the stall share | P5 | rule, applied | ADR 0010; ADR 0023 |
+| L39.7 | a restore verifies every shard against the manifest; never a pointer the program writes | P6 | rule, applied | ADR 0001; ADR 0004 a1 |
+| L39.8 | a checkpoint commits only when every shard is verified; the age of the last commit is shown and bounded | P7 | rule, applied | ADR 0004 a2; ADR 0027 d3 |
+| L39.9 | checkpoints write to the fastest tier first and drain to the durable store; states `local`, `staged`, `durable` | P8 | rule, applied | ADR 0029 d1, d7; ADR 0011 a5 |
+| L39.10 | the toolbox passes the checkpoint location; the format is annotated; writes elsewhere are counted | P9 | rule, applied | ADR 0002; ADR 0004 a1; L5.1 |
+| L39.11 | checkpoints being read are pinned; promoted ones become artifacts with lineage; retention spares both | P10 | rule, applied | ADR 0026 d6; ADR 0034 d2; ADR 0006 a2 |
+| L39.12 | every copy of a checkpoint follows its class's residency and retention | P11 | rule, applied | ADR 0011 a3; ADR 0007 a2; ADR 0018 d8 |
+| L39.13 | `--checkpoint` is not inherited; children read committed checkpoints read-only | P12 | rule, applied | ADR 0004 a3 |
+| L39.14 | the manifest records the parallel layout; a restart at another size needs a format that can reshard | none | rule, applied | ADR 0004 a1 (L32.4); ADR 0002 |
+| L39.15 | restore time is estimated from tier rates and included in the deadline; the nearest verified copy is read | none | rule, applied | ADR 0029 d2; ADR 0004 |
+| L39.16 | unchanged shards are referenced, not rewritten | none | rule, applied | ADR 0001 |
+| L39.17 | the last good checkpoint is the newest committed one that verifies | none | amend, applied | ADR 0004 a1 |
 | L39.18 | Convoy verifies bytes, not tensors | none | accepted | ADR 0002 |
 | L39.19 | framework copies in peers' memory are invisible to Convoy | none | accepted | ADR 0028 d9; L37.19 |
 
@@ -617,7 +617,7 @@ The first table lists every finding that touches an ADR, whatever its dispositio
 | model serving (US-38) | L38.1 (serving units, open, drafted in ADR 0034); ADR 0013: L38.17 (amend), L38.2, L38.3, L38.7; ADR 0019: L38.5, L38.6, L38.8, L38.9, L38.11, L38.13; ADR 0029: L38.4, L38.14; ADR 0028: L38.12, L38.15, L38.16; ADR 0026: L38.10; L38.18 and L38.19 accepted |
 | 0034 a serving unit loads pinned weights, answers before it is routed, and is metered per caller (draft) | drafts L38.1; gives ADR 0002's annotations `serve:`, ADR 0013 decision 7's `scale` a range and capacity-keeping reloads, ADR 0019's gateway metering per caller and cache salts, and ADR 0023 decision 5's `slo:` class a preemption priority; gives L38.2 to L38.16 their decisions; assumes L38.17; the fifteen rules written in its Rules section on 2026-12-11 |
 | checkpoints (US-39) | L39.1 (checkpoints, open, drafted in ADR 0035); ADR 0004: L39.17 (amend), L39.7, L39.8, L39.13, L39.14, L39.15; ADR 0001: L39.3, L39.16; ADR 0029: L39.4, L39.9; ADR 0010: L39.2, L39.6; ADR 0016: L39.5; ADR 0002: L39.10; ADR 0026: L39.11; ADR 0011: L39.12; L39.18 and L39.19 accepted |
-| 0035 a checkpoint is committed by its manifest, written fast and drained, and restored only when it verifies (draft) | drafts L39.1; defines ADR 0004 amendment 1's last good checkpoint, gives ADR 0013 decision 4 `--checkpoint-keep` and `--checkpoint-read`, ADR 0002 `checkpoint:`, and ADR 0029's tiers checkpoints with their own commit; gives L39.2 to L39.16 their decisions; assumes L39.17 |
+| 0035 a checkpoint is committed by its manifest, written fast and drained, and restored only when it verifies (draft) | drafts L39.1; defines ADR 0004 amendment 1's last good checkpoint, gives ADR 0013 decision 4 `--checkpoint-keep` and `--checkpoint-read`, ADR 0002 `checkpoint:`, and ADR 0029's tiers checkpoints with their own commit; gives L39.2 to L39.16 their decisions; assumes L39.17; the fifteen rules written in its Rules section on 2026-12-12 |
 | 0027 Convoy tells a group about its own objects (draft) | drafts L31.1; gives `page:<route>` (ADR 0017) and the health controller's pages (ADR 0021) their channel; gives L31.2, L31.3, L31.4, L31.6, L31.7, L31.8, L31.10, L31.11, L31.12, L31.13, L31.14, L31.15 and L31.17 their decisions; assumes L31.5 and L31.9; the thirteen rules written in its Rules section on 2026-11-13 |
 
 | ADR | Amendment | Applies |
@@ -661,6 +661,7 @@ The first table lists every finding that touches an ADR, whatever its dispositio
 | 0029 | decision 2 revised inline | L36.15 (decision 2) |
 | 0001 | amendment 2 revised again inline | L37.17 (amendment 2) |
 | 0013 | decision 7 revised inline | L38.17 (decision 7) |
+| 0004 | amendment 1 revised again inline | L39.17 (amendment 1) |
 
 ## Writing a new story
 

@@ -88,3 +88,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L26.11** (US-26) `caps: label-keys` lists the Convoy labels a telemetry store keeps; without them joins fall back to pod names and are marked (full rule in ADR 0023).
 - **L30.5, L30.10, L30.15** (US-30) admission refuses images from repositories the pod's group may not read, reports its signature mode as `verify=`, and injected containers are recorded in receipts (full rules in [ADR 0026](0026-a-registry-is-a-device-a-tag-is-a-name-for-a-digest.md)).
 - **L31.11** (US-31) events carry a deduplication key from the object's path, matching the object labels alerts carry (full rule in [ADR 0027](0027-convoy-tells-a-group-about-its-own-objects.md)).
+- **L39.12** (US-39) a checkpoint device whose replication leaves the residency is refused (full rule in [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)).

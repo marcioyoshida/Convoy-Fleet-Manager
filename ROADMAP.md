@@ -89,6 +89,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L37.14** importers in other domains read RDMA copies.
 - **L38.9** serving replicas spill to other computers in the residency.
 - **L38.15** a multi-accelerator replica is a gang that leaves the route when a member fails.
+- **L39.10** the toolbox passes the checkpoint location; formats are annotated.
+- **L39.14** restarts at another size need a format that reshards.
 
 **M4**
 
@@ -124,6 +126,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L38.4** cached weights are per-node cache entries by content id.
 - **L38.7** response-cache keys include weights, server and sampling.
 - **L38.10** weights are pinned by content id or digest.
+- **L39.3** a checkpoint commits by its manifest written last.
+- **L39.7** a restore verifies every shard against the manifest.
+- **L39.16** unchanged shards are referenced, not rewritten.
 
 **M5**
 
@@ -152,6 +157,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L36.2** archived objects are restored before a stream; a read pin holds the manifest.
 - **L36.10** reader caches go to the window device.
 - **L36.12** windows are encrypted for restricted data and removed at the end.
+- **L39.4** uncommitted shards end with their attempt.
+- **L39.9** checkpoints write to the fastest tier and drain to the durable store.
+- **L39.15** restore time is estimated and read from the nearest verified copy.
 
 **M6**
 
@@ -166,6 +174,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L37.16** a preemption notice writes out what fits.
 - **L38.14** cold starts are estimated; requests queue to `serve_queue_max`.
 - **L38.16** serving preempts batch only at its `slo:` class's priority.
+- **L39.2** retention is `--checkpoint-keep` in the contract.
+- **L39.11** readers pin checkpoints; promotion keeps them.
+- **L39.13** `--checkpoint` is not inherited.
 
 **M7**
 
@@ -213,6 +224,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L38.11** weight changes notify callers and wait for their gates.
 - **L38.12** offloaded key-value caches carry their callers' class.
 - **L38.13** calls to serving units count in the caller's budget.
+- **L39.5** checkpoints belong to the run's group and carry its class.
+- **L39.12** checkpoint copies stay in their residency.
 
 **M8**
 
@@ -261,6 +274,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L36.9** streams use every declared relay and fail over.
 - **L37.8** a lost part of a resident artifact is `EIO` under the floor.
 - **L38.8** a replica is routed only after it answers.
+- **L39.6** checkpoint stalls and storage are priced.
+- **L39.8** failed commits are events; the last commit's age degrades a run.
 
 **M9**
 

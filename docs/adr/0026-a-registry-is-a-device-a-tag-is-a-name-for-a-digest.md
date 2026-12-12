@@ -100,3 +100,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L36.2** (US-36) a stream holds a read pin on its manifest for the run, as images are pinned against lifecycle policies (full rule in [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md)).
 - **L37.7** (US-37) a resident artifact, like a digest, never changes; changed buffers are a new id (full rule in [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md)).
 - **L38.10** (US-38) model weights are pinned by digest like images, and public model hubs are upstreams (full rule in [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md)).
+- **L39.11** (US-39) a checkpoint being read is pinned like a digest in use (full rule in [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)).

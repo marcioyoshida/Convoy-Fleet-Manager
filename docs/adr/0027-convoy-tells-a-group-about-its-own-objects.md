@@ -85,3 +85,4 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L34.8, L34.15** (US-34) the ends of interactive processes raise `expiring` to the people attached, and drains are told at once (full rules in [ADR 0030](0030-an-interactive-process-holds-a-computer-while-someone-is-attached.md)).
 - **L36.5** (US-36) a stream credential that cannot be refreshed raises an event to the owning group before it expires (full rule in [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md)).
 - **L38.11** (US-38) a change of a serving unit's weights raises an event to every calling group (full rule in [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md)).
+- **L39.8** (US-39) a checkpoint that fails to commit raises an event to the run's group (full rule in [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)).
