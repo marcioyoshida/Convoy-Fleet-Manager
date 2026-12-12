@@ -120,7 +120,7 @@ Rules:
 
 ## 5. The planner
 
-Order of attempts, first that fits wins. Thresholds are platform-profile defaults; the user overrides with `--engine` or a `@remote` marker.
+Order of attempts, first that fits wins. Thresholds are platform-profile defaults; the user overrides with `--engine=<backend>` and pins a stage to one computer with `--on=<path>` (ADR 0025 decision 4); the `@remote` marker is retired (decided 2026-12-12 by consistency pass D1, `docs/consistency-pass.md`).
 
 | Backend | When | Where it runs |
 |---|---|---|

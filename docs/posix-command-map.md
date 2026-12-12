@@ -257,6 +257,47 @@
 - **Partial** rows are where leaks live. Each note names the difference the user will see; none of them is hidden behind emulation.
 - The ten **Dropped** rows are SCCS, printing and terminal chat. Their use cases are covered by Git, artifacts and collaborative sessions.
 
+## Flag index · 2026-12-12 · consistency pass M1
+
+ADR 0013 decision 11 (revised 2026-12-12) keeps the flags of `explain`, `run`, `batch`, `cron`, `replay`, `wait` and the unit verbs in ADR 0013: the contract and unit flags in decision 4, `wait` in decision 5, `replay` in decision 6, the unit verbs in decision 7. A flag of any other verb is decided in the record that defines the verb and listed here in the same change. Flags of the device and platform verbs that ADR 0013 decisions 8 and 9 already give are not repeated.
+
+| Flag | Verb | What it binds to | Record |
+|---|---|---|---|
+| `--actor=<user>` | `find`, `secret list` | the actor annotation and the receipts; versions known to the actor | ADR 0018 decision 1; ADR 0007 rule L17.8 |
+| `--adopt` | `mknod` | registers an existing resource under a package's module | ADR 0024 decision 8 |
+| `--allow-write` | `mount` (warehouse) | a writable warehouse mount on a regulated profile | ADR 0015 decision 6 |
+| `--base=<digest>` | `ls` (registry) | images built on a base | ADR 0026 decision 5 |
+| `--by=<group>` | `cost` | declared and settled spend per group | ADR 0018 rule L19.1 |
+| `--copy-values` | `secret move` | copies values controller-side between two vaults | ADR 0007 rule L27.11 |
+| `--drop=<input>` | `mknod` (another module) | an input the target module does not support | ADR 0024 decision 9 |
+| `--dry-run`, `--only=<path>`, `--share=<group>` | `lend` | what would be sent; the paths lent; who else may read | ADR 0022 decisions 1 to 3 |
+| `--fresh` | `ls` (catalog, telemetry store) | asks the store instead of the inventory | ADR 0015 decision 7, ADR 0023 decision 11 |
+| `--grant=<user\|group>[:write]` | `attach` | another person's access to an interactive process | ADR 0030 decision 3, rule L34.11 |
+| `--group` | `kill -STOP`, `kill -CONT` | every member of a coordinated group | ADR 0008 amendments 1 and 3 |
+| `--hardware` | `numactl` | memory tiers and pools of a computer | ADR 0028 decision 1 |
+| `--held` | `netstat` | held names | ADR 0019 rule L20.3 |
+| `--hold` | a telemetry read; `rm` of a broker device | stores the read as an artifact; copies held ranges first (the clash with `--retain` is consistency pass C12, awaiting decision) | ADR 0023 and ADR 0006 rule L26.3; ADR 0012 rule L27.10 |
+| `--include-secrets` | `backup` | Secret objects, audited | ADR 0007 rule L6.4 |
+| `--include-unverified` | `backup`, `cost` | objects whose labels are unverified | ADR 0018 rule L19.4 |
+| `--key=` | `tee` (topic) | keyed writes; open | ADR 0012 Consequences |
+| `--manual` | `secret rotate` | a value prompted server-side for a secret with no producer | ADR 0007 amendment 3 |
+| `--no-dead-letter` | `mkfifo` | a queue with no dead-letter path | ADR 0012 rule L13.4 |
+| `--node=<name>` | `ps`, `kill -TERM` (drain), `kill --force` | a node's processes; a drain | ADR 0009 rule L16.2; ADR 0008 amendment 4, rule L16.3; ADR 0021 decision 7 |
+| `--owner=<group>`, `--residency=<r>`, `--var <key>=<value>` | `mknod` | the device's owning group, residency and module inputs | ADR 0024 decision 3 |
+| `--partition=<spec>`, `--schema=<file>` | `mkdir` (catalog, broker) | a table's partition spec; a table's or topic's first schema | ADR 0015 decision 7; ADR 0012 decision 10 |
+| `--raw` | a read of registry-framed bytes | passes the bytes undecoded | ADR 0012 decision 10 |
+| `--replace=<predicate>` | `>` and `tee` (table) | an atomic overwrite of the selected rows; refused on a log | ADR 0015 decision 4; ADR 0012 decision 2 |
+| `--residency=<r>` | `attach` | the session of that residency | ADR 0020 decision 8; ADR 0016 rule L21.5 |
+| `--retry` | `mknod` | completes a partial install | ADR 0024 rule L28.6 |
+| `--schema-version=<n>` | a read from a topic | the reader schema pinned in the plan | ADR 0012 decision 10 |
+| `--since`, `--until`, `--step` | a telemetry read | the range, and the step for metrics; no range is a refusal | ADR 0023 decision 2 |
+| `--tree` | `ps` | a process and its descendants, summed | ADR 0004 amendment 3 |
+| `--tty=<n>`, `--share`, `--watch` | `attach` | reattach to a shell; mirror it; watch read-only | ADR 0020 decision 6 |
+| `--unknown` | `fuser` | processes whose use of a path is unknown | ADR 0007 amendment 5, rule L9.4 |
+| `--yes` | every verb that prompts (`logout`, `expose --allow=-<group>`, …) | answers a prompt, never a policy; without it a non-interactive prompt is exit 3 | ADR 0005 rule L6.7; ADR 0017 decision 2 |
+
+Spellings in the ADRs that are not Convoy flags: `--file=<Dockerfile>`, `--platform=<list>` and `--refresh-base` are arguments of the `image-build` executable after its name (ADR 0022); `srun --pty` and `scancel --signal` are Slurm's, named as what a driver calls (ADR 0025, ADR 0030); `--label k=v` on creating verbs is declined (ADR 0018).
+
 ## Rules from the user-story probes · 2026-11-09
 
 Rules the sixteen stories in `docs/user-stories/` decided for specific commands. The row in the full table is unchanged; this table is where the command's behaviour on Convoy is refined.
@@ -355,7 +396,7 @@ Rules the sixteen stories in `docs/user-stories/` decided for specific commands.
 | `cat`, `ls -l` (resident artifacts) | `ls -l` shows `resident in <domain>`; a read from outside the domain is a priced copy through the holder, or exit 3, never a hang | L37.3 |
 | `ps` (holding) | a holder that exited with importers shows `holding`, its importers, its period and its cost to date | L37.4, L37.6 |
 | `explain` (resident artifacts) | resident or staged, with both prices; holding against `hold_vs_stage`; the domain importers must be placed in; how much a preemption notice can write out | L37.6, L37.9, L37.16 |
-| `scale` (serving units) | `scale <unit> <min>..<max> --on=<metric>:<target>` writes the autoscaler's range as intent; the autoscaler alone owns the count; `ps` names the owner | L38.2 |
+| `scale` (serving units) | `scale <unit> <min>..<max> --metric=<metric>:<target>` (renamed from `--on=` 2026-12-12, consistency pass D1) writes the autoscaler's range as intent; the autoscaler alone owns the count; `ps` names the owner | L38.2 |
 | `kill -HUP` (serving units) | replicas are replaced in batches that keep ready capacity above load; a reload that cannot is refused with exit 3 and the `release --canary` spelling | L38.3 |
 | `ps` (serving units) | replicas `loading`, `ready`, `draining`, with load time; unplaced replicas and the reason | L38.8, L38.9 |
 | `explain` (serving units) | the pinned weights, the cold start against `cold_start_max`, the minimum replicas and their idle share, the price per thousand tokens and the split by caller | L38.6, L38.14 |
