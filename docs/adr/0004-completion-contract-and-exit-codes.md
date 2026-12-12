@@ -49,6 +49,8 @@ Note · 2026-11-14: the draft [ADR 0032](0032-a-stream-reads-a-pinned-manifest-t
 Note · 2026-11-14: the draft [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md) applies amendment 2's floors to resident artifacts that lose a part (`EIO`, never zeros) and has a gang restarted under amendment 1 re-import a resident artifact rather than recompute it (decisions 4, 8).
 
 Note · 2026-12-11: the draft [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md), assuming L39.17 amends amendment 1, defines the last good checkpoint as the newest committed checkpoint that verifies against its manifest, read from the nearest verified copy; `--shrink-to` restarts reshard only where the format declares it can, and an old last commit is the degraded channel of amendment 2 (decisions 5, 6).
+
+Note · 2026-12-12: the draft [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md), assuming L40.17 amends amendment 3, carries the inherited contract (remaining budget, deadline, user, class, residency) on every call a request makes between units, so a called unit's work for the request is a child of it (decision 2).
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

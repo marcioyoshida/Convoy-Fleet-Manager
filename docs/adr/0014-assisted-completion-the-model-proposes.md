@@ -83,6 +83,8 @@ The probes already written constrain the build: identity (P4), cost (P5), discon
 - [US-14](../user-stories/US-14-assisted-shell.md) probes this record in the regulated setting of US-08 and the edge setting of US-10 under the AI Engineer and Security personas. It raised six findings: L14.2 (the translation comment is free text and needs the artifact scrub) and L14.4 (provider-side retention as a `/sys` file and a `retention=0` mount option) are applied inline in decisions 5 and 3 as of 2026-11-09; L14.1, L14.3 and L14.5 are rules on the fallback notice, the number of glossed candidates and the identity and residency in force at a keystroke; L14.6 accepts that ranking is non-deterministic. They cluster with misroute S13 in the register: context that leaves the session is data at rest somewhere else.
 - Open: whether a gloss may quote a receipt of the user's own earlier run; what the ranker is allowed to learn across sessions, if anything; the `scope` option's default.
 
+
+Note · 2026-12-12: the draft [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md) gives each model device endpoints with a residency and versions with end dates, refuses calls whose data's residency excludes every endpoint, and records the provider's reported model id for every call (decisions 6, 7, 8).
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

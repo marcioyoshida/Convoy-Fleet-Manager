@@ -60,6 +60,8 @@ Facts that constrain the design:
 - ROADMAP: serving units compiled from `serve:`, multi-accelerator replicas as gangs and placement across computers are M3; weight caches by content id and response-cache keys are M4; preemption by `slo:` class and the gateway's queue and load shedding are M6; caller budgets, cache partitioning by group, the offloaded cache's class and release gates for callers are M7; readiness by answer and replicas out of the route are M8; inference server and autoscaler packages are M9; metering at the gateway, the range form of `scale` and capacity-keeping reloads are M11.
 - Open, to be settled against this record: several models served from one replica (adapters, multiplexing); weights kept resident across replicas in one domain as an ADR 0033 artifact; serving on edge computers (ADR 0031); agents that call several serving units in one request; a story that probes this record.
 
+
+Note · 2026-12-12: the draft [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md) adds a request dimension to decision 9's metering (a request's calls are summed against its budget), scopes an agent's cached answers to the user whose data built them beside decision 10's group partition, and keeps an old version routable for conversations pinned to it (decisions 3, 8, 9).
 ## Rules · 2026-12-11 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.
