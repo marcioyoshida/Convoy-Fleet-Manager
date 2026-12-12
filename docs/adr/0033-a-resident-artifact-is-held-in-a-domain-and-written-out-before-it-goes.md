@@ -58,6 +58,8 @@ Facts that constrain the design:
 - ROADMAP: placement bound to the artifact's domain, imports within a claim and RDMA copies are M3; the resident tier in the artifact index, write-out and rematerialization are M4; `holding`, its approval and write-out at a preemption notice are M6; import grants, class and residency on resident artifacts and the scrub tied to them are M7; lost parts and the domain's `resident/` listing are M8; publish and import shims in the toolbox for the dataframe, tensor and actor frameworks are M9.
 - Open, to be settled against this record: resident artifacts in a coherent CPU-GPU tier or in host memory shared by a domain; an inference service's weights or KV cache kept resident across requests (ADR 0028's open item); resident outputs of a stream (ADR 0032); a story that probes this record.
 
+
+Note · 2026-12-11: the draft [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md) treats weights loaded into a serving replica's accelerator memory as that replica's own memory under decision 1, not a resident artifact; keeping weights resident across replicas is an open item there.
 ## Rules · 2026-11-14 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

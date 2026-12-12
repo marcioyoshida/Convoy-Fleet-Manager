@@ -190,6 +190,8 @@ The remark that prompted this record: the non-Linux commands could be more compr
 
 
 Note · 2026-11-13: the draft [ADR 0027](0027-convoy-tells-a-group-about-its-own-objects.md) adds the contract flag `--notify=<group>[:<class>…]` to decision 4 and `wait --notify` to decision 5; `mailx`, `write`, `wall` and `mesg` become views of its channels (decision 9).
+
+Note · 2026-12-11: the draft [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md), assuming L38.17 amends decision 7, gives `scale` a range and a metric for units that scale on load (the autoscaler alone writes the count), and has `kill -HUP` and `release` on a serving unit keep ready capacity above load, refusing a reload that cannot (decisions 4, 5).
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

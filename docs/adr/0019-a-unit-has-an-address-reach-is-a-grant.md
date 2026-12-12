@@ -77,6 +77,8 @@ Note · 2026-11-11: the draft [ADR 0022](0022-the-laptop-lends-a-tree-the-cluste
 
 
 Note · 2026-11-14: the draft [ADR 0030](0030-an-interactive-process-holds-a-computer-while-someone-is-attached.md) serves interactive browser applications through decision 7's gateway at a path per process, with the platform login and never the application's own token (decision 3).
+
+Note · 2026-12-11: the draft [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md) has the gateway meter every call to a serving unit per calling group and process, set the server's cache salt from the caller's group, queue during cold starts and shed load by caller priority, and count only ready replicas in `endpoints` (decisions 3, 6, 7, 9, 10).
 ## Rules · 2026-11-10 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

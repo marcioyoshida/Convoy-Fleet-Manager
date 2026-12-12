@@ -86,6 +86,8 @@ Facts that constrain the design:
 
 
 Note · 2026-11-13: decision 6 stands. The draft [ADR 0027](0027-convoy-tells-a-group-about-its-own-objects.md) says what it leaves to Convoy: events about Convoy's own objects, sent to each group's route with a deduplication key from the object's path, never alerts on a series.
+
+Note · 2026-12-11: the draft [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md) gives a serving unit's `slo:` class the priority at which its new replicas may preempt batch work, and keeps decision 5's conditions as the gate for its releases, not a guarantee (decision 7).
 ## Rules · 2026-11-12 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.
