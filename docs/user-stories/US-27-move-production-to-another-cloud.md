@@ -98,7 +98,7 @@ newgrp: you are not a member of orders-leads
 #  receiving them at the freeze: nothing replicates from AlloyDB back                              (L27.8)
 
 # Week 10: decommission
-[lee] $ umount /dev/obj/by-id/cas-aws-us-east-1
+[lee] $ umount /dev/obj/by-topology/aws-us-east-1/cas
 #  the store holds 7-year receipts and held inputs under Object Lock; closing the AWS account
 #  would destroy them, and a copy to GCS starts a new lock with no chain of custody                 (L27.9)
 ```
@@ -164,7 +164,7 @@ A thirteenth question: what is "the same environment" on another provider? Auror
 | replication lag with no source | plan (L27.7) | 3 | the unit and the missing `/sys` file | the package's lag source |
 | rollback with no reverse replication | plan (L27.8) | 3 | the units that would lose writes | start the reverse unit |
 | decommission with holds | plan (L27.9) | 3 | each hold, its expiry, its store | move the holds first |
-| receipts naming a deleted broker | `replay` (L27.10) | 3 | the broker id and the hold copy, if any | `--hold` before decommission |
+| receipts naming a deleted broker | `replay` (L27.10) | 3 | the broker id and the hold copy, if any | `rm --copy-held` before decommission |
 | capabilities lost at the target | `release --to` (L27.14) | 3 under `--strict`, else a warning | each capability and the verbs it disables | install, or accept |
 | a gang on a pool whose notice is below its checkpoint time | plan (L27.13) | 3 | the notice, the checkpoint interval | a shorter interval or another pool |
 
@@ -179,7 +179,7 @@ A thirteenth question: what is "the same environment" on another provider? Auror
 - **AC-27.7** Given a replication unit, then its lag is read from `/sys/unit/<name>/lag` provided by its package, and `wait --lag-below=<n> --for=<duration>` is a valid cutover condition.
 - **AC-27.8** Given `release --to=<mount>` that moves the writes of a unit whose data is replicated, then a rollback is refused unless a reverse replication unit is running with its lag below the bound.
 - **AC-27.9** Given `umount` or decommission of a store with holds, then it is refused naming each hold; a hold moved to another store keeps its original expiry under the target's lock, and the receipt records the chain of custody (source, target, checksums, times, actors).
-- **AC-27.10** Given a broker device about to be removed, then `ls -l` lists the receipts and holds that name its offsets, and `--hold` copies the held ranges to artifacts before removal.
+- **AC-27.10** Given a broker device about to be removed, then `ls -l` lists the receipts and holds that name its offsets, and `rm --copy-held` copies the held ranges to artifacts before removal.
 - **AC-27.11** Given a mount whose secret source changes provider, then `secret move` rotates each secret on the target by default, and copies values only with `--copy-values`, controller-side between the two vaults under an approved grant.
 - **AC-27.12** Given a login token with no groups or a group overage, then the controller resolves groups from the provider's directory API, caches them with a TTL, and refuses group-gated actions with the reason when the directory is unreachable.
 - **AC-27.13** Given a pool with a preemption notice shorter than a process's final checkpoint, then the plan says that a preemption loses up to one checkpoint interval, and `--gang` refuses a checkpoint interval longer than the platform's bound for that pool.

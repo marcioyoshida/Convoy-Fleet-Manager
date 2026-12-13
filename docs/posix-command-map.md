@@ -37,7 +37,7 @@
 - **`xargs` is the fan-out primitive.** `-P` is parallelism, `-n` is partition size. It compiles to an Indexed Job or an Argo fan-out, and it is the reason a linear pipe becomes a DAG.
 - **`make` is the pipeline compiler's ancestor.** Rules are stages, targets are artifacts, mtime caching becomes content-addressed caching. A Makefile can be accepted as a plan.
 - **`time`, `timeout`, `wait`, `ulimit` are the completion contract.** `wait` returns the contract exit code, `timeout` sets the deadline, `ulimit` sets requests and limits, `time` prints the receipt.
-- **`nohup` is the promotion verb.** Remote processes are already immune to hangup; `nohup` on a local-backend command is how a small command survives the session by becoming a Job.
+- **`nohup` is the promotion verb.** Remote processes are already immune to hangup; `nohup` on a local-backend command is how a small command survives the session by becoming a Job. `nohup <pid>` on a child a unit started for a request promotes it out of the request's tree, so it outlives the request (ADR 0036 decision 4; decided 2026-12-13 by consistency pass A7).
 - **`fuser` is a safety dependency.** `umount` and `rmvol` must refuse while a volume is in use; `fuser` is the index that makes that refusal possible.
 - **`type` is the learning surface.** `type sort` prints the annotation class, so users discover what parallelizes without reading this document.
 - **Text processing is untouched.** 50+ text and file utilities run as the real binaries over partitions. None is translated into an engine operator.
@@ -151,7 +151,7 @@
 | `jobs` | Opt (UP) | process table scoped to the session | translate | Mapped | High | ps filtered by session label |
 | `kill` | Mand | signal routing table by backing object | translate | Mapped | High | TERM scales/suspends, KILL deletes, STOP freezes the cgroup, CONT unfreezes, HUP restarts; data is never deleted by kill |
 | `nice` | Mand | PriorityClass tier / Kueue workload priority at launch | translate | Mapped | Medium | Interactive outranks pipelines outranks batch; batch never preempts batch |
-| `nohup` | Mand | no-op for remote processes; promotes a local-backend command to a Job | translate | Mapped | Medium | Remote processes are already immune to hangup; nohup is how a small local command survives the session |
+| `nohup` | Mand | promotes a local-backend command to a Job, and a request's child out of the request's tree (ADR 0036, consistency pass A7); a no-op for other remote processes | translate | Mapped | Medium | Remote processes are already immune to hangup; nohup is how a small local command survives the session |
 | `ps` | Mand | process table from labelled Pods, Jobs, Deployments, CronJobs, Workflows | translate | Mapped | High | Columns TYPE, REPLICAS, GPUS, COST; one row per process however many pods back it |
 | `renice` | Mand | Kueue workload priority (mutable); rollout for Deployments | translate | Partial | Medium | Pod priority is immutable; queued workloads re-prioritize in place, running ones only via restart |
 | `time` | Mand | the receipt | translate | Mapped | High | time cmd prints wall, CPU from metrics, partitions, cache hits and cost |
@@ -268,6 +268,7 @@ ADR 0013 decision 11 (revised 2026-12-12) keeps the flags of `explain`, `run`, `
 | `--allow-write` | `mount` (warehouse) | a writable warehouse mount on a regulated profile | ADR 0015 decision 6 |
 | `--base=<digest>` | `ls` (registry) | images built on a base | ADR 0026 decision 5 |
 | `--by=<group>` | `cost` | declared and settled spend per group | ADR 0018 rule L19.1 |
+| `--copy-held` | `rm` (broker) | copies the ranges that holds name to artifacts before the device goes; renamed from `--hold` 2026-12-13 (consistency pass C12), and a telemetry read is kept with the contract flag `--retain=<duration>` | ADR 0012 rule L27.10; ADR 0023 and ADR 0006 rule L26.3 |
 | `--copy-values` | `secret move` | copies values controller-side between two vaults | ADR 0007 rule L27.11 |
 | `--drop=<input>` | `mknod` (another module) | an input the target module does not support | ADR 0024 decision 9 |
 | `--dry-run`, `--only=<path>`, `--share=<group>` | `lend` | what would be sent; the paths lent; who else may read | ADR 0022 decisions 1 to 3 |
@@ -276,7 +277,6 @@ ADR 0013 decision 11 (revised 2026-12-12) keeps the flags of `explain`, `run`, `
 | `--group` | `kill -STOP`, `kill -CONT` | every member of a coordinated group | ADR 0008 amendments 1 and 3 |
 | `--hardware` | `numactl` | memory tiers and pools of a computer | ADR 0028 decision 1 |
 | `--held` | `netstat` | held names | ADR 0019 rule L20.3 |
-| `--hold` | a telemetry read; `rm` of a broker device | stores the read as an artifact; copies held ranges first (the clash with `--retain` is consistency pass C12, awaiting decision) | ADR 0023 and ADR 0006 rule L26.3; ADR 0012 rule L27.10 |
 | `--include-secrets` | `backup` | Secret objects, audited | ADR 0007 rule L6.4 |
 | `--include-unverified` | `backup`, `cost` | objects whose labels are unverified | ADR 0018 rule L19.4 |
 | `--key=` | `tee` (topic) | keyed writes; open | ADR 0012 Consequences |

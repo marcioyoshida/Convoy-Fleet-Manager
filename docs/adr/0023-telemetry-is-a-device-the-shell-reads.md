@@ -1,6 +1,6 @@
 # ADR 0023: Metrics, logs and traces are devices the shell reads; Convoy never becomes a monitoring system
 
-**Status:** Draft · 2026-11-11 · revised 2026-11-12 with user-story findings L26.1, L26.2, L26.5, L26.9 and L26.12 (decisions 5, 3, 8, 10 and 7, marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Draft · 2026-11-11 · revised 2026-11-12 with user-story findings L26.1, L26.2, L26.5, L26.9 and L26.12 (decisions 5, 3, 8, 10 and 7, marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** rule L3.5 (`caps: metrics` for metric conditions); ADR 0009 (stderr is a log) and its amendment 1; ADR 0011 decisions 7 and 9 and amendments 1, 3 and 4 (`/sys`, device classes, drivers from packages, residency, `disconnected`); ADR 0012 (logs and queues are devices) and rule L12.4 (lag from the broker); ADR 0015 (tables and catalogs, a bounded read pins a snapshot); ADR 0001 amendment 1 (`deterministic: false`); ADR 0002 (classes, `compiles_to`); ADR 0007 amendment 5 decision 6 (`caps: log-delete`, `log-forwards`); ADR 0013 decisions 3 and 5 (`explain`, `wait`, `top`, `netstat`); ADR 0016 decisions 3 and 11 (groups, residency); ADR 0018 (labels); ADR 0021 (health collectors) and rule L23.6 (collector versions); rules L4.2 and L7.2 (self-reported metrics, declared and settled)
 
 ## Context
@@ -92,7 +92,7 @@ Note · 2026-12-11: the draft [ADR 0034](0034-a-serving-unit-loads-pinned-weight
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.
 
-- **L26.3** (US-26) a read's receipt records the source store and the resolution; `replay --verify` fails when the store would now answer from another source or resolution (a long-term store's downsampled series), naming both; `--hold` on a telemetry read stores the result as an artifact, which is what a later replay reads.
+- **L26.3** (US-26) a read's receipt records the source store and the resolution; `replay --verify` fails when the store would now answer from another source or resolution (a long-term store's downsampled series), naming both; `--retain=<duration>` on a telemetry read holds its result, an artifact, for that long, and a later replay reads the held copy (revised 2026-12-13, decided by consistency pass C12).
 - **L26.6** (US-26) an artifact written from a telemetry read records its source store and selector, takes a retention no longer than the source's unless a hold with a reason covers it, and is reached by `secret scrub` of the source through the reverse lineage index (ADR 0007 amendment 5).
 - **L26.7** (US-26) a read the store cannot estimate is bounded by its upper bound, the stored bytes of the selected streams; `telemetry_query_max` and `--budget` bind to it; the receipt records the actual; an assisted proposal that repeats a priced read shows the total before it is accepted (ADR 0014 decision 6).
 - **L26.8** (US-26) estimates use only the store's statistics and index endpoints (cardinality, label values, stream statistics), never a query over the data; a selector those endpoints cannot bound needs a label the store reports as indexed, and the plan names it.

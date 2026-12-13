@@ -1,6 +1,6 @@
 # ADR 0006: Detach is not destroy: umount, kill and rm never delete data
 
-**Status:** Proposed · 2026-11-08 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · amendment 3 added 2026-12-12 by the consistency pass (C6, C13)
+**Status:** Draft · 2026-11-08 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · amendment 3 added 2026-12-12 by the consistency pass (C6, C13) · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** docs/debate-review.md (disk verbs); docs/stories.md story 9
 
 ## Context
@@ -55,10 +55,10 @@ Each line is a `rule` finding from `docs/user-stories/README.md` written here as
 - **L1.5** (US-01) retention class `partial`, default seven days, marked in `ls -l /artifacts` and priced in the receipt.
 - **L5.6** (US-05) the session pre-creates PVCs named `<pid>-<index>` and mounts them by index through the downward API; they are retained on restart and on `kill` (ADR 0006); M3 exit criterion gains this case.
 - **L6.2** (US-06) `rmdir` refuses a non-empty namespace; `rm -r` on a namespace is refused and points to `rmvol --with-data`, which lists everything that would be lost (revised 2026-12-12, consistency pass C14), and, for namespaces with volumes, a second approval (US-03 L3.1); reclaim policy Retain is the platform default.
-- **L8.6** (US-08) holds pin the image by digest in place, by a protected tag or the provider's immutability, and copy it into a platform-held registry device (`/dev/registry/by-id/held`) only where neither exists, refusing when no held registry exists either (ADR 0026; revised 2026-12-12, consistency pass C9).
+- **L8.6** (US-08) holds pin the image by digest in place, by a protected tag or the provider's immutability, and copy it into a platform-held registry device (`/dev/registry/by-kind/held/<id>`, one per residency, the one in the hold's residency; revised 2026-12-13 by consistency pass C10) only where neither exists, refusing when no held registry exists either (ADR 0026; revised 2026-12-12, consistency pass C9).
   Note · 2026-11-13: the draft [ADR 0026](0026-a-registry-is-a-device-a-tag-is-a-name-for-a-digest.md) makes `held` one kind of registry device and pins every digest a hold covers, a receipt within retention names or a unit runs (decision 6).
 - **L11.4** (US-11) `explain --retain` prices the copy per month in the band.
-- **L26.3** (US-26) `--hold` on a telemetry read stores the result as an artifact, so a later `replay` reads it rather than a store that has since downsampled (full rule in ADR 0023).
+- **L26.3** (US-26) `--retain=<duration>` on a telemetry read keeps its result, an artifact like every read's, under a hold for that long, so a later `replay` reads the held copy rather than a store that has since downsampled (full rule in ADR 0023; revised 2026-12-13, decided by consistency pass C12).
 - **L27.9** (US-27) `umount` or decommission of a store with holds is refused, naming each hold; `hold move <store>` copies held artifacts to a store with `caps: object-lock` or `bucket-lock`, sets the target lock to the original expiry, verifies content ids, and records the chain of custody (source, target, checksums, times, actors) in the hold's receipt.
 - **L28.5, L28.6** (US-28) a plan may not destroy or replace a data-holding resource the change did not name; a partial apply registers `iac: partial` and is priced until completed or removed (full rules in ADR 0024).
 - **L30.3, L30.4** (US-30) `rm` of a digest pinned by a running unit, a receipt within retention or a hold is refused; lifecycle policies that would expire a pinned digest are reported and the digest protected first (full rules in [ADR 0026](0026-a-registry-is-a-device-a-tag-is-a-name-for-a-digest.md)).

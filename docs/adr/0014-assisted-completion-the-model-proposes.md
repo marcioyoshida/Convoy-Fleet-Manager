@@ -1,6 +1,6 @@
 # ADR 0014: Completion is type-directed; a model may rank and translate, and the model is a device
 
-**Status:** Draft · 2026-11-09 · revised 2026-11-09 with user-story findings L14.2 and L14.4 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Draft · 2026-11-09 · revised 2026-11-09 with user-story findings L14.2 and L14.4 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** ADR 0002 (annotation classes give the grammar its types); ADR 0004 (contract flags); ADR 0005 (the session owns the context completion reads); ADR 0007 (secrets never reach the client or a model); ADR 0011 (device classes, mount options, `/sys`, `disconnected`); ADR 0013 (the verb set, `explain --json`, uniform refusals); docs/user-stories/README.md probes P4 (identity leak), P5 (invisible cost), P8 (partial fleet), P11 (data at rest)
 
 Note · 2026-11-10: the draft [ADR 0021](0021-a-node-is-tested-before-it-is-trusted.md) decision 6 is the one place a model's judgment leads to an action with no cursor: the node health agent, a session under a platform service identity, returns typed verdicts that cite probe receipts, from a fixed action set, within a disruption budget. Decision 9 below is unchanged for every session a person or a team owns.
@@ -38,7 +38,7 @@ The probes already written constrain the build: identity (P4), cost (P5), discon
 
 2. **The model proposes, the planner disposes.** A model attached to the session may do three things and nothing else:
    - **rank** the candidate set of decision 1 and attach a one-line gloss to each candidate, using what `explain --json` would print for the line so far;
-   - **translate** a comment (`# reprocess yesterday's orders into eu`) into a draft line, inserted at the prompt, never run; the draft is ordinary input and passes through `explain` like anything typed;
+   - **translate** a comment (`# reprocess yesterday's orders into eu`) into a draft line, inserted at the prompt, never run; the draft is ordinary input and passes through `explain` like anything typed; ADR 0024 decision 9 uses this to draft `mknod` lines for resources outside any device module (noted 2026-12-13, consistency pass D4);
    - **gloss** a refusal or a warning from `explain` with a suggested alternative, which is again only input.
 
    A proposal that contains a token outside the candidate set, or that does not type-check, is dropped by the session and counted (decision 8). The model never completes a value for a secret, a token, an approval or a confirmation, and `--with-data`, `--force` and `rmvol` are never pre-filled.

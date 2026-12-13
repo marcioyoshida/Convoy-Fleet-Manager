@@ -1,6 +1,6 @@
 # ADR 0011: Clusters are devices under `/dev`; the session mounts them
 
-**Status:** Proposed · 2026-11-08 · amendment 4 revised 2026-11-14 with user-story finding L35.9, marked inline
+**Status:** Draft · 2026-11-08 · amendment 4 revised 2026-11-14 with user-story finding L35.9, marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** ADR 0005 (session owns the mount table); ADR 0010 (platform defaults); docs/stories.md story 1 (`cd /clusters/…`); docs/debate-review.md §multi-cluster; ROADMAP M5, M8
 
 ## Context
@@ -39,7 +39,7 @@ Facts that constrain the design:
 
 1. **Clusters are character devices under `/dev/k8s/`.** A device node is the raw API endpoint plus the *right to obtain* a credential for it. It is not walkable. `ls /dev/k8s/by-id` lists the fleet; `cd` into a device node is an error that names the mount verb.
 
-2. **`by-id` is the truth; every tree is a view.** The canonical directory is flat and keyed by the cloud's own identifier. Provider, region, label and topology trees are symlink farms generated from the inventory, exactly as udev generates `/dev/disk/by-*`. A topology with no region (on-prem, edge, constellation) is just another view with different path components.
+2. **`by-id` is the truth; every tree is a view.** The canonical directory is flat and keyed by the cloud's own identifier. Provider, region, label, kind and topology trees are symlink farms generated from the inventory (a kind or a role, such as a held registry or a topology's artifact store, is one of these views and never a `by-id` name; revised 2026-12-13, decided by consistency pass C10), exactly as udev generates `/dev/disk/by-*`. A topology with no region (on-prem, edge, constellation) is just another view with different path components.
 
    ```
    /dev/k8s/
@@ -105,7 +105,7 @@ Note · 2026-11-13: the draft [ADR 0026](0026-a-registry-is-a-device-a-tag-is-a-
 
 **Context.** `release` writes to a GitOps repository that is not in the device tree: no identity, no mount options, no `df`. The artifact store, where every pipe and receipt lives, was never placed at all; a single global store breaks residency for every intermediate artifact (ADR 0001 amendment 2).
 
-**Decision.** Two more classes under decision 9. Source repositories are `/dev/scm/by-id/<id>`, mounted with a write identity and a `branch=` option, so `release` and every other intent write (ADR 0010 amendment 1) has a place to write and the credential is a reference. Artifact stores are `/dev/obj/by-id/cas-<topology>`, one per topology the platform serves, selected per stage by residency; the platform's inventory supplies them and the planner never writes to a store outside the stage's residency. Both appear in `df` with usage, cost and retention, and both have `/sys` metadata including topology.
+**Decision.** Two more classes under decision 9. Source repositories are `/dev/scm/by-id/<id>`, mounted with a write identity and a `branch=` option, so `release` and every other intent write (ADR 0010 amendment 1) has a place to write and the credential is a reference. Artifact stores are listed as `/dev/obj/by-topology/<topology>/cas` (a view, revised 2026-12-13 by consistency pass C10), one per topology the platform serves, selected per stage by residency; the platform's inventory supplies them and the planner never writes to a store outside the stage's residency. Both appear in `df` with usage, cost and retention, and both have `/sys` metadata including topology.
 
 **Consequences.** The GitOps repository is now something `fuser` can report holders of and `ls -l` can show the identity of. Receipts name the store of every artifact. A fleet with one region has one store and sees no difference.
 

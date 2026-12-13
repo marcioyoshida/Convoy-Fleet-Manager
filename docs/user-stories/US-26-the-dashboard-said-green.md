@@ -155,9 +155,9 @@ replay ok
 |---|---|---|---|---|
 | canary condition over both versions | plan (L26.1) | 3 | the selector and the version label it lacks | `--slo` on the canary's series |
 | a settled read that receives late data | the tenant's window (L26.2) | none; the read is not cached | the settle state per tenant | rerun later |
-| replay across a downsampling boundary | `replay --verify` (L26.3) | 1 | resolution then and now | `--hold` the original read |
+| replay across a downsampling boundary | `replay --verify` (L26.3) | 1 | resolution then and now | `--retain` the original read |
 | on-call has no read grant | plan (L26.5) | 3 | the device, the readers group, how to join it | the platform's `telemetry_readers` |
-| artifact outliving its source | put (L26.6) | 0 | retention capped to the source's | `--hold` with a reason |
+| artifact outliving its source | put (L26.6) | 0 | retention capped to the source's | `--retain=<duration>` with a reason |
 | unestimable scan | plan (L26.7) | 3 above `telemetry_query_max` | the upper bound used | a narrower range or selector |
 | pushdown on an analysed store | plan (L26.9) | none | `narrowed: no (token store)` | none needed |
 | partial trace | the read (L26.10) | 0 degraded | the stores missing | `attach --residency` |

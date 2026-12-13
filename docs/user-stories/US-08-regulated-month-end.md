@@ -30,7 +30,7 @@
 
 - **Capabilities**: `artifact-store` in `eu-west-1`, `alerting`, `registry-hold`, `object-lock` or copy-on-hold for inputs (L8.3).
 - **Packages**: `extract`, `fx-normalize`, `close` as user tools with annotations; the alerting package providing `page:`.
-- **Mounts**: `/clusters/prod-eu` with `residency=eu`; `/s3/eu/ledger`, `/s3/eu/ref`; `/artifacts` on `/dev/obj/by-id/cas-eu-west-1`.
+- **Mounts**: `/clusters/prod-eu` with `residency=eu`; `/s3/eu/ledger`, `/s3/eu/ref`; `/artifacts` on `/dev/obj/by-topology/eu-west-1/cas`.
 - **Annotations**: standard classes; nothing exotic.
 - **Platform defaults** `explain` must print: the artifact store chosen and its region, the time zone the deadline is read in, the hold mechanism for inputs and the toolbox image, the alerting route.
 

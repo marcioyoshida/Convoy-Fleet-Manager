@@ -1,6 +1,6 @@
 # ADR 0013: The native verbs are a closed set with one shape, and `explain` is the gate they all pass through
 
-**Status:** Draft · 2026-11-09 · revised 2026-11-10 with user-story findings L24.3 and L24.4 (marked inline) · decision 7 revised 2026-12-11 with user-story finding L38.17, marked inline · decision 5 revised 2026-12-12 with user-story finding L41.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Draft · 2026-11-09 · revised 2026-11-10 with user-story findings L24.3 and L24.4 (marked inline) · decision 7 revised 2026-12-11 with user-story finding L38.17, marked inline · decision 5 revised 2026-12-12 with user-story finding L41.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** ADR 0003 (backends, `--engine`); ADR 0004 (contract flags and exit codes); ADR 0005 (session verbs); ADR 0006 (`rmvol`, `--retain`, `replay`); ADR 0007 (`secret`); ADR 0010 (`pkg`, `tool`, `caps`, `release_path`); ADR 0011 (`mount` options, `df`, `caps` per device); ADR 0012 (`seek`, `wait --lag-below`); docs/pipeline-compiler.md §5.2 (`explain`) and §7 (contract); docs/posix-command-map.md (the verbs POSIX already defines); docs/user-stories/README.md (every story's "platform defaults `explain` must print")
 
 ## Context
@@ -82,7 +82,9 @@ The remark that prompted this record: the non-Linux commands could be more compr
           ( '<pipeline>' | --package=<pkg>[/<kind>] )
      batch [the same flags] …
      nohup <local command>
+     nohup <pid>
      ```
+   - **`nohup`** promotes a local-backend command to a Job; on the pid of a child a unit started for a request, it promotes the child out of the request's tree, to the agent's group with the request's user as its actor ([ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md) decision 4); on any other remote process it is a no-op, since remote processes are already immune to hangup (decided 2026-12-13 by consistency pass A7).
    - **reads** everything `explain` reads, plus the data the stages read.
    - **writes** the objects the plan names (Indexed Job, JobSet, Argo Workflow, Deployment and Service for a unit, a package CRD for `--package`), labelled with the `convoy.io/` set of ADR 0018 (group, kind, pid, session, plan, stage, residency; the actor is an annotation, L19.5), printed per object; one receipt per process; ledger lines as cost settles; for a GitOps-managed target, intent in the repository instead of the object (L3.2, L9.3).
    - **flags** the contract flags are one table, shared by `run`, `batch`, `explain` and `cron`:
@@ -174,7 +176,7 @@ The remark that prompted this record: the non-Linux commands could be more compr
    | `tool` | `add <name>[@<version>]`, `remove <name>`, `list` | a toolbox image layer, pinned in the session; an annotation entry is mandatory or the tool is `non-parallel` (ADR 0002) | no annotation entry and `--strict` |
    | `secret` | `set <name>`, `rotate <name> [--leaked]`, `retire <name> <vN> [--when=<condition>] [--force]`, `scrub <name> <vN> [--scope=all <path>] [--redact] [--purge]`, `list` | versions at the vault and the reference index; `scrub` quarantines matched artifacts and log segments (ADR 0007 amendment 5); never prints a value (ADR 0007) | `retire` while a reachable reference exists; `--force` without a second identity (L9.8); `scrub --purge` without approval or on a held artifact |
    | `approve`, `deny` | `approve <pid>[.<n>] [-m <note>]`, `deny <pid>[.<n>] -m <reason>` | an answer on the approval object `/sys/proc/<pid>/approval/<n>` (ADR 0017), by a user who is a member of the approving group or its fallback, other than the requesting actor, from their own session; the pinned plan hash is what is approved; the process resumes or exits 3 | the answerer is the actor, a service identity, outside the group, or in the requesting session; the plan hash changed (the object is `void`); `explain` refuses at plan time when the group has no second member (ADR 0016 decision 7) |
-   | `pause`, `resume` | `pause <pid>`, `resume <pid>` | a CRIU checkpoint artifact and the pod released; a new pod from the checkpoint (ADR 0008) | no CRI-O on the node; a group without `freeze_max_seconds` (L5.2) |
+   | `pause`, `resume` | `pause <pid>`, `resume <pid>` | a committed framework checkpoint (ADR 0035) and the computer released; a new process from the checkpoint (ADR 0008; revised 2026-12-13, decided by consistency pass A8) | `checkpoint: none` (L2.6); a computer whose `signals=` does not list `pause` (L29.2) |
 
 10. **Refusals are uniform.** A refusal is exit 3, one line naming the rule, the capability or the policy it comes from, and at least one alternative. A verb never silently does less than asked: no fallback from a metric condition to rollout status, from a follow to a bounded read, from a group freeze to a per-member signal, from a mount option to no option. Where the design prefers a weaker action it says so in `explain` before and in the receipt after.
 

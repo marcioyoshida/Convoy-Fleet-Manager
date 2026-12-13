@@ -1,6 +1,6 @@
-# ADR 0008: Signals route by backing object; STOP is a cgroup freeze, pause is CRIU
+# ADR 0008: Signals route by backing object; STOP is a cgroup freeze, pause is a checkpoint and a release
 
-**Status:** Proposed · 2026-11-08 · revised 2026-11-12 with user-story finding L27.13 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Draft · 2026-11-08 · revised 2026-11-12 with user-story finding L27.13 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** docs/debate-review.md §2, §6
 
 ## Context
@@ -9,7 +9,7 @@ Notes mapped SIGSTOP variously to scale-to-zero (kills the process), to CRIU (re
 
 ## Decision
 
-The toolbox entrypoint is a real init and commands run under `exec`. TERM acts on the owning object (suspend a queued Job, delete pods with grace, scale a Deployment to zero). KILL uses grace 1 s without `--force` unless the node is gone. STOP/CONT freeze and thaw the pod cgroup through a node agent, keeping memory and resources. A new verb `pause`/`resume` uses CRIU where the runtime supports restore. Grace period comes from the annotation `checkpoint_seconds`.
+The toolbox entrypoint is a real init and commands run under `exec`. TERM acts on the owning object (suspend a queued Job, delete pods with grace, scale a Deployment to zero). KILL uses grace 1 s without `--force` unless the node is gone. STOP/CONT freeze and thaw the pod cgroup through a node agent, keeping memory and resources. A new verb `pause` asks the program for a checkpoint under its `checkpoint:` annotation ([ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md)), waits up to the annotation's `checkpoint_seconds` for the checkpoint to commit, then releases the computer; `resume` starts a new process from that checkpoint. `pause` is refused for `checkpoint: none` (L2.6) and on a computer whose `signals=` does not list it (L29.2); a CRIU process image stays open in ADR 0035 (revised 2026-12-13, decided by consistency pass A8).
 
 ## Consequences
 
