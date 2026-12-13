@@ -54,6 +54,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L34.4** `^Z` in an interactive terminal says the allocation still counts.
 - **L34.11** a second person attaches only by the owner's grant.
 - **L34.15** every end of an interactive process is warned.
+- **L42.2** a launch from inside an interactive process names the person whose input ran it.
+- **L42.3** `nohup` in an interactive terminal is a launch from inside.
+- **L42.4** a warned interactive end takes a final checkpoint.
 
 **M3**
 
@@ -138,6 +141,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L41.2** a request's timers are held by the controller, never as managed objects.
 - **L41.7** inputs are read again before a resumed request writes.
 - **L41.15** a wait resumes once; idempotency keys survive resumes.
+- **L42.5** `latest` enters the reader's artifact id as a step.
+- **L42.7** runs of unreleased notebook files are not promoted.
 
 **M5**
 
@@ -169,6 +174,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L39.4** uncommitted shards end with their attempt.
 - **L39.9** checkpoints write to the fastest tier and drain to the durable store.
 - **L39.15** restore time is estimated and read from the nearest verified copy.
+- **L42.6** a reader of `latest` pins one checkpoint at a time.
+- **L42.13** a checkpoint's only copy at sea is kept until drained.
 
 **M6**
 
@@ -192,6 +199,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L41.4** suspended requests end at a declared wait deadline.
 - **L41.8** any outcome of a wait resumes the request.
 - **L41.13** children of a suspended request inherit its wait deadline, still capped by a Convoy caller's remaining time and budget (consistency pass A5).
+- **L42.15** a wait may not outlast its delegation.
+- **L42.19** a request's children at sea are cancelled at contact and billed to it.
 
 **M7**
 
@@ -250,6 +259,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L41.10** approvals inside requests are ADR 0017 objects.
 - **L41.11** an approver is independent of the request's user and inputs.
 - **L41.12** waiting state keeps its class and retention.
+- **L42.11** an edge computer's residency is its contract's; delivery held on location.
+- **L42.14** a removed edge computer's only copies are drained, then wiped past retention.
+- **L42.17** an outside event resumes only from the sender its wait names.
 
 **M8**
 
@@ -303,6 +315,9 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L40.8** fallback answers are declared, recorded and degraded.
 - **L41.6** waiting holds no replica and is priced as storage.
 - **L41.16** a wait on a platform group raises bounded events.
+- **L42.10** components replaced on a device are `drifted`.
+- **L42.16** a lost device under a waiting request is reported.
+- **L42.18** a fan-out's end withdraws what it never delivered.
 
 **M9**
 
@@ -328,6 +343,8 @@ From the user-story probes. Each milestone's exit criteria include the rules lis
 - **L29.2** signals a computer does not deliver are refused.
 - **L35.7** signals to a device out of contact are queued.
 - **L35.15** edge receipts carry the clock source and offset.
+- **L42.8** one writer per fleet manager component.
+- **L42.9** artifacts move to devices as missing shards.
 
 **M11**
 
