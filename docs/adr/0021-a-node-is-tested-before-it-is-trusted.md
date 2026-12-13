@@ -1,6 +1,6 @@
 # ADR 0021: A node is tested before it is trusted; an agent judges, a policy acts
 
-**Status:** Draft · 2026-11-10 · revised 2026-11-10 with user-story findings L23.1, L23.2 and L23.3, and 2026-11-14 with L32.6 (decisions 2 and 3), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-10 · revised 2026-11-10 with user-story findings L23.1, L23.2 and L23.3, and 2026-11-14 with L32.6 (decisions 2 and 3), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** ADR 0011 amendment 5 (the node tree, `health`, `online`, `fenced`, `rm` as replacement) and amendment 4 (`disconnected` is a state); ADR 0008 amendment 4 (a process in kernel wait is unterminatable; fencing is a node verb); ADR 0003 rule L16.6 (cordoned capacity leaves the plan-time check); ADR 0010 (platform defaults, packages, `caps`) and amendment 1 (`rm` is intent to the pool manager); ADR 0014 decisions 2, 3, 5 and 9 (the model proposes, the model is a device, the outbound scrub, no model without a cursor); ADR 0016 decision 5 (an agent is a session under a service identity); ADR 0017 (approvals; agents never approve); ADR 0018 (labels signal, admission decides); ADR 0020 decision 1 (long-lived actors live in the controller); US-16 (the node fault an SRE handled by hand)
 
 ## Context

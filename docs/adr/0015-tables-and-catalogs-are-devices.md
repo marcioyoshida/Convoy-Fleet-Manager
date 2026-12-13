@@ -1,6 +1,6 @@
 # ADR 0015: Tables and catalogs are devices; a read pins a snapshot and a write is one commit
 
-**Status:** Draft · 2026-11-09 · revised 2026-11-09 with user-story findings L15.1 and L15.5 (marked inline)
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-09 · revised 2026-11-09 with user-story findings L15.1 and L15.5 (marked inline)
 **Supersedes / relates to:** ADR 0001 (pipe is a staged artifact; amendment 2, store per topology); ADR 0002 (typed verbs are the only engine mapping; amendment 1, idempotency); ADR 0006 (amendments 1 and 2, holds); ADR 0010 (packages, intent writes); ADR 0011 (device classes, mount options, `caps` drivers); ADR 0012 (the three faces, partitions as granularity, misroute S12); ADR 0013 (verb shape, `explain`); docs/pipeline-compiler.md §8.3 and §8.4 (text tools on typed data, the structured path); docs/user-stories/README.md probes P6 (lying cache), P5 (invisible cost), P11 (data at rest)
 
 ## Context

@@ -1,6 +1,6 @@
 # ADR 0020: A session is a journal and a login, not a pod to keep alive
 
-**Status:** Draft · 2026-11-10 · revised 2026-11-10 with user-story findings L21.2 and L21.4, and 2026-11-14 with L34.3 (decision 7), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-10 · revised 2026-11-10 with user-story findings L21.2 and L21.4, and 2026-11-14 with L34.3 (decision 7), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** ADR 0005 (the session is a server-side object; this record is its design); docs/stories.md (session placement and durability, the architecture-changing row); docs/debate-review.md §7 and ADR 0009 (the session watches each object and persists its exit code, which this record moves to the controller; the receipt spool of ADR 0009 amendment 1 is unchanged); ADR 0006 (detach is not destroy); ADR 0011 (the `self` device, amendment 4 on disconnected devices); ADR 0014 (completion state per session); ADR 0016 decisions 1, 5, 9, 10 and 11 (the login token, launched processes as `svc:<group>`, lifecycle at the provider, mount profiles, the session's location as a residency fact); ADR 0017 decision 4 (the controller owns the gate); ADR 0019 decision 7 (the hosts view) and rule L20.9 (promotion re-plans reach); rule L6.7 (prompts in non-interactive sessions)
 
 ## Context
@@ -87,7 +87,7 @@ Facts that constrain the design:
 Note · 2026-11-11: the draft [ADR 0022](0022-the-laptop-lends-a-tree-the-cluster-builds-it.md) adds a lend channel to the attach protocol of decision 5: the client sends content-addressed snapshots of a declared directory, by request from its manifest, and `attach` gains `--lend` and `--env-of`.
 
 
-Note · 2026-11-14: the draft [ADR 0030](0030-an-interactive-process-holds-a-computer-while-someone-is-attached.md) carries interactive terminals on decision 5's attach channel, adds grants to attach (`attach <pid> --grant=`), and, assuming L34.3 revises decision 7, binds an interactive process's lifetime to attach (decisions 3, 4).
+Note · 2026-11-14: the draft [ADR 0030](0030-an-interactive-process-holds-a-computer-while-someone-is-attached.md) carries interactive terminals on decision 5's attach channel, adds grants to attach (`attach <pid> --grant=`), and, through L34.3's revision of decision 7 (applied; reworded at acceptance, 2026-12-13), binds an interactive process's lifetime to attach (decisions 3, 4).
 
 Note · 2026-12-12: the draft [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md) adds suspended requests, their waits and their delegations to what the controller holds and journals in each residency, so a waiting request survives the replica, the node and the computer that began it (decisions 1, 4, 6).
 ## Rules · 2026-11-10 · from the user-story probes

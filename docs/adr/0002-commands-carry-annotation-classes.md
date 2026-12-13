@@ -1,6 +1,6 @@
 # ADR 0002: Commands carry annotation classes; text tools are never translated
 
-**Status:** Proposed · 2026-11-08 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §3, §8.3, §8.4; toolbox/annotations.yaml
 
 ## Context

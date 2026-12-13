@@ -1,6 +1,6 @@
 # ADR 0009: stdout is an artifact, stderr is a log, the exit code is a receipt
 
-**Status:** Proposed · 2026-11-08
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08
 **Supersedes / relates to:** docs/debate-review.md §1; ADR 0001
 
 ## Context

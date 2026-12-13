@@ -1,6 +1,6 @@
 # ADR 0028: Memory has a distance, and a domain is claimed whole
 
-**Status:** Draft · 2026-11-14 · rules from user story US-32 added 2026-11-14 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-14 · rules from user story US-32 added 2026-11-14 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** open finding L32.1 (memory domains, distances and tiers are not modelled; shared in-memory stores are not devices); ADR 0025 decisions 2, 4, 5 and 9 (the computer contract, placement as one ordered filter, no federated computer, cost in the computer's unit); ADR 0004 amendments 1 and 3 (the gang contract, the inherited contract); ADR 0008 amendments 1 and 4 (coordinated groups, fencing); ADR 0021 decisions 2, 3, 4 and 9 (component classes, attribution, exclusion, receipts); ADR 0011 decisions 7 and 9 and amendments 1 and 4 (`/sys`, the same rules for every class with `/dev/accel` as DRA claims, drivers from packages, `disconnected`); ADR 0001 amendment 2 (the artifact store per topology); ADR 0003 amendment 1 (placement by locality); ADR 0013 decision 4 (contract flags); ADR 0016 decisions 2, 3 and 8 (rights to groups, objects belong to a group, the group is the cost centre); ADR 0017 decision 2 (gates from policy); ADR 0024 decision 8 (a device not installed by a module says so); walkthroughs 2 and 5; the command map row for `ipcs`
 
 ## Context

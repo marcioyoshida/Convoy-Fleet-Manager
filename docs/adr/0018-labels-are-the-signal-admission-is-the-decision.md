@@ -1,6 +1,6 @@
 # ADR 0018: Labels are the signal to the platform; admission is the decision
 
-**Status:** Draft · 2026-11-10 · revised 2026-11-10 with user-story findings L19.5 and L19.7 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-10 · revised 2026-11-10 with user-story findings L19.5 and L19.7 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §6.3 and §9 (the `convoy.io/pid`, `session`, `plan`, `stage` labels on compiled objects); ADR 0010 amendment 1 (management detected from the GitOps tracking label); ADR 0011 decision 2 (`by-label` views) and amendment 3 (`nsmap`, the reverse recorded on the namespace; `residency`); ADR 0012 rule L12.6 (members not labelled by Convoy); ADR 0013 decision 3 (`explain` writes); ADR 0016 decisions 3 and 8 (group-owned objects, owner labels compared by CEL admission); ADR 0017 (the `Approval` resource); rule L6.6 (`?` owner for unlabelled namespaces)
 
 ## Context

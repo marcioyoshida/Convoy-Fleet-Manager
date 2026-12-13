@@ -1,6 +1,6 @@
 # ADR 0022: The laptop lends its working tree; the cluster builds, runs and debugs it
 
-**Status:** Draft · 2026-11-11 · revised 2026-11-11 with user-story findings L25.1, L25.4, L25.7 and L25.11 (decisions 1, 2, 4, 5 and 6, marked inline) and rule L25.10 (decision 3); revised 2026-11-13 with L30.7 (decision 4)
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-11 · revised 2026-11-11 with user-story findings L25.1, L25.4, L25.7 and L25.11 (decisions 1, 2, 4, 5 and 6, marked inline) and rule L25.10 (decision 3); revised 2026-11-13 with L30.7 (decision 4)
 **Supersedes / relates to:** open finding L24.1 (the laptop's working tree and local images have no path into the session); ADR 0005 (the laptop is a terminal); ADR 0020 decisions 2, 5 and 8 (the journal, the attach protocol and its channels, hosts per residency); ADR 0011 amendment 2 (source repositories are devices) and amendment 4 (`disconnected`); ADR 0001 (artifact ids from content); ADR 0003 and rule L24.5 (local stages run in the source mount's image); ADR 0007 amendment 2 (the artifact store is a secret sink, the put-time scrub); ADR 0013 decisions 3, 4 and 7 with L24.3 and L24.4 (unit env is a declaration, `explain --at`, the release diff) and rules L24.2, L24.8 and L24.9 (platforms, branch units, provenance); ADR 0019 decisions 4 and 7 (egress, the hosts view and `attach -L`); ADR 0016 decisions 3 and 5 (objects belong to groups; processes run as `svc:<group>`); US-24 (the developer persona)
 
 ## Context

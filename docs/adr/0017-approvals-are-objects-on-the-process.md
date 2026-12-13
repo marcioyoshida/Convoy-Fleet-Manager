@@ -1,6 +1,6 @@
 # ADR 0017: An approval is an object on the process; it approves a pinned plan, from another person's session
 
-**Status:** Draft · 2026-11-10 · revised 2026-11-10 with user-story findings L18.1 and L18.2, and 2026-11-13 with L31.5 (decision 5) and L31.9 (decision 7), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-10 · revised 2026-11-10 with user-story findings L18.1 and L18.2, and 2026-11-13 with L31.5 (decision 5) and L31.9 (decision 7), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** ADR 0004 (completion contract; `/sys/proc/<pid>/`); ADR 0005 (session is server-side; rule L6.7, prompts in non-interactive sessions); ADR 0006 (detach is not destroy; amendment 2, a hold extends to inputs); ADR 0008 (amendment 4, fencing while powered on); ADR 0010 (platform defaults; amendment 1, intent writes); ADR 0013 (`approve`, `release`, `expose`, `secret retire`, `wait`, uniform refusals); ADR 0016 (decisions 5, 6 and 7; rule L17.3); user-story findings L3.1, L6.2, L9.8, L13.1, L17.3
 
 ## Context

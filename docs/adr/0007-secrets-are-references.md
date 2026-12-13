@@ -1,6 +1,6 @@
 # ADR 0007: Secrets are references in the session, never values
 
-**Status:** Proposed · 2026-11-08
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08
 **Supersedes / relates to:** docs/debate-review.md §3
 
 ## Context

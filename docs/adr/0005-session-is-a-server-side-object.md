@@ -1,6 +1,6 @@
 # ADR 0005: The session is a server-side object with a thin client
 
-**Status:** Proposed · 2026-11-08
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08
 **Supersedes / relates to:** docs/stories.md (abstractions); docs/debate-review.md §7
 
 ## Context

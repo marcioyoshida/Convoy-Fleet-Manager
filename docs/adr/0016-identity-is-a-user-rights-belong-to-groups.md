@@ -1,6 +1,6 @@
 # ADR 0016: Identity is a user; rights belong to groups
 
-**Status:** Draft · 2026-11-10 · revised 2026-11-10 with user-story findings L17.1, L17.2 and L17.5, and 2026-11-12 with L27.12 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-10 · revised 2026-11-10 with user-story findings L17.1, L17.2 and L17.5, and 2026-11-12 with L27.12 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
 **Supersedes / relates to:** ADR 0005 (one session pod per user; identity stores its state there); ADR 0006 (detach is not destroy; holds); ADR 0007 (secrets are references, reference-only RBAC); ADR 0008 (amendment 4, fencing is a node verb); ADR 0011 (decision 4, opening a device is the credential exchange; consequence "the mount's identity is what every process launched under that path runs as, and `sudo --as` is a remount"); ADR 0012, 0014, 0015 (mount examples with `identity=` and `role=`); ADR 0013 (`approve`, `sudo`, `id`, `whoami`, `chown`, `newgrp` in the POSIX list); docs/stories.md (identity, ownership, tenancy); ROADMAP M7; user-story findings L3.1 and L6.5
 
 ## Context
