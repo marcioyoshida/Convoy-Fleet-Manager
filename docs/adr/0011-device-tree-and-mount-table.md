@@ -1,6 +1,6 @@
 # ADR 0011: Clusters are devices under `/dev`; the session mounts them
 
-**Status:** Draft · 2026-11-08 · amendment 4 revised 2026-11-14 with user-story finding L35.9, marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08 · amendment 4 revised 2026-11-14 with user-story finding L35.9, marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** ADR 0005 (session owns the mount table); ADR 0010 (platform defaults); docs/stories.md story 1 (`cd /clusters/…`); docs/debate-review.md §multi-cluster; ROADMAP M5, M8
 
 ## Context

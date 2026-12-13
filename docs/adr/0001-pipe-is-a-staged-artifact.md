@@ -1,6 +1,6 @@
 # ADR 0001: A pipe is a staged, content-addressed artifact
 
-**Status:** Draft · 2026-11-08 · amendment 2 revised 2026-11-14 with user-story findings L33.13 and L37.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08 · amendment 2 revised 2026-11-14 with user-story findings L33.13 and L37.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §1, §4, §8.5; ADR 0009
 
 ## Context
@@ -32,11 +32,11 @@ Reruns skip unchanged stages. A downstream restart loses nothing. Small outputs 
 **Consequences.** Content ids are unchanged, so a cache hit is still a cache hit within a store; the same id in two stores is two copies, and a cross-topology stage reads from the store its input is in and writes to the store its residency permits, with the egress line priced. ROADMAP M4 gains the per-topology store and M8 the device entries.
 
 
-Note · 2026-11-14: the draft [ADR 0029](0029-a-computers-file-systems-are-in-its-contract-staging-is-a-planned-copy.md) stages inputs by content id from a pinned source, treats staged copies as cache entries verified before use, and, assuming L33.13 revises amendment 2, keeps artifacts between stages of one tree on the computer's own file system (decisions 4, 5 and 7).
+Note · 2026-11-14: the draft [ADR 0029](0029-a-computers-file-systems-are-in-its-contract-staging-is-a-planned-copy.md) stages inputs by content id from a pinned source, treats staged copies as cache entries verified before use, and, through L33.13's revision of amendment 2 (applied; reworded at acceptance, 2026-12-13), keeps artifacts between stages of one tree on the computer's own file system (decisions 4, 5 and 7).
 
 Note · 2026-11-14: the draft [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md) extends `|=` from a live channel between stages to a read of a device's pinned manifest, and refuses a plain `|` whose source read exceeds `stage_max` with the `|=` spelling (decision 1).
 
-Note · 2026-11-14: the draft [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md), assuming L37.17 revises amendment 2, adds a volatile tier to the store in a memory domain's GPU memory, under the same content ids: an artifact may stay resident between stages of one tree or one group in one domain, and is written to the topology's store before it leaves (decisions 1, 6).
+Note · 2026-11-14: the draft [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md), through L37.17's revision of amendment 2 (applied; reworded at acceptance, 2026-12-13), adds a volatile tier to the store in a memory domain's GPU memory, under the same content ids: an artifact may stay resident between stages of one tree or one group in one domain, and is written to the topology's store before it leaves (decisions 1, 6).
 
 Note · 2026-12-11: the draft [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md) stores checkpoint shards by content id and commits a checkpoint by a manifest of their ids written last; a shard unchanged since the previous checkpoint is referenced, not written again (decisions 2, 3).
 ## Rules · 2026-11-09 · from the user-story probes

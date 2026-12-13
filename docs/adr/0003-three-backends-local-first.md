@@ -1,6 +1,6 @@
 # ADR 0003: Three backends, local first, chosen from known input size
 
-**Status:** Draft · 2026-11-08 · revised 2026-11-13 with user-story findings L29.3 (the decision), L29.7 and L30.6 (amendment 1), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08 · revised 2026-11-13 with user-story findings L29.3 (the decision), L29.7 and L30.6 (amendment 1), marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §5, §6; docs/debate-review.md §5
 
 ## Context

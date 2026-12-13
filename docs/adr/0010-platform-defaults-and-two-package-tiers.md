@@ -1,6 +1,6 @@
 # ADR 0010: The platform team owns defaults; packages come in two tiers and two verbs
 
-**Status:** Draft · 2026-11-08 · amendment 1 revised 2026-11-12 with user-story finding L27.4 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4)
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08 · amendment 1 revised 2026-11-12 with user-story finding L27.4 (marked inline) · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4)
 **Supersedes / relates to:** docs/debate-review.md §9; docs/stories.md story 7
 
 ## Context

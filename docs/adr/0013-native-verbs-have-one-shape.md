@@ -1,6 +1,6 @@
 # ADR 0013: The native verbs are a closed set with one shape, and `explain` is the gate they all pass through
 
-**Status:** Draft · 2026-11-09 · revised 2026-11-10 with user-story findings L24.3 and L24.4 (marked inline) · decision 7 revised 2026-12-11 with user-story finding L38.17, marked inline · decision 5 revised 2026-12-12 with user-story finding L41.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · revised 2026-12-13 by the consistency pass's decided entries, marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-09 · revised 2026-11-10 with user-story findings L24.3 and L24.4 (marked inline) · decision 7 revised 2026-12-11 with user-story finding L38.17, marked inline · decision 5 revised 2026-12-12 with user-story finding L41.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** ADR 0003 (backends, `--engine`); ADR 0004 (contract flags and exit codes); ADR 0005 (session verbs); ADR 0006 (`rmvol`, `--retain`, `replay`); ADR 0007 (`secret`); ADR 0010 (`pkg`, `tool`, `caps`, `release_path`); ADR 0011 (`mount` options, `df`, `caps` per device); ADR 0012 (`seek`, `wait --lag-below`); docs/pipeline-compiler.md §5.2 (`explain`) and §7 (contract); docs/posix-command-map.md (the verbs POSIX already defines); docs/user-stories/README.md (every story's "platform defaults `explain` must print")
 
 ## Context
@@ -205,9 +205,9 @@ The remark that prompted this record: the non-Linux commands could be more compr
 
 Note · 2026-11-13: the draft [ADR 0027](0027-convoy-tells-a-group-about-its-own-objects.md) adds the contract flag `--notify=<group>[:<class>…]` to decision 4 and `wait --notify` to decision 5; `mailx`, `write`, `wall` and `mesg` become views of its channels (decision 9).
 
-Note · 2026-12-11: the draft [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md), assuming L38.17 amends decision 7, gives `scale` a range and a metric for units that scale on load (the autoscaler alone writes the count), and has `kill -HUP` and `release` on a serving unit keep ready capacity above load, refusing a reload that cannot (decisions 4, 5).
+Note · 2026-12-11: the draft [ADR 0034](0034-a-serving-unit-loads-pinned-weights-answers-before-it-is-routed-and-is-metered-per-caller.md), through L38.17's amendment of decision 7 (applied; reworded at acceptance, 2026-12-13), gives `scale` a range and a metric for units that scale on load (the autoscaler alone writes the count), and has `kill -HUP` and `release` on a serving unit keep ready capacity above load, refusing a reload that cannot (decisions 4, 5).
 
-Note · 2026-12-12: the draft [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md), assuming L41.17 amends decision 5, gives `wait` a request as a fifth subject (count corrected by consistency pass A1) (`wait <unit>/requests/<id>`), and keeps an agent's release while any request waits under it, refusing a release that changes its state schema without a migration (decisions 1, 5).
+Note · 2026-12-12: the draft [ADR 0037](0037-a-request-that-waits-is-held-by-the-controller-and-resumes-as-it-began.md), through L41.17's amendment of decision 5 (applied; reworded at acceptance, 2026-12-13), gives `wait` a request as a fifth subject (count corrected by consistency pass A1) (`wait <unit>/requests/<id>`), and keeps an agent's release while any request waits under it, refusing a release that changes its state schema without a migration (decisions 1, 5).
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

@@ -1,6 +1,6 @@
 # ADR 0004: A process converges or it does not; exit codes come from a completion contract
 
-**Status:** Draft · 2026-11-08 · amendment 1 revised 2026-11-14 and 2026-12-12 with user-story findings L32.4 and L39.17, marked inline · amendment 3 revised 2026-12-12 with user-story finding L40.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · proposed 2026-11-08 · amendment 1 revised 2026-11-14 and 2026-12-12 with user-story findings L32.4 and L39.17, marked inline · amendment 3 revised 2026-12-12 with user-story finding L40.17, marked inline · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · status word aligned to Draft 2026-12-13 (consistency pass M4) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** docs/pipeline-compiler.md §7; docs/debate-review.md §6
 
 ## Context
@@ -42,15 +42,15 @@ Amendment note 2026-11-09: the complete table of contract flags, shared by `run`
 **Consequences.** Metered spend declared by a child (ADR 0004 budget over compute plus declared metered spend) counts against the parent at the moment it is declared. A parent that is cancelled on budget cancels its tree with the same fail-fast rule as partitions. `explain` prints the inherited ceiling for any line run from inside a process.
 
 
-Note · 2026-11-14: the draft [ADR 0028](0028-memory-has-a-distance-and-a-domain-is-claimed-whole.md) lets a gang carry `--domain=<kind>`, admitted only inside one domain; a restart after the domain loses members goes to any healthy domain that can hold the gang (decision 4, assuming L32.4 revises amendment 1); `--domain` is not inherited under amendment 3 (decision 5).
+Note · 2026-11-14: the draft [ADR 0028](0028-memory-has-a-distance-and-a-domain-is-claimed-whole.md) lets a gang carry `--domain=<kind>`, admitted only inside one domain; a restart after the domain loses members goes to any healthy domain that can hold the gang (decision 4, through L32.4's revision of amendment 1, applied; reworded at acceptance, 2026-12-13); `--domain` is not inherited under amendment 3 (decision 5).
 
 Note · 2026-11-14: the draft [ADR 0032](0032-a-stream-reads-a-pinned-manifest-through-a-window.md) writes every stream's position with each checkpoint, so amendment 1's gang restart resumes its streams exactly, and counts shards read and skipped against the floor under amendment 2 (decisions 6, 7).
 
 Note · 2026-11-14: the draft [ADR 0033](0033-a-resident-artifact-is-held-in-a-domain-and-written-out-before-it-goes.md) applies amendment 2's floors to resident artifacts that lose a part (`EIO`, never zeros) and has a gang restarted under amendment 1 re-import a resident artifact rather than recompute it (decisions 4, 8).
 
-Note · 2026-12-11: the draft [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md), assuming L39.17 amends amendment 1, defines the last good checkpoint as the newest committed checkpoint that verifies against its manifest, read from the nearest verified copy; `--shrink-to` restarts reshard only where the format declares it can, and an old last commit is the degraded channel of amendment 2 (decisions 5, 6).
+Note · 2026-12-11: the draft [ADR 0035](0035-a-checkpoint-is-committed-by-its-manifest-and-restored-only-when-it-verifies.md), through L39.17's amendment of amendment 1 (applied; reworded at acceptance, 2026-12-13), defines the last good checkpoint as the newest committed checkpoint that verifies against its manifest, read from the nearest verified copy; `--shrink-to` restarts reshard only where the format declares it can, and an old last commit is the degraded channel of amendment 2 (decisions 5, 6).
 
-Note · 2026-12-12: the draft [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md), assuming L40.17 amends amendment 3, carries the inherited contract (remaining budget, deadline, user, class, residency) on every call a request makes between units, so a called unit's work for the request is a child of it (decision 2).
+Note · 2026-12-12: the draft [ADR 0036](0036-a-request-carries-its-contract-and-its-user-across-units.md), through L40.17's amendment of amendment 3 (applied; reworded at acceptance, 2026-12-13), carries the inherited contract (remaining budget, deadline, user, class, residency) on every call a request makes between units, so a called unit's work for the request is a child of it (decision 2).
 ## Rules · 2026-11-09 · from the user-story probes
 
 Each line is a `rule` finding from `docs/user-stories/README.md` written here as decided; the story holds the reasoning.

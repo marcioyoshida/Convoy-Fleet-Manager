@@ -1,6 +1,6 @@
 # ADR 0024: A device is installed by Terraform; the shell plans it, and the platform's runner applies it
 
-**Status:** Draft · 2026-11-12 · revised 2026-11-12 with user-story findings L28.1, L28.12 and L28.14 (decisions 4, 2 and 9, marked inline) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-12 · revised 2026-11-12 with user-story findings L28.1, L28.12 and L28.14 (decisions 4, 2 and 9, marked inline) · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** open finding L27.1 (Terraform state, plans and cross-provider translation have no place in the shell); the position in docs/debate-review.md §holds that day-0 infrastructure is Terraform's job outside Convoy, which this record keeps for the engine and reverses for the interface; ADR 0011 decisions 1, 2, 7, 8 and 9 and amendments 1 and 4 (devices, `by-id`, `/sys`, hotplug, classes, drivers from packages, `disconnected`); ADR 0010 and its amendment 1 (packages, platform defaults, intent); ADR 0013 decisions 1, 3 and 8 (the closed verb set, `explain`, the device family); ADR 0014 (the model proposes); ADR 0016 decisions 3 and 5 (groups own, `svc:<group>`); ADR 0017 (approvals); ADR 0006 (detach is not destroy, holds); ADR 0007 amendment 2 (secret sinks); US-27 findings L27.2, L27.3, L27.4 and L27.17
 
 ## Context

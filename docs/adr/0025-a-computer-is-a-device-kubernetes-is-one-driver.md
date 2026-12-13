@@ -1,6 +1,6 @@
 # ADR 0025: A computer is a device, and Kubernetes is one driver of it
 
-**Status:** Draft · 2026-11-12 · rules from user story US-29 added 2026-11-13 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · revised 2026-12-13 by the consistency pass's decided entries, marked inline
+**Status:** Accepted · 2026-12-13, after the consistency pass (`docs/consistency-pass.md`) · drafted 2026-11-12 · rules from user story US-29 added 2026-11-13 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · revised 2026-12-13 by the consistency pass's decided entries, marked inline
 **Supersedes / relates to:** open finding L29.1 (compute is a Kubernetes device class only); ADR 0003 and its amendment 1 (three backends, placement by locality); ADR 0011 decisions 1, 2, 3, 6, 7 and 9 and amendments 1, 3, 4 and 5 (clusters as devices, `by-id` and views, mounts, `all`, `/sys`, the same rules for every class, drivers from packages, `residency`, `disconnected`, the node tree); ADR 0004 and its amendments (the completion contract); ADR 0008 (signals); ADR 0009 and ADR 0023 decision 7 (stderr as one path); ADR 0013 decisions 4, 7, 8 and 11 (contract flags, unit verbs, device verbs and `caps`, no flag outside the record); ADR 0016 decisions 4 and 5 (open is a credential exchange, `svc:<group>`); ADR 0019 decisions 5 and 6 (the platform's boundary, unenforced reach reported); ADR 0021 decision 7 (what the health controller may do); ADR 0024 (installed by Terraform); US-29 findings L29.2 to L29.18
 
 ## Context
