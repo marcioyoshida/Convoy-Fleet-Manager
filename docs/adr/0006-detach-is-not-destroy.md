@@ -1,6 +1,6 @@
 # ADR 0006: Detach is not destroy: umount, kill and rm never delete data
 
-**Status:** Proposed · 2026-11-08 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline
+**Status:** Proposed · 2026-11-08 · revised 2026-12-12 by the consistency pass (`docs/consistency-pass.md`), marked inline · amendment 3 added 2026-12-12 by the consistency pass (C6, C13)
 **Supersedes / relates to:** docs/debate-review.md (disk verbs); docs/stories.md story 9
 
 ## Context
@@ -34,6 +34,19 @@ Note · 2026-11-10: a held artifact that contains a leaked secret is quarantined
 **Decision.** `--retain` extends to external inputs in one of two ways, chosen per device and printed by `explain --retain` with its monthly price: a copy of the input closure into the held artifact store of the stage's residency (ADR 0001 amendment 2), or an object lock on the device for the hold's duration where the device supports one (`caps: object-lock`). A topic's offset range is always copied (ADR 0012 decision 3). The receipt records which mechanism held each input and where. A hold that can do neither is refused with the reason, before the run.
 
 **Consequences.** The held closure is complete, so `replay` under a later identity needs read on the held store or the locked objects and nothing else (US-08, L8.5). The cost of a hold is dominated by its inputs for large reads, which is why the price is printed first.
+
+## Amendment 3 · 2026-12-12 · a class is a retention and a handling (consistency pass C6, C13)
+
+**Context.** Amendment 1 gave every receipt and artifact a retention class. ADR 0007 amendment 2 added `sensitive` and `sensitive-quarantine`, rule L1.5 `partial`, ADR 0020 `session` and ADR 0022 `worktree`. ADRs 0029, 0030 and 0032 to 0037 mark mounts `class=restricted`, give data handling rules by class and cite "the class's retention", but no record said what a class holds, where it is set or how an output gets one (consistency pass C6). ADR 0035 kept pinned and promoted checkpoints past the class's retention while treating that retention as a ceiling (C13).
+
+**Decision.**
+
+1. **A class is a retention and a handling.** A class is an entry in the platform profile (ADR 0010) with a retention, how long a receipt, artifact or record of the class is kept after its process ends or its last use, and a handling: who beyond the owning group may read it, whether copies outside the artifact store (windows, caches, offloaded memory, staged copies, conversation memory) are encrypted, whether it may be shared across groups, whether it may be staged to a computer that does not enforce per-group isolation, and whether what leaves its device is scrubbed (ADR 0007 amendment 5). A class may declare `hold_max`.
+2. **The built-in classes.** `partial` (rule L1.5), `session` (ADR 0020), `worktree` (ADR 0022), `sensitive` and `sensitive-quarantine` (ADR 0007 amendment 2), and `restricted`: encrypted outside the store, never shared across groups, staged only where isolation is enforced, scrubbed when it leaves its device, at the platform's retention. The profile lists classes in order of handling, least strict first; the built-in order is `partial`, `session`, `worktree`, `sensitive`, `restricted`, `sensitive-quarantine`. A platform may add classes and lengthen or shorten retentions; it may not weaken a built-in's handling.
+3. **A mount sets the class; an output inherits it.** A mount sets the class of what is read through it with `class=<name>`, beside `residency=` (ADR 0011 amendment 3). An output carries the strictest handling among its inputs' classes and any class the process sets (`sensitive` after a secret mount, `partial`, `sensitive-quarantine`), at the shortest retention among them; the receipt names both. `explain` prints each stage's class and where it came from, and `ls -l` shows it.
+4. **A hold outlives the class's retention.** `--retain` (amendment 1), a pin for a read (ADR 0026 decision 6) and a promotion for release (ADR 0035 decision 7) are holds: GC refuses to break them, and `ls` and `du` show held bytes past their class's retention with their monthly cost. A hold longer than its class's `hold_max` needs the approval of the owning group (ADR 0017). Memory is not a hold: a resident artifact is released or written out at its class's retention (ADR 0033 decision 10), and only its stored form can be held.
+
+**Consequences.** "Retention class" and "class" are one thing, and every "class's retention" in the later ADRs reads from decision 1. Restricted data inherits its handling through every stage, so a checkpoint, a cache, a window or a request's state of restricted inputs is restricted without saying so. A held checkpoint of restricted data stays restricted while it is held. The class table is in the platform defaults index of ADR 0010.
 
 ## Rules · 2026-11-09 · from the user-story probes
 

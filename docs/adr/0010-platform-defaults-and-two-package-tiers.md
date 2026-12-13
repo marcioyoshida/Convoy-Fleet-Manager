@@ -34,6 +34,7 @@ Every platform default the ADRs name, listed by the ADR that defines its value a
 |---|---|
 | [ADR 0003](0003-three-backends-local-first.md) | `transfer_min` |
 | [ADR 0004](0004-completion-contract-and-exit-codes.md) | `infra_retries` |
+| [ADR 0006](0006-detach-is-not-destroy.md) | `classes`: each class's retention, handling and `hold_max` (amendment 3) |
 | [ADR 0008](0008-signal-routing.md) | `spot_loss_max` |
 | [ADR 0010](0010-platform-defaults-and-two-package-tiers.md) | `idle_timeout`, `release_path` |
 | [ADR 0012](0012-logs-and-queues-are-devices.md) | `fifo_device` |
