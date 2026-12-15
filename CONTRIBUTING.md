@@ -1,6 +1,6 @@
 # Contributing
 
-Convoy is in the design phase. Contributions are documents, decisions and reviews, not code, until the first milestone in `ROADMAP.md` opens.
+Convoy's design milestone (M0) closed on 2026-12-14. Contributions are documents, decisions and reviews, not code, until the next milestone in `ROADMAP.md`, M1 Toolbox, opens.
 
 ## How to propose a change
 

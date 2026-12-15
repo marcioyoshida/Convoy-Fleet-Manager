@@ -2,7 +2,7 @@
 
 **A POSIX-like shell whose primitives are Kubernetes objects.** `ps` lists Jobs, Deployments and Workflows as processes. `kill` scales, suspends or freezes them. `batch` queues work through Kueue. A pipeline compiles into a cached, partitioned DAG that runs the real `grep`, `sort` and `awk` over the cluster, without rewriting them.
 
-> **Status: design phase.** This repository holds the architecture, the decisions and the reviewed research. There is no runnable code yet. The first milestone is the toolbox image and the command annotation database; see [ROADMAP.md](ROADMAP.md).
+> **Status: design complete (M0 closed 2026-12-14).** This repository holds the architecture, the decisions and the reviewed research; all 37 ADRs are accepted. There is no runnable code yet. The next milestone, M1, is the toolbox image and the command annotation database; see [ROADMAP.md](ROADMAP.md).
 
 ---
 
@@ -253,7 +253,7 @@ research/
 | Assisted completion | Accepted 2026-12-13 in ADR 0014: type-directed completion from the grammar and device tree first; a model may only rank and translate, and the model is a device under `/dev/model` |
 | Walkthroughs | Nine workloads exercised in `docs/walkthroughs.md`; ten gaps found, all closed by ADR amendments, flags or fields |
 | User-story probes | Forty-two persona-driven probes in `docs/user-stories/`; 507 findings, 15 structural misroutes; 80 ADR amendments applied and 362 rules written into the ADRs, command map, compiler and roadmap (2026-11-09 to 2026-12-13); 20 open design items, all now drafted (identity in ADR 0016, approvals in 0017, networking in 0019, queue schemas in ADR 0012 decision 10, artifact scrub in ADR 0007 amendment 5, the developer's inner loop in ADR 0022, Terraform as the install phase of every device in ADR 0024, compute beyond Kubernetes in ADR 0025, registries in ADR 0026, notification in ADR 0027, memory domains in ADR 0028, data staging in ADR 0029, interactive work in ADR 0030, edge computers in ADR 0031, streaming inputs in ADR 0032, resident artifacts in ADR 0033, serving units in ADR 0034, checkpoints in ADR 0035, requests across units in ADR 0036, requests that wait in ADR 0037), and 44 accepted limitations remain; US-42 probed the four Draft records (0030, 0031, 0035, 0037) together and was applied 2026-12-13 |
-| Mount namespace and fileserver | Reviewed, superseding design pending |
+| Mount namespace and fileserver | Reviewed; the superseding ADR moved to M5 on 2026-12-14. ADR 0011 amendment 1 (drivers come from packages), ADR 0029 (staging, `mv` across devices) and ADR 0032 (streams) already cover parts of it; how session mounts behave on object stores and volumes is still to decide |
 | Identity and ownership | Accepted 2026-12-13 in ADR 0016: a session is a user with groups from the login token, rights and ownership belong to groups, each group has a service identity for unattended work, root is a group assumed with a second member's approval |
 | Approvals | Accepted 2026-12-13 in ADR 0017: an approval is an object on the process created only by a policy gate, it approves a pinned plan hash, it is answered by `approve` or `deny` from another person's session, and the receipt carries it |
 | Labels and admission | Accepted 2026-12-13 in ADR 0018: one `convoy.io/` label set on every object the shell writes, CEL admission as the decision, foreign objects read-only until `chown`, controller keys mapped through `caps` |
