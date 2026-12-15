@@ -1,10 +1,13 @@
 # Convoy command annotation database — seed.
 # Classes: stateless | aggregate | pattern | limit | fan-in | fan-out | typed | non-parallel | unknown
+#          (and translate, for a command the shell turns into a platform action; stream, for an opt-in follow)
 # Semantics are defined in docs/pipeline-compiler.md §3 and ADR 0002.
 # A command absent from this file is class: unknown and runs on one node.
 # exit_ok lists exit codes other than 0 that mean success with that output (grep: 1 = no line selected);
 # the compiled stage accepts them under pipefail, so an empty partition is not a failed one (M1, 2026-12-14).
-version: 0.1
+# package names the package that installs a command the toolbox image does not carry (ADR 0010).
+# CI checks this file's shape: the count, the classes, and that every merge names a program that exists.
+version: 0.2   # 0.2 (2026-12-14): 67 commands, past M1's 60 (PaSh coverage)
 defaults:
   locale: C            # LC_ALL=C pinned in the toolbox so sort/merge agree across nodes
   split: lines
@@ -24,6 +27,13 @@ commands:
   strings: {class: stateless, merge: concat, split: bytes, overlap: 4}
   uuencode: {class: stateless, merge: concat}
   uudecode: {class: stateless, merge: concat}
+  rev:   {class: stateless, merge: concat, note: &wide "util-linux reads wide characters: under the toolbox LC_ALL=C it exits 1 on any byte above 127"}
+  colrm: {class: stateless, merge: concat, note: *wide}
+  factor: {class: stateless, merge: concat, note: "one number per line; with number arguments it reads no input"}
+  egrep: {class: stateless, merge: concat, order: within-partition, limit_pushdown: true, exit_ok: [1], note: "grep -E; GNU grep warns it is obsolescent"}
+  fgrep: {class: stateless, merge: concat, order: within-partition, limit_pushdown: true, exit_ok: [1], note: "grep -F; GNU grep warns it is obsolescent"}
+  rg:    {class: stateless, merge: concat, order: within-partition, limit_pushdown: true, exit_ok: [1], package: ripgrep,
+          note: "stateless when it reads stdin; given paths it searches them itself and is a fan-in"}
 
   # --- aggregate: partial on each partition, then a merge program --------------
   sort:
@@ -55,6 +65,15 @@ commands:
   sed:
     class: pattern
     stateless_if: "no hold space (h/H/g/G/x), no N/D/P, no line-range or numeric addresses"
+    else: non-parallel
+  jq:
+    class: pattern
+    package: jq
+    stateless_if: "the input is JSON Lines (one value per line, split: lines) and the program uses no -s/--slurp, -n, input or inputs"
+    else: non-parallel
+  numfmt:
+    class: pattern
+    stateless_if: "no --header (the header is the first line of the whole input, not of each partition)"
     else: non-parallel
 
   # --- limit: closes upstream early (the SIGPIPE equivalent) ----------------------
@@ -90,6 +109,17 @@ commands:
   m4:     {class: non-parallel}
   bc:     {class: non-parallel}
   dd:     {class: non-parallel, side_effects: false, devices: refused}
+  tac:    {class: non-parallel, note: "parallel as tac per partition with the partitions joined in reverse order, once a reverse-concat merge ships"}
+  shuf:   {class: non-parallel, deterministic: false, note: "deterministic only with --random-source naming a pinned input"}
+  seq:    {class: non-parallel, note: "a source: generates on one node; the stages after it are partitioned"}
+  column: {class: non-parallel, note: "column widths come from every line of the input"}
+  fmt:    {class: non-parallel, note: "a paragraph can cross a partition edge"}
+  base64: {class: non-parallel, note: "encoding wraps at 76 columns across partition edges"}
+  sha256sum: {class: non-parallel, note: "a digest of the whole stream; of an artifact it is the stored content id (ADR 0001)"}
+  md5sum: {class: non-parallel, note: "a digest of the whole stream"}
+  sum:    {class: non-parallel, note: "a checksum of the whole stream"}
+  gzip:   {class: non-parallel, note: "members compressed per partition decompress to the same bytes but are not the same file"}
+  gunzip: {class: non-parallel, parallel_if: bgzip-blocks}
 
   # --- typed verbs: the only commands that map to engine operators -------------
   # On a table device the schema is the type; on a warehouse device these push down as SQL (ADR 0015 d2, d6).
@@ -105,9 +135,9 @@ commands:
 merge_programs:
   concat:          {impl: cat}
   sort -m:         {impl: "sort -m"}
-  sum:             {impl: convoy-merge-sum}
+  sum:             {impl: convoy-merge-sum, state: to-do}
   sum-by-key:      {impl: convoy-merge-sum-by-key, input: "count-key lines from uniq -c"}
-  offset-renumber: {impl: convoy-merge-renumber}
+  offset-renumber: {impl: convoy-merge-renumber, state: to-do}
 
 # --- executables: not POSIX utilities; installed by packages, annotated by them (ADR 0010) ----
 # group: members that must be signalled together (ADR 0008 amendment 1). STOP on one member is refused.

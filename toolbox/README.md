@@ -16,6 +16,12 @@ The exit codes are the `sysexits.h` ones, as `transient_exit_codes: [75]` in the
 
 **Metering.** When `CONVOY_METER` names a file, every helper appends one tab-separated line per request: `op key bytes requests content-id` (`put`, `get`, and `list` for `convoy-get-all`). The receipt adds these at the provider's list price (`docs/debate-review.md`, artifact-store metering).
 
+## Annotation database
+
+`annotations.yaml` holds 67 commands and 5 executables (version 0.2, 2026-12-14), past M1's 60. A command not in it is `unknown` and runs on one node. CI checks its shape: at least 60 commands, known classes, integer `exit_ok` lists, and a merge program behind every `merge`, with a `convoy-*` program present in `bin/` unless it is marked `state: to-do`.
+
+`rev` and `colrm` come from util-linux and read wide characters, so under the toolbox's `LC_ALL=C` they exit 1 on any byte above 127, on one machine or partitioned alike; their entries say so.
+
 ## Merge programs
 
 | Name in `annotations.yaml` | Program | State |
@@ -28,7 +34,7 @@ The exit codes are the `sysexits.h` ones, as `transient_exit_codes: [75]` in the
 
 ## The M1 exit test
 
-[`test/m1-exit.sh`](test/m1-exit.sh) runs `grep | sort | uniq -c` over 64 generated files as three compiled plans (merge by `sort -m | uniq -c`, by `sum-by-key`, and a `grep` with the `concat` merge) and checks each is byte-identical to GNU over the concatenation. It then checks partition order, deduplication, metering, and that a damaged artifact, a missing key and an input `sum-by-key` cannot merge are each refused with their exit code. The files include duplicates across partitions, blanks, tabs, carriage returns, bytes above 127, an empty file and two files without a final newline.
+[`test/m1-exit.sh`](test/m1-exit.sh) runs `grep | sort | uniq -c` over 64 generated files as three compiled plans (merge by `sort -m | uniq -c`, by `sum-by-key`, and a `grep` with the `concat` merge) and checks each is byte-identical to GNU over the concatenation. It then checks partition order, deduplication, metering, and that a damaged artifact, a missing key and an input `sum-by-key` cannot merge are each refused with their exit code. The files include duplicates across partitions, blanks, tabs, carriage returns, bytes above 127, an empty file and two files without a final newline. Last, it checks the annotation database's stateless claim, f(concat(parts)) = concat(f(parts)), for each stateless command the environment has (and the stateless subset of `sed` and `awk`), over the same partitions; a command that fails over the whole input must fail in the plan too.
 
 It refuses to run unless `cat`, `sort`, `uniq`, `sha256sum`, `wc` and `grep` are GNU and `sh` has a working `pipefail`: some distributions now ship other implementations under those names (Ubuntu 26.04 ships uutils coreutils and keeps GNU as `gnusort` and so on). CI builds the image and runs the test inside it:
 
@@ -41,6 +47,5 @@ From a checkout with GNU tools first in `PATH`, `sh toolbox/test/m1-exit.sh` run
 
 ## Still open in M1
 
-- The annotation database holds 48 commands and 5 executables; M1 asks for at least 60 commands (PaSh coverage).
 - `convoy-merge-sum` and `convoy-merge-renumber`.
 - Inlined small outputs (`docs/pipeline-compiler.md` §4): the helpers do not yet record outputs under 256 KiB beside the artifact.

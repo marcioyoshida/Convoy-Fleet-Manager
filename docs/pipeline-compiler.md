@@ -379,7 +379,7 @@ Plan: input 38 GiB Parquet → engine `dataframe` → DuckDB in one pod (fits a 
 
 ## 12. Open questions
 
-1. Annotation coverage: how many of coreutils, plus common tools (`jq`, `rg`, `csvkit`), need entries before users stop hitting "non-parallelizable"? PaSh's library covers ~60 commands; start there.
+1. Annotation coverage: how many of coreutils, plus common tools (`jq`, `rg`, `csvkit`), need entries before users stop hitting "non-parallelizable"? PaSh's library covers ~60 commands; start there. (2026-12-14: 67 entries, `jq` and `rg` among them; `csvkit` still has none, since its header line belongs to the first partition only.)
 2. Checkpointing inside a long aggregate (a 2 h `sort` partition): accept loss and retry, or periodic spill to the artifact store?
 3. Top-K rewrite correctness with `sort -u` and locale-dependent collation: pin `LC_ALL=C` in the toolbox or expose collation as a plan parameter.
 4. Argo-side enforcement of floors: wait for a native `successPolicy` equivalent, or keep it in the session as designed here.
@@ -399,9 +399,10 @@ The stories in `docs/user-stories/` decided the following for the compiler and t
 
 ## 14. Rules from the M1 exit test · 2026-12-14
 
-Running the §9.1 plans for real (`toolbox/test/m1-exit.sh`) found three things the design had not said.
+Running the §9.1 plans for real (`toolbox/test/m1-exit.sh`) found four things the design had not said.
 
 - **A partition ends on a line end.** `cat` joins the last line of a file with no final newline to the first line of the next file, so the partitioner puts such a file in the same partition as the file after it. Splitting by file without this rule gives a different answer from the same pipeline on one machine.
 - **An exit code can mean an empty output.** `grep` exits 1 when no line is selected; under `pipefail` that fails a partition that merely had no match, and an empty partition always has none. The annotation database lists such codes as `exit_ok` (`grep: exit_ok: [1]`) and the compiled stage accepts them: `{ grep err || [ $? -eq 1 ]; }`.
 - **The toolbox's `sh` must have `pipefail`.** Every compiled stage runs `sh -o pipefail -c`; the image's shell must accept it, and the exit test refuses to run when it does not. The image is built on Debian trixie, whose `dash` does.
+- **A stateless command can still fail on the pinned locale.** `rev` and `colrm` (util-linux) read wide characters, so under `LC_ALL=C` they exit 1 on any byte above 127. Partitioning does not change that, since the plan fails where the single run fails, but a user whose data is not ASCII meets it in the toolbox and not on a UTF-8 laptop; `explain` should print the entry's note.
 

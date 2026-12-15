@@ -45,6 +45,31 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: the annotation database has its shape (ROADMAP M1)
+        run: |
+          python3 - <<'PY'
+          import os, sys, yaml
+          d = yaml.safe_load(open('toolbox/annotations.yaml'))
+          cmds, merges = d['commands'], d['merge_programs']
+          classes = {'stateless', 'aggregate', 'pattern', 'limit', 'fan-in', 'fan-out', 'typed',
+                     'non-parallel', 'unknown', 'translate', 'stream'}
+          bad = []
+          if len(cmds) < 60: bad.append(f'{len(cmds)} commands; M1 needs at least 60')
+          entries = [(n, e) for n, e in cmds.items()] + [(f'{n} {v}', e) for n, c in cmds.items()
+                     for v, e in (c.get('variants') or {}).items()]
+          for name, e in entries:
+              if 'class' in e and e['class'] not in classes: bad.append(f'{name}: unknown class {e["class"]}')
+              m = e.get('merge')
+              if m and m not in merges and m not in cmds: bad.append(f'{name}: merge {m} is not a merge program')
+              if not all(isinstance(x, int) for x in e.get('exit_ok', [])): bad.append(f'{name}: exit_ok must list integers')
+          for name, m in merges.items():
+              impl = m['impl'].split()[0]
+              if impl.startswith('convoy-') and m.get('state') != 'to-do' and not os.path.exists(f'toolbox/bin/{impl}'):
+                  bad.append(f'merge {name}: toolbox/bin/{impl} does not exist and is not marked to-do')
+          for b in bad: print('BAD', b)
+          print(len(cmds), 'commands,', len(d['executables']), 'executables')
+          sys.exit(1 if bad else 0)
+          PY
       - name: shell helpers and the exit test pass shellcheck
         run: shellcheck -s sh -S warning toolbox/bin/* toolbox/test/*.sh
       - name: build the toolbox image

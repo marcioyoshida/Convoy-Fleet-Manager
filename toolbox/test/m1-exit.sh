@@ -101,11 +101,12 @@ ok "stage 0: 64 files in $parts partitions (f31 shares one with f32)"
 # --- 4. the three plans ---------------------------------------------------------------
 # grep exits 1 when a partition has no matching line; that is an empty output, not a failed
 # partition, and the compiled stage says so (annotations.yaml, grep exit_ok).
-map() {   # map <plan> <stage command between convoy-get and convoy-put>
+map_try() {   # map_try <plan> <stage command between convoy-get and convoy-put>; fails if a partition does
   seq 0 $((parts - 1)) | xargs -P 8 -I '{}' sh -o pipefail -c '
     convoy-get "cas/m1/stage-0/part-$1" | '"$2"' | convoy-put "cas/m1/'"$1"'/stage-1/part-$1" 2>/dev/null
-  ' sh '{}' || stop "plan $1: a map partition failed"
+  ' sh '{}'
 }
+map() { map_try "$@" || stop "plan $1: a map partition failed"; }
 G='{ grep err || [ $? -eq 1 ]; }'
 
 map A "$G | sort"
@@ -171,6 +172,46 @@ set +e; convoy-merge-sum-by-key "$work/garbage" > /dev/null 2>&1; rc=$?; set -e
 printf '9999999 x\n' > "$work/w1"; printf '      1 x\n' > "$work/w2"
 [ "$(convoy-merge-sum-by-key "$work/w1" "$work/w2")" = "10000000 x" ] && ok "sum-by-key widens counts past seven digits like uniq -c" ||
   fail "sum-by-key formats a count of 10000000 differently from uniq -c"
+
+# --- 6. the annotation database's stateless claims ---------------------------------------
+# A stateless entry claims f(concat(parts)) == concat(f(parts)). Check that claim for every
+# stateless command (and the stateless subset of each pattern command) the environment has,
+# over the same partitions: map the command, concatenate, compare with the command over the
+# whole input. A command the environment lacks is skipped and named.
+claims='grep|{ grep err || [ $? -eq 1 ]; }
+grep -E|{ grep -E "err|warn" || [ $? -eq 1 ]; }
+tr|tr a-z A-Z
+cut|cut -c 2-9
+fold|fold -w 7
+expand|expand -t 3
+unexpand|unexpand -a
+iconv|iconv -f ISO-8859-1 -t UTF-8
+strings|strings
+rev|rev
+colrm|colrm 3 6
+sed|sed s/err/ERR/g
+awk|awk "NF > 1"'
+held=0; skipped=; bothfail=
+while IFS='|' read -r name cmd; do
+  tool=${name%% *}
+  if ! command -v "$tool" > /dev/null 2>&1; then skipped="$skipped $tool"; continue; fi
+  plan=S-$(printf '%s' "$name" | tr -c 'A-Za-z0-9' '-')
+  if ! sh -o pipefail -c "cat '$work/in'/*.log | $cmd" > "$work/out/$plan.ref" 2> "$work/out/$plan.err"; then
+    # The command fails on this input as a whole; the claim then is that the plan fails too.
+    if map_try "$plan" "$cmd" 2> /dev/null; then
+      fail "stateless $name: fails over the whole input ($(head -n 1 "$work/out/$plan.err")) but every partition succeeded"
+    else bothfail="$bothfail $tool"; fi
+    continue
+  fi
+  map "$plan" "$cmd"
+  convoy-get-all "cas/m1/$plan/stage-1/" > "$work/out/$plan.got"
+  if cmp -s "$work/out/$plan.ref" "$work/out/$plan.got"; then held=$((held + 1))
+  else fail "stateless $name: f(concat(parts)) differs from concat(f(parts))"; fi
+done <<EOF
+$claims
+EOF
+ok "stateless claims hold for $held commands${skipped:+ (not in this environment:$skipped)}"
+[ -z "$bothfail" ] || ok "stateless claims hold as failures for$bothfail: the command fails over the whole input and the plan fails too"
 
 if [ $failed -ne 0 ]; then echo "work directory kept: $work" >&2; exit 1; fi
 [ $# -ge 1 ] || rm -rf "$work"
