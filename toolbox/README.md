@@ -29,12 +29,12 @@ The exit codes are the `sysexits.h` ones, as `transient_exit_codes: [75]` in the
 | `concat` | `cat`, or `convoy-get-all <prefix>` | done |
 | `sort -m` | GNU `sort -m` | done |
 | `sum-by-key` | `convoy-merge-sum-by-key [file…]`: merges per-partition `uniq -c` outputs and adds the counts of equal lines, printed as GNU `uniq -c` prints them; refuses an unsorted input or a line that is not `<count> <line>` (exit 65) | done |
-| `sum` | `convoy-merge-sum` (for `wc`) | to do |
-| `offset-renumber` | `convoy-merge-renumber` (for `nl`) | to do |
+| `sum` | `convoy-merge-sum [file…]` (for `wc` and `grep -c`): adds one count line per partition column by column and prints the total as GNU `wc` prints counts read from a pipe, one count bare and several as `%7d` separated by a space; refuses lines that are not integers or that differ in columns (65). `wc < file` on one machine pads to the file's size instead, so the merged output matches `cat file \| wc` | done |
+| `offset-renumber` | `convoy-merge-renumber [nl options] -- part…` (for `nl`): numbers each partition from where the one before it stopped, counting the lines the body style numbers (`-b t`, the default, skips empty lines), in partition order; refuses `-l`, `-d` and `-p` (64) and section delimiter lines, where `nl` resets its numbering (65) | done |
 
 ## The M1 exit test
 
-[`test/m1-exit.sh`](test/m1-exit.sh) runs `grep | sort | uniq -c` over 64 generated files as three compiled plans (merge by `sort -m | uniq -c`, by `sum-by-key`, and a `grep` with the `concat` merge) and checks each is byte-identical to GNU over the concatenation. It then checks partition order, deduplication, metering, and that a damaged artifact, a missing key and an input `sum-by-key` cannot merge are each refused with their exit code. The files include duplicates across partitions, blanks, tabs, carriage returns, bytes above 127, an empty file and two files without a final newline. Last, it checks the annotation database's stateless claim, f(concat(parts)) = concat(f(parts)), for each stateless command the environment has (and the stateless subset of `sed` and `awk`), over the same partitions; a command that fails over the whole input must fail in the plan too.
+[`test/m1-exit.sh`](test/m1-exit.sh) runs `grep | sort | uniq -c` over 64 generated files as three compiled plans (merge by `sort -m | uniq -c`, by `sum-by-key`, and a `grep` with the `concat` merge) and checks each is byte-identical to GNU over the concatenation. It then checks partition order, deduplication, metering, and that a damaged artifact, a missing key and an input `sum-by-key` cannot merge are each refused with their exit code. The files include duplicates across partitions, blanks, tabs, carriage returns, bytes above 127, an empty file and two files without a final newline. It checks the `sum` merge for `wc`, `wc -l`, `-w`, `-c`, `-lw` and `grep -c`, and `offset-renumber` for `nl` with five option sets, each against GNU over the concatenation, and their refusals. Last, it checks the annotation database's stateless claim, f(concat(parts)) = concat(f(parts)), for each stateless command the environment has (and the stateless subset of `sed` and `awk`), over the same partitions; a command that fails over the whole input must fail in the plan too.
 
 It refuses to run unless `cat`, `sort`, `uniq`, `sha256sum`, `wc` and `grep` are GNU and `sh` has a working `pipefail`: some distributions now ship other implementations under those names (Ubuntu 26.04 ships uutils coreutils and keeps GNU as `gnusort` and so on). CI builds the image and runs the test inside it:
 
@@ -47,5 +47,4 @@ From a checkout with GNU tools first in `PATH`, `sh toolbox/test/m1-exit.sh` run
 
 ## Still open in M1
 
-- `convoy-merge-sum` and `convoy-merge-renumber`.
 - Inlined small outputs (`docs/pipeline-compiler.md` §4): the helpers do not yet record outputs under 256 KiB beside the artifact.

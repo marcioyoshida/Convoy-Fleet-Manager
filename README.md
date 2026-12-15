@@ -232,7 +232,7 @@ toolbox/
   README.md               the helpers, the store layout, the merge programs and the exit test
   Dockerfile              toolbox image (init, GNU coreutils, helpers)
   annotations.yaml        the command annotation database seed
-  bin/                    convoy-put, convoy-get, convoy-get-all, convoy-merge-sum-by-key
+  bin/                    convoy-put, -get, -get-all; merges convoy-merge-sum-by-key, -sum, -renumber
   test/m1-exit.sh         the M1 exit test, run in the image by CI
 examples/
   *.yaml                  compiled targets from the design docs, validated YAML

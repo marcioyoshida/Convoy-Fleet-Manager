@@ -7,7 +7,7 @@
 # the compiled stage accepts them under pipefail, so an empty partition is not a failed one (M1, 2026-12-14).
 # package names the package that installs a command the toolbox image does not carry (ADR 0010).
 # CI checks this file's shape: the count, the classes, and that every merge names a program that exists.
-version: 0.2   # 0.2 (2026-12-14): 67 commands, past M1's 60 (PaSh coverage)
+version: 0.3   # 0.2 (2026-12-14): 67 commands, past M1's 60 (PaSh coverage); 0.3 (2026-12-15): every merge program exists
 defaults:
   locale: C            # LC_ALL=C pinned in the toolbox so sort/merge agree across nodes
   split: lines
@@ -15,7 +15,8 @@ defaults:
 
 commands:
   # --- stateless: f(concat(parts)) == concat(f(parts)) ------------------------
-  grep:  {class: stateless, merge: concat, order: within-partition, limit_pushdown: true, exit_ok: [1]}
+  grep:  {class: stateless, merge: concat, order: within-partition, limit_pushdown: true, exit_ok: [1],
+          variants: {"-c": {class: aggregate, partial: "grep -c", merge: sum}}}
   tr:    {class: stateless, merge: concat}
   cut:   {class: stateless, merge: concat}
   fold:  {class: stateless, merge: concat}
@@ -54,8 +55,11 @@ commands:
     class: aggregate
     partial: wc
     merge: sum
+    variants:
+      "-L": {class: non-parallel, note: "the longest line is a maximum, not a sum"}
   cksum: {class: non-parallel, note: "artifacts already carry sha256; cksum of an artifact returns the stored hash"}
-  nl:    {class: aggregate, partial: "wc -l", merge: offset-renumber, note: "two-pass: count lines per partition, then number with offsets"}
+  nl:    {class: aggregate, partial: cat, merge: offset-renumber,
+          note: "the merge numbers each partition from the count of lines the body style numbers before it (-b t, the default, skips empty lines, so it is not wc -l); -l, -d, -p and section delimiter lines run on one node"}
 
   # --- pattern: stateless only for a recognized subset of the program ----------
   awk:
@@ -135,9 +139,9 @@ commands:
 merge_programs:
   concat:          {impl: cat}
   sort -m:         {impl: "sort -m"}
-  sum:             {impl: convoy-merge-sum, state: to-do}
+  sum:             {impl: convoy-merge-sum, input: "one count line per partition from wc or grep -c, read from a pipe"}
   sum-by-key:      {impl: convoy-merge-sum-by-key, input: "count-key lines from uniq -c"}
-  offset-renumber: {impl: convoy-merge-renumber, state: to-do}
+  offset-renumber: {impl: convoy-merge-renumber, input: "the partitions themselves, with the nl options"}
 
 # --- executables: not POSIX utilities; installed by packages, annotated by them (ADR 0010) ----
 # group: members that must be signalled together (ADR 0008 amendment 1). STOP on one member is refused.

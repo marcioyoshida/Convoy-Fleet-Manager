@@ -30,7 +30,7 @@ fail() { echo "FAIL  $*" >&2; failed=1; }
 stop() { echo "FAIL  $*" >&2; echo "work directory kept: $work" >&2; exit 1; }
 
 # --- 0. the reference is GNU, and the shell has pipefail ------------------------------
-for t in cat sort uniq sha256sum wc; do
+for t in cat sort uniq sha256sum wc nl; do
   "$t" --version 2>/dev/null | head -n 1 | grep -q 'GNU coreutils' ||
     stop "$t is not GNU coreutils ($(command -v "$t")); the exit criterion compares to GNU"
 done
@@ -212,6 +212,60 @@ $claims
 EOF
 ok "stateless claims hold for $held commands${skipped:+ (not in this environment:$skipped)}"
 [ -z "$bothfail" ] || ok "stateless claims hold as failures for$bothfail: the command fails over the whole input and the plan fails too"
+
+# --- 7. the sum and offset-renumber merges ---------------------------------------------
+# wc and grep -c count per partition and the counts are added (sum); nl numbers each partition
+# from where the one before it stopped (offset-renumber), reading stage 0's partitions.
+summed=0
+while IFS= read -r cmd; do
+  plan=W-$(printf '%s' "$cmd" | tr -c 'A-Za-z0-9' '-')
+  sh -o pipefail -c "cat '$work/in'/*.log | $cmd" > "$work/out/$plan.ref"
+  map "$plan" "$cmd"
+  convoy-get-all "cas/m1/$plan/stage-1/" --as-files "$work/$plan"
+  convoy-merge-sum "$work/$plan"/part-* > "$work/out/$plan.got"
+  if cmp -s "$work/out/$plan.ref" "$work/out/$plan.got"; then summed=$((summed + 1))
+  else fail "sum: $cmd per partition, summed, gives $(cat "$work/out/$plan.got"), GNU gives $(cat "$work/out/$plan.ref")"; fi
+done <<'EOF'
+wc
+wc -l
+wc -w
+wc -c
+wc -lw
+{ grep -c err || [ $? -eq 1 ]; }
+EOF
+[ $summed -eq 6 ] && ok "sum: wc (4 forms), wc -lw and grep -c, summed over $parts partitions, byte-identical to GNU ($summed of 6)"
+
+convoy-get-all "cas/m1/stage-0/" --as-files "$work/nl"
+numbered=0
+while IFS= read -r opts; do
+  # shellcheck disable=SC2086
+  cat "$work/in"/*.log | nl $opts > "$work/out/nl.ref"
+  # shellcheck disable=SC2086
+  convoy-merge-renumber $opts -- "$work/nl"/part-* > "$work/out/nl.got"
+  if cmp -s "$work/out/nl.ref" "$work/out/nl.got"; then numbered=$((numbered + 1))
+  else fail "offset-renumber: nl $opts differs from GNU nl over the concatenation"; fi
+done <<'EOF'
+
+-b a
+-b a -v 5 -i 3
+-b perr -w 3 -s :
+-n rz -w 8
+EOF
+[ $numbered -eq 5 ] && ok "offset-renumber: nl with 5 option sets over $parts partitions, byte-identical to GNU ($numbered of 5)"
+
+printf 'a\n\\:\\:\nb\n' > "$work/delim"
+set +e; convoy-merge-renumber -- "$work/delim" > /dev/null 2>&1; rc=$?; set -e
+[ $rc -eq 65 ] && ok "offset-renumber refuses a section delimiter, where nl resets its numbering (65)" ||
+  fail "offset-renumber on a section delimiter exited $rc, not 65"
+set +e; convoy-merge-renumber -l 2 -- "$work/nl/part-0" > /dev/null 2>&1; rc=$?; set -e
+[ $rc -eq 64 ] && ok "offset-renumber refuses -l, which joins blank lines across partition edges (64)" ||
+  fail "offset-renumber -l exited $rc, not 64"
+printf '      1       2\n' > "$work/c2"; printf '      1\n' > "$work/c1"
+set +e; convoy-merge-sum "$work/c2" "$work/c1" > /dev/null 2>&1; rc=$?; set -e
+[ $rc -eq 65 ] && ok "sum refuses count lines with different columns (65)" || fail "sum on mixed columns exited $rc"
+printf '9999999 1\n' > "$work/c3"; printf '1 1\n' > "$work/c4"
+[ "$(convoy-merge-sum "$work/c3" "$work/c4")" = "10000000       2" ] && ok "sum widens counts past seven digits like wc" ||
+  fail "sum formats 10000000 differently from wc"
 
 if [ $failed -ne 0 ]; then echo "work directory kept: $work" >&2; exit 1; fi
 [ $# -ge 1 ] || rm -rf "$work"
