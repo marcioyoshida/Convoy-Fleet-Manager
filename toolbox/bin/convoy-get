@@ -1,0 +1,33 @@
+#!/bin/sh
+# convoy-get <key> -- write the artifact stored under <key> to stdout (ROADMAP M1, ADR 0001).
+#
+# The bytes are verified against the content id in the ref before anything is written, so a
+# stage never reads a damaged or substituted input. Appends one line to $CONVOY_METER when set.
+#
+# Backend in M1: a local directory, CONVOY_STORE=/path.
+# Exit: 0 written; 64 usage; 65 content does not match its id; 66 no such key; 74 I/O error.
+set -eu
+export LC_ALL=C
+me=convoy-get
+die() { echo "$me: $2" >&2; exit "$1"; }
+
+[ $# -eq 1 ] || die 64 "usage: $me <key>"
+key=$1
+case $key in ''|/*|*..*) die 64 "bad key '$key'" ;; esac
+store=${CONVOY_STORE:?$me: CONVOY_STORE is not set}
+ref="$store/refs/$key"
+[ -f "$ref" ] || die 66 "$key: no such artifact"
+
+read -r id size < "$ref" || die 74 "$key: unreadable ref"
+case $id in sha256:*) want=${id#sha256:} ;; *) die 65 "$key: ref holds '$id', not a sha256 content id" ;; esac
+blob="$store/blobs/sha256/$want"
+[ -f "$blob" ] || die 66 "$key: content $id is missing from the store"
+
+got=$(sha256sum < "$blob") || die 74 "sha256sum failed"
+got=${got%% *}
+[ "$got" = "$want" ] || die 65 "$key: content is sha256:$got, expected $id"
+
+cat "$blob" || die 74 "$key: read failed"
+if [ -n "${CONVOY_METER:-}" ]; then
+  printf 'get\t%s\t%s\t1\t%s\n' "$key" "$size" "$id" >> "$CONVOY_METER"
+fi

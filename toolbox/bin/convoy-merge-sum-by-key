@@ -1,0 +1,47 @@
+#!/bin/sh
+# convoy-merge-sum-by-key [file...] -- the `sum-by-key` merge program (annotations.yaml).
+#
+# Each input is the output of `uniq -c` over one sorted partition: "<count> <line>", sorted by
+# line. The inputs are merged in order and the counts of equal lines are added, and the result
+# is printed in the format of GNU `uniq -c` ("%7d %s"), so `sort | uniq -c` run per partition and
+# merged here is byte-identical to `sort | uniq -c` over the whole input. With no file, reads stdin.
+# Lines are compared as bytes (LC_ALL=C), the collation the toolbox pins for every sort.
+#
+# Exit: 0 merged; 65 an input line is not "<count> <line>" or an input is not sorted; 74 I/O.
+set -eu
+export LC_ALL=C
+me=convoy-merge-sum-by-key
+die() { echo "$me: $2" >&2; exit "$1"; }
+
+work=$(mktemp -d "${TMPDIR:-/tmp}/sum-by-key.XXXXXX") || die 74 "cannot create a work directory"
+trap 'rm -rf "$work"' EXIT HUP INT TERM
+[ $# -gt 0 ] || set -- -
+
+# Normalize each input to "<20-digit count> <line>" so that sort -m can compare the line alone:
+# with -t ' ' the key -k2 runs from the first space to the end of the line, spaces included.
+i=0
+for f in "$@"; do
+  i=$((i + 1))
+  if [ "$f" = - ]; then src=/dev/stdin; else src=$f; fi
+  awk -v me="$me" -v who="$f" '
+    {
+      if (!match($0, /^ *[0-9]+ /)) {
+        printf "%s: %s line %d is not \"<count> <line>\"\n", me, who, NR > "/dev/stderr"
+        exit 65
+      }
+      printf "%020.0f %s\n", substr($0, 1, RLENGTH - 1) + 0, substr($0, RLENGTH + 1)
+    }' "$src" > "$work/$i" || exit 65
+  sort -C -s -t ' ' -k2 "$work/$i" 2>/dev/null || die 65 "$f is not sorted by line; sum-by-key needs sorted partials"
+done
+
+files=$(i=0; while [ $i -lt $# ]; do i=$((i + 1)); printf '%s ' "$work/$i"; done)
+# shellcheck disable=SC2086
+sort -m -s -t ' ' -k2 $files |
+awk '
+  {
+    c = substr($0, 1, 20) + 0; k = substr($0, 22)
+    if (NR > 1 && k == last) { n += c; next }
+    if (NR > 1) printf "%7.0f %s\n", n, last
+    last = k; n = c
+  }
+  END { if (NR > 0) printf "%7.0f %s\n", n, last }'

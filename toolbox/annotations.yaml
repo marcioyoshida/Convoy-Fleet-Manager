@@ -2,6 +2,8 @@
 # Classes: stateless | aggregate | pattern | limit | fan-in | fan-out | typed | non-parallel | unknown
 # Semantics are defined in docs/pipeline-compiler.md §3 and ADR 0002.
 # A command absent from this file is class: unknown and runs on one node.
+# exit_ok lists exit codes other than 0 that mean success with that output (grep: 1 = no line selected);
+# the compiled stage accepts them under pipefail, so an empty partition is not a failed one (M1, 2026-12-14).
 version: 0.1
 defaults:
   locale: C            # LC_ALL=C pinned in the toolbox so sort/merge agree across nodes
@@ -10,7 +12,7 @@ defaults:
 
 commands:
   # --- stateless: f(concat(parts)) == concat(f(parts)) ------------------------
-  grep:  {class: stateless, merge: concat, order: within-partition, limit_pushdown: true}
+  grep:  {class: stateless, merge: concat, order: within-partition, limit_pushdown: true, exit_ok: [1]}
   tr:    {class: stateless, merge: concat}
   cut:   {class: stateless, merge: concat}
   fold:  {class: stateless, merge: concat}

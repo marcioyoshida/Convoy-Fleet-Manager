@@ -23,7 +23,7 @@ spec:
         withSequence: {count: "{{workflow.parameters.parts}}"}
         arguments:
           parameters:
-          - {name: cmd,  value: "grep error | awk '{print $1}' | sort"}
+          - {name: cmd,  value: "{ grep error || [ $? -eq 1 ]; } | awk '{print $1}' | sort"}
           - {name: part, value: "{{item}}"}
           artifacts:
           - name: in

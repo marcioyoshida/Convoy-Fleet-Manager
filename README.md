@@ -2,7 +2,7 @@
 
 **A POSIX-like shell whose primitives are Kubernetes objects.** `ps` lists Jobs, Deployments and Workflows as processes. `kill` scales, suspends or freezes them. `batch` queues work through Kueue. A pipeline compiles into a cached, partitioned DAG that runs the real `grep`, `sort` and `awk` over the cluster, without rewriting them.
 
-> **Status: design complete (M0 closed 2026-12-14).** This repository holds the architecture, the decisions and the reviewed research; all 37 ADRs are accepted. There is no runnable code yet. The next milestone, M1, is the toolbox image and the command annotation database; see [ROADMAP.md](ROADMAP.md).
+> **Status: design complete (M0 closed 2026-12-14).** This repository holds the architecture, the decisions and the reviewed research; all 37 ADRs are accepted. M1, the toolbox image and the command annotation database, started on 2026-12-14: the artifact helpers, the `sum-by-key` merge and the M1 exit test are in [toolbox/](toolbox/README.md); see [ROADMAP.md](ROADMAP.md).
 
 ---
 
@@ -229,8 +229,11 @@ docs/
   consistency-pass.md     the ADRs read together: where they disagree, and what to change
   adr/                    architecture decision records
 toolbox/
-  Dockerfile              toolbox image skeleton (init, coreutils, helpers)
+  README.md               the helpers, the store layout, the merge programs and the exit test
+  Dockerfile              toolbox image (init, GNU coreutils, helpers)
   annotations.yaml        the command annotation database seed
+  bin/                    convoy-put, convoy-get, convoy-get-all, convoy-merge-sum-by-key
+  test/m1-exit.sh         the M1 exit test, run in the image by CI
 examples/
   *.yaml                  compiled targets from the design docs, validated YAML
 research/

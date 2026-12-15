@@ -1,0 +1,55 @@
+#!/bin/sh
+# convoy-get-all <prefix> [--as-files <dir>] -- read every artifact under <prefix> (ROADMAP M1).
+#
+# <prefix> is a directory of keys ("cas/plan-7f3a/stage-1/") or a name prefix inside one
+# ("cas/plan-7f3a/stage-1/part-"); only direct children are read. Artifacts come in partition
+# order: by the number that ends the name (part-2 before part-10), then by name.
+# Without --as-files the artifacts are concatenated on stdout, which is the `concat` merge.
+# With --as-files each artifact is written to <dir>/<name>, for merges that take files
+# (`sort -m <dir>/part-*`). Every artifact is verified by convoy-get before it is used.
+#
+# Exit: 0 done; 64 usage; 65 an artifact does not match its id; 66 nothing under <prefix>; 74 I/O.
+set -eu
+export LC_ALL=C
+me=convoy-get-all
+die() { echo "$me: $2" >&2; exit "$1"; }
+
+[ $# -eq 1 ] || [ $# -eq 3 ] || die 64 "usage: $me <prefix> [--as-files <dir>]"
+prefix=$1
+dest=
+if [ $# -eq 3 ]; then
+  [ "$2" = --as-files ] || die 64 "usage: $me <prefix> [--as-files <dir>]"
+  dest=$3
+fi
+case $prefix in ''|/*|*..*) die 64 "bad prefix '$prefix'" ;; esac
+store=${CONVOY_STORE:?$me: CONVOY_STORE is not set}
+here=$(dirname "$0")
+
+case $prefix in
+  */) dir=${prefix%/}; name= ;;
+  */*) dir=${prefix%/*}; name=${prefix##*/} ;;
+  *) dir=.; name=$prefix ;;
+esac
+
+list=$(
+  cd "$store/refs/$dir" 2>/dev/null || exit 0
+  for f in "$name"*; do [ -f "$f" ] && printf '%s\n' "$f"; done |
+  awk '{ n = $0; if (match(n, /[0-9]+$/)) i = substr(n, RSTART) + 0; else i = -1; print i "\t" n }' |
+  sort -t "$(printf '\t')" -k1,1n -k2,2 | cut -f2-
+)
+[ -n "$list" ] || die 66 "nothing under $prefix"
+
+case $dir in .) base= ;; *) base=$dir/ ;; esac
+n=0
+for f in $list; do
+  n=$((n + 1))
+  if [ -n "$dest" ]; then
+    mkdir -p "$dest" || die 74 "cannot create $dest"
+    "$here/convoy-get" "$base$f" > "$dest/$f"
+  else
+    "$here/convoy-get" "$base$f"
+  fi
+done
+if [ -n "${CONVOY_METER:-}" ]; then
+  printf 'list\t%s\t0\t1\t%s objects\n' "$prefix" "$n" >> "$CONVOY_METER"
+fi

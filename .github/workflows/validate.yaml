@@ -40,3 +40,14 @@ jobs:
           for b in bad: print('BROKEN', *b)
           sys.exit(1 if bad else 0)
           PY
+  toolbox:
+    # ROADMAP M1: the exit test runs inside the toolbox image, where the tools are GNU and LC_ALL=C.
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: shell helpers and the exit test pass shellcheck
+        run: shellcheck -s sh -S warning toolbox/bin/* toolbox/test/*.sh
+      - name: build the toolbox image
+        run: docker build -t convoy-toolbox:ci toolbox
+      - name: M1 exit test inside the image
+        run: docker run --rm convoy-toolbox:ci sh /usr/local/lib/convoy/test/m1-exit.sh

@@ -251,7 +251,7 @@ spec:
         args:
         - >
           convoy-get "$IN_PREFIX/part-$JOB_COMPLETION_INDEX"
-          | grep error | awk '{print $1}' | sort
+          | { grep error || [ $? -eq 1 ]; } | awk '{print $1}' | sort
           | convoy-put "$OUT_PREFIX/part-$JOB_COMPLETION_INDEX"
         env:
         - {name: IN_PREFIX,  value: "cas/plan-7f3a/stage-0"}
@@ -308,7 +308,7 @@ spec:
         withSequence: {count: "{{workflow.parameters.parts}}"}
         arguments:
           parameters:
-          - {name: cmd,  value: "grep error | awk '{print $1}' | sort"}
+          - {name: cmd,  value: "{ grep error || [ $? -eq 1 ]; } | awk '{print $1}' | sort"}
           - {name: part, value: "{{item}}"}
           artifacts:
           - name: in
@@ -396,3 +396,12 @@ The stories in `docs/user-stories/` decided the following for the compiler and t
 - **L11.3** queue reads carry `order: per-partition` as a stage property, like partitioned file reads; the compiler warns when an order-sensitive class follows without a global sort.
 - **L12.2** on a follow the planner refuses aggregate and fan-in classes and `order: global`, and prints the two alternatives: a bounded read on a schedule, or an engine package with a window; `limit` (`head`) stays allowed and closes the follow.
 - **L36.3** (US-36) a pipe whose source read exceeds `stage_max` is refused with exit 3 and the `|=` spelling; `|=` from a device read is a stream over a pinned manifest, with no artifact (full rule in [ADR 0032](adr/0032-a-stream-reads-a-pinned-manifest-through-a-window.md)).
+
+## 14. Rules from the M1 exit test · 2026-12-14
+
+Running the §9.1 plans for real (`toolbox/test/m1-exit.sh`) found three things the design had not said.
+
+- **A partition ends on a line end.** `cat` joins the last line of a file with no final newline to the first line of the next file, so the partitioner puts such a file in the same partition as the file after it. Splitting by file without this rule gives a different answer from the same pipeline on one machine.
+- **An exit code can mean an empty output.** `grep` exits 1 when no line is selected; under `pipefail` that fails a partition that merely had no match, and an empty partition always has none. The annotation database lists such codes as `exit_ok` (`grep: exit_ok: [1]`) and the compiled stage accepts them: `{ grep err || [ $? -eq 1 ]; }`.
+- **The toolbox's `sh` must have `pipefail`.** Every compiled stage runs `sh -o pipefail -c`; the image's shell must accept it, and the exit test refuses to run when it does not. The image is built on Debian trixie, whose `dash` does.
+
