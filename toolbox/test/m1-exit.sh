@@ -141,24 +141,52 @@ for i in 10 2 1; do printf '%s\n' "$i" | convoy-put "cas/m1/order/part-$i" 2>/de
 [ "$(convoy-get-all cas/m1/order/part- | tr '\n' ' ')" = "1 2 10 " ] && ok "convoy-get-all reads partitions in numeric order" ||
   fail "convoy-get-all order is not numeric"
 
-# The same content is stored once.
+# Small outputs are inlined in their ref, up to CONVOY_INLINE_MAX bytes (default 262144).
+head -c 262144 /dev/zero | convoy-put cas/m1/at-limit 2>/dev/null
+head -c 262145 /dev/zero | convoy-put cas/m1/over-limit 2>/dev/null
+if [ "$(head -n 1 "$CONVOY_STORE/refs/cas/m1/at-limit" | cut -d ' ' -f 3)" = inline ] &&
+   [ -z "$(head -n 1 "$CONVOY_STORE/refs/cas/m1/over-limit" | cut -d ' ' -f 3)" ] &&
+   [ "$(convoy-get cas/m1/at-limit | wc -c)" -eq 262144 ] && [ "$(convoy-get cas/m1/over-limit | wc -c)" -eq 262145 ]; then
+  ok "256 KiB is inlined in the ref, one byte more is a blob, and both read back whole"
+else fail "the inline limit is not at 262144 bytes"; fi
+
+# Reading an inlined artifact is one request, a blob two: plan A read stage 0, all inlined.
+reads=$(awk -F '\t' '$1 == "get" && $2 ~ /^cas\/m1\/stage-0\// { n++; r += $4; if ($6 != "inline") b++ } END { print n + 0, r + 0, b + 0 }' "$CONVOY_METER")
+read -r gets requests blobs_read <<EOF
+$reads
+EOF
+[ "$gets" -gt 0 ] && [ "$requests" -eq "$gets" ] && [ "$blobs_read" -eq 0 ] && ok "meter: $gets reads of inlined partitions cost $requests requests, one each" ||
+  fail "meter: reads of stage 0 were $gets gets for $requests requests, $blobs_read not inlined"
+
+# The same plan with inlining off writes and reads blobs, and still matches GNU.
+CONVOY_INLINE_MAX=0 map A0 "$G | sort"
+CONVOY_INLINE_MAX=0 convoy-get-all "cas/m1/A0/stage-1/" --as-files "$work/A0"
+sort -m "$work/A0"/part-* | uniq -c | CONVOY_INLINE_MAX=0 convoy-put cas/m1/A0/stage-2/out 2>/dev/null
+convoy-get cas/m1/A0/stage-2/out | cmp -s - "$work/out/ref.counts" && [ -z "$(cut -d ' ' -f 3 "$CONVOY_STORE/refs/cas/m1/A0/stage-2/out")" ] &&
+  ok "plan A with inlining off (CONVOY_INLINE_MAX=0) reads and writes blobs, still byte-identical" ||
+  fail "plan A with inlining off differs from the reference"
+
+# The same content is stored once as a blob.
 blobs=$(ls "$CONVOY_STORE/blobs/sha256" | wc -l)
-convoy-get cas/m1/stage-0/part-0 | convoy-put cas/m1/copy-of-part-0 2>/dev/null
+convoy-get cas/m1/over-limit | convoy-put cas/m1/copy-of-over-limit 2>/dev/null
 [ "$(ls "$CONVOY_STORE/blobs/sha256" | wc -l)" -eq "$blobs" ] && ok "equal content is deduplicated by content id" ||
   fail "a second put of equal content stored a second blob"
 
 # Metering counts every byte that stage 0 wrote.
 in_bytes=$(cat "$work/in"/*.log | wc -c)
-metered=$(awk -F '\t' '$1 == "put" && $2 ~ /^cas\/m1\/stage-0\// { b += $3 } END { print b + 0 }' "$CONVOY_METER")
-[ "$metered" -eq "$in_bytes" ] && ok "meter: stage 0 put $metered bytes in $parts requests" ||
-  fail "meter counted $metered bytes for stage 0, the input is $in_bytes"
+metered=$(awk -F '\t' '$1 == "put" && $2 ~ /^cas\/m1\/stage-0\// { b += $3; r += $4 } END { print b + 0, r + 0 }' "$CONVOY_METER")
+[ "${metered% *}" -eq "$in_bytes" ] && ok "meter: stage 0 put ${metered% *} bytes in ${metered#* } requests ($parts partitions, inlined)" ||
+  fail "meter counted ${metered% *} bytes for stage 0, the input is $in_bytes"
 
-# A damaged artifact is refused, not read.
-victim=$(cut -d ' ' -f 1 "$CONVOY_STORE/refs/cas/m1/A/stage-2/out"); victim=${victim#sha256:}
+# A damaged artifact is refused, not read: an inlined one and a blob.
+printf 'x' >> "$CONVOY_STORE/refs/cas/m1/A/stage-2/out"
+set +e; convoy-get cas/m1/A/stage-2/out > /dev/null 2>&1; rc=$?; set -e
+[ $rc -eq 65 ] && ok "a damaged inlined artifact is refused with exit 65" || fail "convoy-get of a damaged inlined artifact exited $rc, not 65"
+victim=$(cut -d ' ' -f 1 "$CONVOY_STORE/refs/cas/m1/over-limit"); victim=${victim#sha256:}
 chmod u+w "$CONVOY_STORE/blobs/sha256/$victim"
 printf 'x' >> "$CONVOY_STORE/blobs/sha256/$victim"
-set +e; convoy-get cas/m1/A/stage-2/out > /dev/null 2>&1; rc=$?; set -e
-[ $rc -eq 65 ] && ok "a damaged artifact is refused with exit 65" || fail "convoy-get of a damaged artifact exited $rc, not 65"
+set +e; convoy-get cas/m1/over-limit > /dev/null 2>&1; rc=$?; set -e
+[ $rc -eq 65 ] && ok "a damaged blob is refused with exit 65" || fail "convoy-get of a damaged blob exited $rc, not 65"
 set +e; convoy-get cas/m1/nothing-here > /dev/null 2>&1; rc=$?; set -e
 [ $rc -eq 66 ] && ok "a missing artifact exits 66" || fail "convoy-get of a missing key exited $rc, not 66"
 

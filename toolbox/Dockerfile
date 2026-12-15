@@ -23,7 +23,7 @@ ENV LC_ALL=C LANG=C
 # The annotation database ships with the image and is versioned with it.
 COPY annotations.yaml /etc/convoy/annotations.yaml
 
-# Artifact helpers and merge programs (toolbox/README.md). Still to come in M1: inlined small outputs.
+# Artifact helpers and merge programs (toolbox/README.md).
 COPY bin/ /usr/local/bin/
 # The M1 exit test runs against the installed image: sh /usr/local/lib/convoy/test/m1-exit.sh
 COPY test/ /usr/local/lib/convoy/test/

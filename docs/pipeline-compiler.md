@@ -113,7 +113,7 @@ Rules:
 
 - **Every stage output is an artifact.** Id = `sha256(command text, toolbox version, env subset, ordered input ids, partition index)`. Two runs with the same id share one object. This is the cache.
 - **Input size is known at plan time.** Inputs are either artifacts (size recorded) or files on a resolvable mount (`stat`). Output size is unknown and is never used by the planner.
-- **Small outputs are inlined at runtime**, not at compile time: the executor records outputs under a threshold (default 256 KiB, Argo's result limit) alongside the artifact so the next stage can skip a fetch.
+- **Small outputs are inlined at runtime**, not at compile time: the executor records outputs under a threshold (default 256 KiB, Argo's result limit) alongside the artifact so the next stage can skip a fetch. In the toolbox (M1, 2026-12-15) `convoy-put` writes such an output into the artifact's ref, so it is read in one request instead of two (`toolbox/README.md`); the Argo backend (M4) will pass the same bytes as a step result.
 - **Local files become artifacts on first use.** `cat data.csv` where `data.csv` is in the session's working directory uploads it to the artifact store under its hash. A second run with an unchanged file uploads nothing.
 - **Final stdout goes back to the terminal.** The last stage's artifact is streamed to the session, with `head`-style early close honoured (§5.1).
 - **Retention follows the session's policy**, default 7 days for intermediates, keep-forever for anything referenced by a receipt the user pinned.

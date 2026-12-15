@@ -6,15 +6,20 @@ The image every compiled stage runs in (ROADMAP M1): GNU utilities with `LC_ALL=
 
 | Helper | What it does | Exit codes |
 |---|---|---|
-| `convoy-put <key>` | writes stdin under `<key>`; prints the content id (`sha256:…`) on stderr | 0, 64 usage, 74 I/O |
+| `convoy-put <key>` | writes stdin under `<key>`, inlined in the ref when it is at most `CONVOY_INLINE_MAX` bytes; prints the content id (`sha256:…`) on stderr | 0, 64 usage or a bad `CONVOY_INLINE_MAX`, 74 I/O |
 | `convoy-get <key>` | verifies the bytes against the content id in the ref, then writes them to stdout | 0, 64, 65 bytes do not match the id, 66 no such key, 74 |
 | `convoy-get-all <prefix> [--as-files <dir>]` | reads every artifact directly under `<prefix>` in partition order (the number that ends the name, so `part-2` before `part-10`); concatenates them on stdout (the `concat` merge) or writes each to `<dir>/<name>` | 0, 64, 65, 66 nothing under the prefix, 74 |
 
 The exit codes are the `sysexits.h` ones, as `transient_exit_codes: [75]` in the annotation database already is. They are a stage's own codes; the plan's codes (0 to 3) are ADR 0004's.
 
-**Store layout (M1: a local directory, `CONVOY_STORE=/path`).** The bytes are stored once by content id under `blobs/sha256/<hex>`, so equal content is deduplicated (ADR 0001). A key is a ref under `refs/<key>` holding `sha256:<hex> <size>`. `convoy-put` renames the ref into place only after the bytes are complete, so a reader never sees a key whose upload has not finished. Keys are relative paths of `A-Z a-z 0-9 . _ - /` without `..`. The object-store backends, one per topology at `/dev/obj/by-topology/<t>/cas`, come with M4.
+**Store layout (M1: a local directory, `CONVOY_STORE=/path`).** A key is a ref under `refs/<key>`. Its first line is `sha256:<hex> <size>`, the content id and size (ADR 0001).
 
-**Metering.** When `CONVOY_METER` names a file, every helper appends one tab-separated line per request: `op key bytes requests content-id` (`put`, `get`, and `list` for `convoy-get-all`). The receipt adds these at the provider's list price (`docs/debate-review.md`, artifact-store metering).
+- **Small outputs are inlined** (`docs/pipeline-compiler.md` §4). An artifact of at most `CONVOY_INLINE_MAX` bytes (default 262144, 256 KiB, Argo's result limit; 0 turns inlining off) is written into its ref: the first line ends in ` inline` and the bytes follow it. Writing it is one request and reading it is one, so the next stage skips the second fetch. The Argo backend (M4) will pass the same bytes as a step result.
+- **Larger outputs are blobs.** The bytes are stored once by content id under `blobs/sha256/<hex>`, so equal content is deduplicated, and the ref only names them: two requests to write and two to read.
+
+`convoy-put` renames the ref into place only after the bytes are complete, so a reader never sees a key whose upload has not finished. Keys are relative paths of `A-Z a-z 0-9 . _ - /` without `..`. The object-store backends, one per topology at `/dev/obj/by-topology/<t>/cas`, come with M4.
+
+**Metering.** When `CONVOY_METER` names a file, every helper appends one tab-separated line per operation: `op key bytes requests content-id mode`, where `op` is `put`, `get`, or `list` for `convoy-get-all`, `requests` is what the operation cost the store (1 inlined, 2 for a blob) and `mode` is `inline` or `blob`. The receipt adds these at the provider's list price (`docs/debate-review.md`, artifact-store metering).
 
 ## Annotation database
 
@@ -34,7 +39,7 @@ The exit codes are the `sysexits.h` ones, as `transient_exit_codes: [75]` in the
 
 ## The M1 exit test
 
-[`test/m1-exit.sh`](test/m1-exit.sh) runs `grep | sort | uniq -c` over 64 generated files as three compiled plans (merge by `sort -m | uniq -c`, by `sum-by-key`, and a `grep` with the `concat` merge) and checks each is byte-identical to GNU over the concatenation. It then checks partition order, deduplication, metering, and that a damaged artifact, a missing key and an input `sum-by-key` cannot merge are each refused with their exit code. The files include duplicates across partitions, blanks, tabs, carriage returns, bytes above 127, an empty file and two files without a final newline. It checks the `sum` merge for `wc`, `wc -l`, `-w`, `-c`, `-lw` and `grep -c`, and `offset-renumber` for `nl` with five option sets, each against GNU over the concatenation, and their refusals. Last, it checks the annotation database's stateless claim, f(concat(parts)) = concat(f(parts)), for each stateless command the environment has (and the stateless subset of `sed` and `awk`), over the same partitions; a command that fails over the whole input must fail in the plan too.
+[`test/m1-exit.sh`](test/m1-exit.sh) runs `grep | sort | uniq -c` over 64 generated files as three compiled plans (merge by `sort -m | uniq -c`, by `sum-by-key`, and a `grep` with the `concat` merge) and checks each is byte-identical to GNU over the concatenation. It then checks partition order, deduplication, metering, and that a damaged artifact, a missing key and an input `sum-by-key` cannot merge are each refused with their exit code. The files include duplicates across partitions, blanks, tabs, carriage returns, bytes above 127, an empty file and two files without a final newline. It checks inlining: the limit falls at exactly 256 KiB, every read of an inlined partition costs one request, plan A run with inlining off still matches GNU, and a damaged inlined artifact and a damaged blob are both refused. It checks the `sum` merge for `wc`, `wc -l`, `-w`, `-c`, `-lw` and `grep -c`, and `offset-renumber` for `nl` with five option sets, each against GNU over the concatenation, and their refusals. Last, it checks the annotation database's stateless claim, f(concat(parts)) = concat(f(parts)), for each stateless command the environment has (and the stateless subset of `sed` and `awk`), over the same partitions; a command that fails over the whole input must fail in the plan too.
 
 It refuses to run unless `cat`, `sort`, `uniq`, `sha256sum`, `wc` and `grep` are GNU and `sh` has a working `pipefail`: some distributions now ship other implementations under those names (Ubuntu 26.04 ships uutils coreutils and keeps GNU as `gnusort` and so on). CI builds the image and runs the test inside it:
 
@@ -45,6 +50,6 @@ docker run --rm convoy-toolbox sh /usr/local/lib/convoy/test/m1-exit.sh
 
 From a checkout with GNU tools first in `PATH`, `sh toolbox/test/m1-exit.sh` runs the same test against the helpers in `toolbox/bin/`.
 
-## Still open in M1
+## M1 state
 
-- Inlined small outputs (`docs/pipeline-compiler.md` §4): the helpers do not yet record outputs under 256 KiB beside the artifact.
+Every M1 deliverable in `ROADMAP.md` is in as of 2026-12-15: the image, `LC_ALL=C`, the three helpers with hashing, metering and inlining, the four merge programs, 67 annotated commands, and the exit test passing in the image.

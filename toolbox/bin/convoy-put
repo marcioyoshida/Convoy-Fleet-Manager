@@ -1,13 +1,17 @@
 #!/bin/sh
 # convoy-put <key> -- write stdin to the artifact store under <key> (ROADMAP M1, ADR 0001).
 #
-# The bytes are stored once by content id (sha256) under blobs/; <key> is a ref naming that
-# content id and size. The ref is renamed into place last, so a reader never sees a key
-# before its bytes are complete (ADR 0001: an object is invisible until its upload completes).
+# <key> is a ref naming the content id (sha256) and size. An artifact of at most
+# $CONVOY_INLINE_MAX bytes (default 262144, 256 KiB, Argo's result limit) is inlined: its bytes
+# follow the ref's header line, so writing it is one request and reading it is one, and the next
+# stage skips a fetch (docs/pipeline-compiler.md §4). A larger one is stored once by content id
+# under blobs/, so equal content is deduplicated, and the ref only names it: two requests each way.
+# The ref is renamed into place last, so a reader never sees a key before its bytes are complete
+# (ADR 0001: an object is invisible until its upload completes).
 # Prints the content id on stderr; appends one line to $CONVOY_METER when it is set.
 #
 # Backend in M1: a local directory, CONVOY_STORE=/path. Object stores come with M4.
-# Exit: 0 written; 64 usage; 74 store I/O error.
+# Exit: 0 written; 64 usage or a bad CONVOY_INLINE_MAX; 74 store I/O error.
 set -eu
 export LC_ALL=C
 me=convoy-put
@@ -20,6 +24,8 @@ case $key in
 esac
 case $key in *[!A-Za-z0-9._/-]*) die 64 "bad key '$key': allowed characters are A-Z a-z 0-9 . _ - /" ;; esac
 store=${CONVOY_STORE:?$me: CONVOY_STORE is not set}
+max=${CONVOY_INLINE_MAX:-262144}
+case $max in ''|*[!0-9]*) die 64 "CONVOY_INLINE_MAX must be a number of bytes, not '$max'" ;; esac
 
 mkdir -p "$store/tmp" "$store/blobs/sha256" || die 74 "cannot create $store"
 tmp=$(mktemp "$store/tmp/put.XXXXXX") || die 74 "cannot create a temporary file in $store/tmp"
@@ -29,19 +35,26 @@ cat > "$tmp" || die 74 "write to $tmp failed"
 sum=$(sha256sum < "$tmp") || die 74 "sha256sum failed"
 sum=${sum%% *}
 size=$(wc -c < "$tmp" | tr -d ' ')
-blob="$store/blobs/sha256/$sum"
 
-if [ -f "$blob" ]; then
-  rm -f "$tmp"                      # same content already stored: deduplicated
+if [ "$size" -le "$max" ]; then
+  { printf 'sha256:%s %s inline\n' "$sum" "$size" && cat "$tmp"; } > "$tmp.ref" || die 74 "cannot write the ref for $key"
+  rm -f "$tmp"
+  mode=inline requests=1
 else
-  mv -f "$tmp" "$blob" || die 74 "cannot store $blob"
+  blob="$store/blobs/sha256/$sum"
+  if [ -f "$blob" ]; then
+    rm -f "$tmp"                    # same content already stored: deduplicated
+  else
+    mv -f "$tmp" "$blob" || die 74 "cannot store $blob"
+  fi
+  printf 'sha256:%s %s\n' "$sum" "$size" > "$tmp.ref" || die 74 "cannot write the ref for $key"
+  mode=blob requests=2
 fi
 
 mkdir -p "$store/refs/$(dirname "$key")" || die 74 "cannot create the ref directory for $key"
-printf 'sha256:%s %s\n' "$sum" "$size" > "$tmp.ref" || die 74 "cannot write the ref for $key"
 mv -f "$tmp.ref" "$store/refs/$key" || die 74 "cannot commit the ref for $key"
 
 if [ -n "${CONVOY_METER:-}" ]; then
-  printf 'put\t%s\t%s\t1\tsha256:%s\n' "$key" "$size" "$sum" >> "$CONVOY_METER"
+  printf 'put\t%s\t%s\t%s\tsha256:%s\t%s\n' "$key" "$size" "$requests" "$sum" "$mode" >> "$CONVOY_METER"
 fi
 echo "sha256:$sum" >&2
