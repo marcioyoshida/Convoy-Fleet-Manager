@@ -1,6 +1,6 @@
 # Contributing
 
-Convoy's design milestone (M0) closed on 2026-12-14, and M1 Toolbox opened the same day. Code goes in `toolbox/` and must keep `toolbox/test/m1-exit.sh` passing; everything else is documents, decisions and reviews.
+Convoy's design milestone (M0) closed on 2026-12-14, and M1 Toolbox opened the same day and closed on 2026-12-15. Code goes in `toolbox/` and must keep `toolbox/test/m1-exit.sh` passing; everything else is documents, decisions and reviews.
 
 ## How to propose a change
 

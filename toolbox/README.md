@@ -52,4 +52,4 @@ From a checkout with GNU tools first in `PATH`, `sh toolbox/test/m1-exit.sh` run
 
 ## M1 state
 
-Every M1 deliverable in `ROADMAP.md` is in as of 2026-12-15: the image, `LC_ALL=C`, the three helpers with hashing, metering and inlining, the four merge programs, 67 annotated commands, and the exit test passing in the image.
+M1 closed on 2026-12-15 with every deliverable in `ROADMAP.md`: the image with `tini` as init, `LC_ALL=C`, the three helpers with hashing, metering and inlining, the four merge programs, 67 annotated commands, and the exit test passing in the image. Not covered, and not asked of M1: the image is built in CI but not published to a registry, and no test yet shows `tini` forwarding a signal to the process.

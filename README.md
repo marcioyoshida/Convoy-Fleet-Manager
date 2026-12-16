@@ -2,7 +2,7 @@
 
 **A POSIX-like shell whose primitives are Kubernetes objects.** `ps` lists Jobs, Deployments and Workflows as processes. `kill` scales, suspends or freezes them. `batch` queues work through Kueue. A pipeline compiles into a cached, partitioned DAG that runs the real `grep`, `sort` and `awk` over the cluster, without rewriting them.
 
-> **Status: design complete (M0 closed 2026-12-14).** This repository holds the architecture, the decisions and the reviewed research; all 37 ADRs are accepted. M1, the toolbox image and the command annotation database, started on 2026-12-14: the artifact helpers, the `sum-by-key` merge and the M1 exit test are in [toolbox/](toolbox/README.md); see [ROADMAP.md](ROADMAP.md).
+> **Status: M0 (design) closed 2026-12-14, M1 (toolbox) closed 2026-12-15.** This repository holds the architecture, the decisions and the reviewed research; all 37 ADRs are accepted. The toolbox image, its artifact helpers, its four merge programs and the command annotation database are in [toolbox/](toolbox/README.md), and the M1 exit test passes inside the image in CI. The next milestone is M2, the session; see [ROADMAP.md](ROADMAP.md).
 
 ---
 
